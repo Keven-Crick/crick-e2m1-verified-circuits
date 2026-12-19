@@ -1,0 +1,7 @@
+name = "VerifiedCoprocessor"
+version = "1.0.0"
+defaultTargets = ["VerifiedCoprocessor"]
+
+[[lean_lib]]
+name = "VerifiedCoprocessor"
+globs = ["VerifiedCoprocessor.Model", "VerifiedCoprocessor.Compiler", "VerifiedCoprocessor.Precision", "VerifiedCoprocessor.Brackets", "VerifiedCoprocessor.Syndrome", "VerifiedCoprocessor.Steane", "VerifiedCoprocessor.Pauli", "VerifiedCoprocessor.Solution"]

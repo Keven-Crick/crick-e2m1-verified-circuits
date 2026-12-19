@@ -1,0 +1,23 @@
+{
+  "title": "SurfaceCodeNVFP4Bytes: Kernel-Checked Link from Shipped Dense E2M1 Bytes to Verified Decoder Networks in Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>A Lean 4 companion to SurfaceCodeNVFP4 v0.5 (imported unmodified; Lean 4.37.0, core library only). It defines in Lean the lowering from the v0.5 decoder expression trees to dense ternary ReLU layers, proves it sound for all inputs, and checks with decide +kernel that it reproduces the shipped dense E2M1 byte files of all eight networks (four distance-3 stabilizer codes; 8-layer full-frame and 4-layer direct-sign paths). The end-to-end theorems state that, for every rounding format, frame and sign list, the decoded shipped bytes evaluate to the v0.5 networks and hence to the decoder specification. The correspondence between the Lean literals and the shipped files, and the decoding conventions, are checked outside the kernel by byte comparison and review. Scope as in SurfaceCodeNVFP4 v0.5: code-capacity noise, single-site errors, ideal one-round syndromes.</p>",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "quantum error correction",
+    "stabilizer codes",
+    "E2M1",
+    "ternary networks",
+    "Lean 4",
+    "formal verification",
+    "compilation"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

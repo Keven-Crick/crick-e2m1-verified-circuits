@@ -1,0 +1,24 @@
+{
+  "title": "NoisySurfaceCodeNVFP4: Lean 4 Proofs of a Six-Check Linear Syndrome Bound and Strictly Ternary E2M1 Decoders for Three-Round Single-Fault Histories",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Lean 4 formalization (Lean 4.37.0, core library only, 24 theorems) of an idealized 3-round single-fault phenomenological syndrome-decoding model on the rotated [[9,1,3]] surface code and [[7,1,3]] Steane code, compiled to strictly ternary E2M1 ({-1, 0, +1}) hard-attention and ReLU residual lookup networks with unit 0x38 E4M3 block scales. All 288 verified cases are modelled fault histories, not a physical noise simulation: 3 discrete atomic rounds, at most 1 phenomenological fault (persistent single-site Pauli before one round or single syndrome-bit flip in one round), and no gate, ancilla or hook-error propagation faults. Proves: (1) canonical [[9,1,3]] and [[7,1,3]] checks fail relative to requiring zero residual modulo the original stabilizer span immediately after noisy round 2 with no ideal boundary round; (2) any fixed non-adaptive F2-linear map on canonical syndromes enabling noiseless single-Pauli recovery modulo the stabilizer span requires r &gt;= 6 bits (surface_minimum, steane_minimum; adaptive sequential schedules are not excluded); (3) revised 8-check (patch) and 6-check (seven) full bases and a 6-product proper rank-6 subgroup (six, recovering modulo the full 8-generator Span surface) recover all legal histories via round-2 lookup, with every intermediate node in [-2, 2]. Credits Fujiwara (arXiv:1409.2559, doi:10.1103/PhysRevA.90.062304, prior Steane obstruction and 6-generator Steane data-syndrome basis), Anker and Marvian (arXiv:2509.07288, compressed stabilizer-product subgroups), and prior Lean 4 quantum error-correction formalizations (arXiv:2611.12985, arXiv:2605.16523, arXiv:2611.05047). In dated searches of arXiv (December 18, 2026), the explicit six-product [[9,1,3]] schedule (six) and the r &gt;= 6 F2-linear difference-cover bound were not stated in those works; priority unassessed.</p>",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "E2M1",
+    "NVFP4",
+    "surface code",
+    "Steane code",
+    "data-syndrome codes",
+    "syndrome compression",
+    "compiled transformers",
+    "Lean 4"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

@@ -1,0 +1,20 @@
+import AdaptiveSurfaceFT.Solution
+#print axioms SpaceTime.hardware
+#print axioms SpaceTime.idealNetwork
+#print axioms SpaceTime.noisyNetwork
+#print axioms SpaceTime.schedule
+#print axioms SpaceTime.closingReadout
+#print axioms SpaceTime.allFaults
+#print axioms SpaceTime.decoder_exact
+#print axioms SpaceTime.witnesses
+#print axioms SpaceTime.fiveImpossible
+#print axioms SpaceTime.exclusive
+#print axioms SpaceTime.fixedNecessary
+#print axioms SpaceTime.adaptiveNecessary
+#print axioms SpaceTime.compiled
+#print axioms SpaceTime.noHistoryOnly
+#print axioms SpaceTime.RM.selfOrthogonal
+#print axioms SpaceTime.RM.generatorRank
+#print axioms SpaceTime.RM.distanceWitness
+#print axioms SpaceTime.RM.network
+#print axioms SpaceTime.RM.correctsBoth

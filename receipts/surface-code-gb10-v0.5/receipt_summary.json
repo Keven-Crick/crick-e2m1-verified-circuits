@@ -1,0 +1,295 @@
+{
+ "accumulation_dtype": "FP32",
+ "activation_format_at_each_matmul_input": "E2M1 (W4A4), binary {0, +1} packed as {0x0, 0x2} nibbles via __ballot_sync & 0x22222222u",
+ "b1_latency_us": {
+  "hamming.direct": {
+   "cuda_graph_event_p50": 4.448,
+   "cuda_graph_launch_sync_p50": 7.344,
+   "cuda_graph_launch_sync_p99": 9.824,
+   "event_p50": 6.112,
+   "event_p95": 7.52,
+   "event_p99": 21.216,
+   "launch_sync_p50": 7.776,
+   "launch_sync_p95": 8.144,
+   "launch_sync_p99": 14.8,
+   "roundtrip_p50": 10.096,
+   "roundtrip_p95": 10.96,
+   "roundtrip_p99": 32.512,
+   "runs": 2000,
+   "warps": 8
+  },
+  "hamming.full": {
+   "cuda_graph_event_p50": 6.272,
+   "cuda_graph_launch_sync_p50": 8.928,
+   "cuda_graph_launch_sync_p99": 19.632,
+   "event_p50": 8.064,
+   "event_p95": 9.216,
+   "event_p99": 14.72,
+   "launch_sync_p50": 9.328,
+   "launch_sync_p95": 9.632,
+   "launch_sync_p99": 13.088,
+   "roundtrip_p50": 12.176,
+   "roundtrip_p95": 12.624,
+   "roundtrip_p99": 26.064,
+   "runs": 2000,
+   "warps": 4
+  },
+  "perfect.direct": {
+   "cuda_graph_event_p50": 4.128,
+   "cuda_graph_launch_sync_p50": 6.512,
+   "cuda_graph_launch_sync_p99": 6.688,
+   "event_p50": 4.256,
+   "event_p95": 5.952,
+   "event_p99": 6.144,
+   "launch_sync_p50": 6.864,
+   "launch_sync_p95": 7.056,
+   "launch_sync_p99": 7.152,
+   "roundtrip_p50": 8.464,
+   "roundtrip_p95": 8.88,
+   "roundtrip_p99": 10.529,
+   "runs": 2000,
+   "warps": 8
+  },
+  "perfect.full": {
+   "cuda_graph_event_p50": 6.08,
+   "cuda_graph_launch_sync_p50": 7.584,
+   "cuda_graph_launch_sync_p99": 8.16,
+   "event_p50": 6.112,
+   "event_p95": 7.136,
+   "event_p99": 7.84,
+   "launch_sync_p50": 7.968,
+   "launch_sync_p95": 8.176,
+   "launch_sync_p99": 8.288,
+   "roundtrip_p50": 10.288,
+   "roundtrip_p95": 10.64,
+   "roundtrip_p99": 11.504,
+   "runs": 2000,
+   "warps": 4
+  },
+  "steane.direct": {
+   "cuda_graph_event_p50": 5.344,
+   "cuda_graph_launch_sync_p50": 5.872,
+   "cuda_graph_launch_sync_p99": 21.264,
+   "event_p50": 4.864,
+   "event_p95": 23.808,
+   "event_p99": 41.856,
+   "launch_sync_p50": 6.88,
+   "launch_sync_p95": 11.36,
+   "launch_sync_p99": 16.56,
+   "roundtrip_p50": 8.704,
+   "roundtrip_p95": 30.064,
+   "roundtrip_p99": 46.64,
+   "runs": 2000,
+   "warps": 8
+  },
+  "steane.full": {
+   "cuda_graph_event_p50": 6.112,
+   "cuda_graph_launch_sync_p50": 7.632,
+   "cuda_graph_launch_sync_p99": 8.561,
+   "event_p50": 6.08,
+   "event_p95": 7.456,
+   "event_p99": 13.088,
+   "launch_sync_p50": 8.016,
+   "launch_sync_p95": 8.24,
+   "launch_sync_p99": 11.504,
+   "roundtrip_p50": 10.368,
+   "roundtrip_p95": 11.344,
+   "roundtrip_p99": 24.72,
+   "runs": 2000,
+   "warps": 4
+  },
+  "surface.direct": {
+   "cuda_graph_event_p50": 4.512,
+   "cuda_graph_launch_sync_p50": 7.264,
+   "cuda_graph_launch_sync_p99": 7.889,
+   "event_p50": 6.144,
+   "event_p95": 7.264,
+   "event_p99": 15.84,
+   "launch_sync_p50": 7.504,
+   "launch_sync_p95": 7.84,
+   "launch_sync_p99": 10.864,
+   "roundtrip_p50": 10,
+   "roundtrip_p95": 10.864,
+   "roundtrip_p99": 28.48,
+   "runs": 2000,
+   "warps": 8
+  },
+  "surface.full": {
+   "cuda_graph_event_p50": 6.144,
+   "cuda_graph_launch_sync_p50": 8.672,
+   "cuda_graph_launch_sync_p99": 18.48,
+   "event_p50": 8.16,
+   "event_p95": 9.376,
+   "event_p99": 24.864,
+   "launch_sync_p50": 8.976,
+   "launch_sync_p95": 9.376,
+   "launch_sync_p99": 19.872,
+   "roundtrip_p50": 11.488,
+   "roundtrip_p95": 12.56,
+   "roundtrip_p99": 40.128,
+   "runs": 2000,
+   "warps": 4
+  }
+ },
+ "batched_throughput_frames_per_s": {
+  "hamming.direct": 30245746,
+  "hamming.full": 153625249,
+  "perfect.direct": 2314814,
+  "perfect.full": 122486288,
+  "steane.direct": 8928571,
+  "steane.full": 308378096,
+  "surface.direct": 34408602,
+  "surface.full": 184929216
+ },
+ "batched_throughput_saturated_b16384_frames_per_s": {
+  "hamming.direct": 192045760,
+  "hamming.full": 138978191,
+  "perfect.direct": 664072632,
+  "perfect.full": 412238325,
+  "steane.direct": 441379310,
+  "steane.full": 308155281,
+  "surface.direct": 209575706,
+  "surface.full": 165801430
+ },
+ "boundary": "Lean certifies the exact strict-ternary E2M1 mathematical semantics of both networks; this record certifies empirical parity on the tested suite on one GB10 device only. The shipped dense bytes are produced from the Lean export by a lowering step outside Lean; the bytes are checked by independent evaluation, not by a kernel proof.",
+ "cases_per_line_unique_inputs": {
+  "hamming.direct": 256,
+  "hamming.full": 164086,
+  "perfect.direct": 16,
+  "perfect.full": 1039,
+  "steane.direct": 64,
+  "steane.full": 16447,
+  "surface.direct": 256,
+  "surface.full": 262399
+ },
+ "cuda": "CUDA 13.0",
+ "device": "one NVIDIA GB10",
+ "driver": "580.178.04",
+ "mismatches_per_line": {
+  "hamming.direct": 0,
+  "hamming.full": 0,
+  "perfect.direct": 0,
+  "perfect.full": 0,
+  "steane.direct": 0,
+  "steane.full": 0,
+  "surface.direct": 0,
+  "surface.full": 0
+ },
+ "negative_controls": [
+  {
+   "cases_unique_inputs": 262399,
+   "mismatches_output_lines": 1028,
+   "mismatches_unique_inputs": 1025,
+   "output_lines": 262684,
+   "outputs_sha256": "8592f14dbcea4c8bbc9d66fa3923c28ef58915417d031c37c7492d34a1bb8a2e",
+   "perturbation": "weights/dense.e2m1 byte 10432 0x20 -> 0x00 (one weight +1 -> 0), line surface.full"
+  },
+  {
+   "cases_unique_inputs": 256,
+   "mismatches_unique_inputs": 14,
+   "output_lines": 256,
+   "outputs_sha256": "5acaa6482ec215833b95359340007e149c322988e570b0444ea31eefafff2324",
+   "perturbation": "weights/signs/block.e4m3 byte 100 0x38 -> 0x40 (one block scale 1.0 -> 2.0), line surface.direct"
+  }
+ ],
+ "nonfinite_values": 0,
+ "note": "Transcribed from the sealed hardware parity record. Only the files listed under shipped_files are included; each is byte-identical to the sealed record (sha256 below). Every output was recomputed from the decoder specification by an independent checker; counts below are the recomputed values. Runner source, logs and report prose are not included.",
+ "nvcc": "V13.0.88 (Build cuda_13.0.r13.0/compiler.36424714_0)",
+ "op_locations": {
+  "matmul_all_layers": "native FP4 MMA (OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X)",
+  "readout": "warp 0 __ballot_sync bit-pack to uint64_t on GPU",
+  "relu_and_activation_pack": "scalar CUDA cores: warp predicate d[0] > 0.f / d[2] > 0.f + __ballot_sync & 0x22222222u"
+ },
+ "output_lines_total": 445326,
+ "outputs_sha256": "e09f45e6c2cc456d37b6838df04274b2432d8fecd1b3b4421144b81788ac5550",
+ "package": "packages/surface-code-nvfp4",
+ "path": "native",
+ "provenance_digests_not_shipped": {
+  "executed_runner_sha256": "bbcdcd6b12b306a9490f86ef0991bb40ad95f07055d4f1d83b7f74a6e738ef94",
+  "kit_zip_sha256": "789acf837d8564f369f34d6c93a8e68c9d414f05330e72e28520670f3d7cadac",
+  "note": "Provenance digests of files that are not shipped in this release (for example the frozen parity specification or suite inputs, the executed runner source, a kit archive or a perturbed buffer). They identify the sealed record and cannot be re-verified from the shipped files."
+ },
+ "record_kind": "transcribed_public_summary",
+ "sass_audit": {
+  "kernels": 6,
+  "omma_sf_16864_sites_per_4layer_kernel": 4,
+  "omma_sf_16864_sites_per_8layer_kernel": 8,
+  "omma_sf_16864_sites_total": 36,
+  "spill_bytes": 0,
+  "stack_bytes": 0
+ },
+ "scale_format": "NVFP4 UE4M3 per-16 block scales (all 0x38 = 1.0) read from the shipped weights/block.e4m3 and weights/signs/block.e4m3 and passed to the MMA scale operands",
+ "shipped_files": {
+  "gb10_negctl1_weight_outputs.txt": {
+   "bytes": 7066318,
+   "sha256": "8592f14dbcea4c8bbc9d66fa3923c28ef58915417d031c37c7492d34a1bb8a2e"
+  },
+  "gb10_negctl2_scale_outputs.txt": {
+   "bytes": 6632,
+   "sha256": "5acaa6482ec215833b95359340007e149c322988e570b0444ea31eefafff2324"
+  },
+  "gb10_outputs.txt": {
+   "bytes": 12529470,
+   "sha256": "e09f45e6c2cc456d37b6838df04274b2432d8fecd1b3b4421144b81788ac5550"
+  },
+  "ptxas_sm_121a.log": {
+   "bytes": 2330,
+   "sha256": "17e4adf1dfad605cccd3d523becb791215d85855a7cf3efff4b7ad9e8aff110c"
+  },
+  "sass_omma_sf_excerpt.txt": {
+   "bytes": 5448,
+   "sha256": "69c15888340c14d67aa3efa3759cf29f258c50b25e298482b3e90f3b25874b4d"
+  },
+  "sm_121a.sass": {
+   "bytes": 1021400,
+   "sha256": "b899eb831f2473c41d7547426e2b4e7643fa818aa8ca593be93f89d440c6e907"
+  }
+ },
+ "sm_arch": "sm_121a",
+ "suite": "the kit suite per line: 8-layer = all frames (perfect, Steane, surface; Hamming: single-site + 65,536 seeded random + 3*2^15 pure patterns) + all sign patterns + all golden vectors; 4-layer = all sign patterns",
+ "timing_note": "B = 1 single-frame latency, 2,000 warmed runs per line, with a fixed warp count per path (4 for the 8-layer network, 8 for the 4-layer network). event = device-side CUDA events around the kernel; launch_sync = host clock around launch + stream synchronize; roundtrip = host-to-device copy + kernel + device-to-host copy; cuda_graph_* = the same kernel launched from a CUDA graph. Batched throughput is reported separately and is not latency.",
+ "utc_end": "2026-12-18T20:24:39Z",
+ "utc_start": "2026-12-18T20:24:38Z",
+ "vectors_json_sha256": "4f9d964a06aaabbf488ccd4f7998e36a78c3b231cc61d7c2eedf8c54cf16ab8a",
+ "verifiable_digests_in_archive": {
+  "17e4adf1dfad605cccd3d523becb791215d85855a7cf3efff4b7ad9e8aff110c": [
+   "receipts/surface-code-gb10-v0.5/ptxas_sm_121a.log"
+  ],
+  "347dd6d091c18459d2f547106f697c3eae6838f73a3d0dbc0bb27bfa137a1b99": [
+   "packages/surface-code-nvfp4/weights/signs/dense.e2m1"
+  ],
+  "4f9d964a06aaabbf488ccd4f7998e36a78c3b231cc61d7c2eedf8c54cf16ab8a": [
+   "packages/surface-code-nvfp4/vectors.json"
+  ],
+  "5acaa6482ec215833b95359340007e149c322988e570b0444ea31eefafff2324": [
+   "receipts/surface-code-gb10-v0.5/gb10_negctl2_scale_outputs.txt"
+  ],
+  "5e964a41a8c3eada887b0dcb6db778980d2889e2584efadd5adcb524b0a8a645": [
+   "packages/surface-code-nvfp4/weights/block.e4m3"
+  ],
+  "69c15888340c14d67aa3efa3759cf29f258c50b25e298482b3e90f3b25874b4d": [
+   "receipts/surface-code-gb10-v0.5/sass_omma_sf_excerpt.txt"
+  ],
+  "8592f14dbcea4c8bbc9d66fa3923c28ef58915417d031c37c7492d34a1bb8a2e": [
+   "receipts/surface-code-gb10-v0.5/gb10_negctl1_weight_outputs.txt"
+  ],
+  "8a9179443da1b6ece58f0d5be506a80d5720b70934080662ec8509a0bcb3b0c9": [
+   "packages/surface-code-nvfp4/weights/dense.e2m1"
+  ],
+  "9d6f1eaa53add225ea49341e8228c13dc185dcd1dc53ab1cf38b9374456f78c0": [
+   "packages/surface-code-nvfp4/weights/signs/block.e4m3"
+  ],
+  "b899eb831f2473c41d7547426e2b4e7643fa818aa8ca593be93f89d440c6e907": [
+   "receipts/surface-code-gb10-v0.5/sm_121a.sass"
+  ],
+  "e09f45e6c2cc456d37b6838df04274b2432d8fecd1b3b4421144b81788ac5550": [
+   "receipts/surface-code-gb10-v0.5/gb10_outputs.txt"
+  ]
+ },
+ "weights_sha256": {
+  "direct_block_e4m3": "9d6f1eaa53add225ea49341e8228c13dc185dcd1dc53ab1cf38b9374456f78c0",
+  "direct_dense_e2m1": "347dd6d091c18459d2f547106f697c3eae6838f73a3d0dbc0bb27bfa137a1b99",
+  "full_block_e4m3": "5e964a41a8c3eada887b0dcb6db778980d2889e2584efadd5adcb524b0a8a645",
+  "full_dense_e2m1": "8a9179443da1b6ece58f0d5be506a80d5720b70934080662ec8509a0bcb3b0c9"
+ }
+}

@@ -1,0 +1,839 @@
+{
+  "add": {
+    "width": 9,
+    "layers": 9,
+    "heads": 1,
+    "code_count": 138,
+    "sparse_byte_offset": 0,
+    "matrices": [
+      {
+        "layer": 0,
+        "dest": 2,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 0
+      },
+      {
+        "layer": 0,
+        "dest": 2,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 64
+      },
+      {
+        "layer": 1,
+        "dest": 3,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 80
+      },
+      {
+        "layer": 1,
+        "dest": 3,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 144
+      },
+      {
+        "layer": 2,
+        "dest": 4,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 160
+      },
+      {
+        "layer": 2,
+        "dest": 4,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 224
+      },
+      {
+        "layer": 3,
+        "dest": 5,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 240
+      },
+      {
+        "layer": 3,
+        "dest": 5,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 304
+      },
+      {
+        "layer": 4,
+        "dest": 8,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 320
+      },
+      {
+        "layer": 4,
+        "dest": 8,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 384
+      },
+      {
+        "layer": 5,
+        "dest": 6,
+        "role": "QKV",
+        "shape": [
+          3,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 400
+      },
+      {
+        "layer": 5,
+        "dest": 6,
+        "role": "O",
+        "shape": [
+          1,
+          1
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 448
+      },
+      {
+        "layer": 6,
+        "dest": 2,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 464
+      },
+      {
+        "layer": 6,
+        "dest": 2,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 528
+      },
+      {
+        "layer": 7,
+        "dest": 3,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 544
+      },
+      {
+        "layer": 7,
+        "dest": 3,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 608
+      },
+      {
+        "layer": 8,
+        "dest": 7,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 624
+      },
+      {
+        "layer": 8,
+        "dest": 7,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 688
+      }
+    ]
+  },
+  "sub": {
+    "width": 9,
+    "layers": 9,
+    "heads": 1,
+    "code_count": 138,
+    "sparse_byte_offset": 69,
+    "matrices": [
+      {
+        "layer": 0,
+        "dest": 2,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 704
+      },
+      {
+        "layer": 0,
+        "dest": 2,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 768
+      },
+      {
+        "layer": 1,
+        "dest": 3,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 784
+      },
+      {
+        "layer": 1,
+        "dest": 3,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 848
+      },
+      {
+        "layer": 2,
+        "dest": 4,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 864
+      },
+      {
+        "layer": 2,
+        "dest": 4,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 928
+      },
+      {
+        "layer": 3,
+        "dest": 5,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 944
+      },
+      {
+        "layer": 3,
+        "dest": 5,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1008
+      },
+      {
+        "layer": 4,
+        "dest": 8,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1024
+      },
+      {
+        "layer": 4,
+        "dest": 8,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1088
+      },
+      {
+        "layer": 5,
+        "dest": 6,
+        "role": "QKV",
+        "shape": [
+          3,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1104
+      },
+      {
+        "layer": 5,
+        "dest": 6,
+        "role": "O",
+        "shape": [
+          1,
+          1
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1152
+      },
+      {
+        "layer": 6,
+        "dest": 2,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1168
+      },
+      {
+        "layer": 6,
+        "dest": 2,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1232
+      },
+      {
+        "layer": 7,
+        "dest": 3,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1248
+      },
+      {
+        "layer": 7,
+        "dest": 3,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1312
+      },
+      {
+        "layer": 8,
+        "dest": 7,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1328
+      },
+      {
+        "layer": 8,
+        "dest": 7,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1392
+      }
+    ]
+  },
+  "cmp": {
+    "width": 9,
+    "layers": 9,
+    "heads": 2,
+    "code_count": 132,
+    "sparse_byte_offset": 138,
+    "matrices": [
+      {
+        "layer": 0,
+        "dest": 2,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1408
+      },
+      {
+        "layer": 0,
+        "dest": 2,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1472
+      },
+      {
+        "layer": 1,
+        "dest": 3,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1488
+      },
+      {
+        "layer": 1,
+        "dest": 3,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1552
+      },
+      {
+        "layer": 2,
+        "dest": 4,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1568
+      },
+      {
+        "layer": 2,
+        "dest": 4,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1632
+      },
+      {
+        "layer": 3,
+        "dest": 5,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1648
+      },
+      {
+        "layer": 3,
+        "dest": 5,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1712
+      },
+      {
+        "layer": 4,
+        "dest": 8,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1728
+      },
+      {
+        "layer": 4,
+        "dest": 8,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1792
+      },
+      {
+        "layer": 5,
+        "dest": 6,
+        "role": "QKV",
+        "shape": [
+          3,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1808
+      },
+      {
+        "layer": 5,
+        "dest": 6,
+        "role": "O",
+        "shape": [
+          1,
+          1
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1856
+      },
+      {
+        "layer": 6,
+        "dest": 8,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1872
+      },
+      {
+        "layer": 6,
+        "dest": 8,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1936
+      },
+      {
+        "layer": 7,
+        "dest": 7,
+        "role": "QKV",
+        "shape": [
+          3,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 1952
+      },
+      {
+        "layer": 7,
+        "dest": 7,
+        "role": "O",
+        "shape": [
+          1,
+          1
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2000
+      },
+      {
+        "layer": 8,
+        "dest": 7,
+        "role": "W1",
+        "shape": [
+          4,
+          10
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2016
+      },
+      {
+        "layer": 8,
+        "dest": 7,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2080
+      }
+    ]
+  },
+  "max": {
+    "width": 6,
+    "layers": 7,
+    "heads": 2,
+    "code_count": 100,
+    "sparse_byte_offset": 204,
+    "matrices": [
+      {
+        "layer": 0,
+        "dest": 5,
+        "role": "W1",
+        "shape": [
+          4,
+          7
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2096
+      },
+      {
+        "layer": 0,
+        "dest": 5,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2160
+      },
+      {
+        "layer": 1,
+        "dest": 2,
+        "role": "QKV",
+        "shape": [
+          3,
+          7
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2176
+      },
+      {
+        "layer": 1,
+        "dest": 2,
+        "role": "O",
+        "shape": [
+          1,
+          1
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2224
+      },
+      {
+        "layer": 2,
+        "dest": 5,
+        "role": "W1",
+        "shape": [
+          4,
+          7
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2240
+      },
+      {
+        "layer": 2,
+        "dest": 5,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2304
+      },
+      {
+        "layer": 3,
+        "dest": 3,
+        "role": "QKV",
+        "shape": [
+          3,
+          7
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2320
+      },
+      {
+        "layer": 3,
+        "dest": 3,
+        "role": "O",
+        "shape": [
+          1,
+          1
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2368
+      },
+      {
+        "layer": 4,
+        "dest": 2,
+        "role": "W1",
+        "shape": [
+          4,
+          7
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2384
+      },
+      {
+        "layer": 4,
+        "dest": 2,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2448
+      },
+      {
+        "layer": 5,
+        "dest": 3,
+        "role": "W1",
+        "shape": [
+          4,
+          7
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2464
+      },
+      {
+        "layer": 5,
+        "dest": 3,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2528
+      },
+      {
+        "layer": 6,
+        "dest": 4,
+        "role": "W1",
+        "shape": [
+          4,
+          7
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2544
+      },
+      {
+        "layer": 6,
+        "dest": 4,
+        "role": "W2",
+        "shape": [
+          1,
+          4
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2608
+      }
+    ]
+  },
+  "tiny": {
+    "width": 2,
+    "layers": 2,
+    "heads": 2,
+    "code_count": 20,
+    "sparse_byte_offset": 254,
+    "matrices": [
+      {
+        "layer": 0,
+        "dest": 0,
+        "role": "QKV",
+        "shape": [
+          3,
+          3
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2624
+      },
+      {
+        "layer": 0,
+        "dest": 0,
+        "role": "O",
+        "shape": [
+          1,
+          1
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2672
+      },
+      {
+        "layer": 1,
+        "dest": 1,
+        "role": "QKV",
+        "shape": [
+          3,
+          3
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2688
+      },
+      {
+        "layer": 1,
+        "dest": 1,
+        "role": "O",
+        "shape": [
+          1,
+          1
+        ],
+        "row_bytes": 16,
+        "dense_byte_offset": 2736
+      }
+    ]
+  }
+}

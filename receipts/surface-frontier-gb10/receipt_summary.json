@@ -1,0 +1,551 @@
+{
+ "accumulation_dtype": "FP32",
+ "activation_format_at_each_matmul_input": "E2M1 (W4A4) with UE4M3 per-16 dynamic device-loaded block.e4m3 scale_vec::4X",
+ "author": "Keven Crick",
+ "b1_latency_us": {
+  "eight": {
+   "endpoint": "launch_sync",
+   "event": {
+    "endpoint": "event",
+    "p50_us": 2.464,
+    "p95_us": 3.712,
+    "p99_us": 7.392,
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "median_us": 5.344,
+   "p50_us": 5.344,
+   "p95_us": 5.44,
+   "p99_us": 6.528,
+   "roundtrip": {
+    "endpoint": "roundtrip",
+    "p50_us": 7.888,
+    "p95_us": 8.193,
+    "p99_us": 15.248,
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "runs": 10000,
+   "threads_per_block": 32,
+   "warp": "1 warp (32 threads)",
+   "warps": 1
+  },
+  "eightH": {
+   "endpoint": "launch_sync",
+   "event": {
+    "endpoint": "event",
+    "p50_us": 2.752,
+    "p95_us": 3.936,
+    "p99_us": 5.312,
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "median_us": 5.648,
+   "p50_us": 5.648,
+   "p95_us": 5.872,
+   "p99_us": 6.528,
+   "roundtrip": {
+    "endpoint": "roundtrip",
+    "p50_us": 8.0,
+    "p95_us": 8.304,
+    "p99_us": 11.392,
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "runs": 10000,
+   "threads_per_block": 32,
+   "warp": "1 warp (32 threads)",
+   "warps": 1
+  },
+  "seven": {
+   "endpoint": "launch_sync",
+   "event": {
+    "endpoint": "event",
+    "p50_us": 2.624,
+    "p95_us": 3.552,
+    "p99_us": 5.088,
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "median_us": 5.36,
+   "p50_us": 5.36,
+   "p95_us": 5.536,
+   "p99_us": 5.888,
+   "roundtrip": {
+    "endpoint": "roundtrip",
+    "p50_us": 7.808,
+    "p95_us": 8.064,
+    "p99_us": 10.304,
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "runs": 10000,
+   "threads_per_block": 32,
+   "warp": "1 warp (32 threads)",
+   "warps": 1
+  },
+  "sevenH": {
+   "endpoint": "launch_sync",
+   "event": {
+    "endpoint": "event",
+    "p50_us": 2.944,
+    "p95_us": 4.032,
+    "p99_us": 4.704,
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "median_us": 5.632,
+   "p50_us": 5.632,
+   "p95_us": 5.728,
+   "p99_us": 5.968,
+   "roundtrip": {
+    "endpoint": "roundtrip",
+    "p50_us": 7.92,
+    "p95_us": 8.224,
+    "p99_us": 9.616,
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "runs": 10000,
+   "threads_per_block": 32,
+   "warp": "1 warp (32 threads)",
+   "warps": 1
+  },
+  "six": {
+   "endpoint": "launch_sync",
+   "event": {
+    "endpoint": "event",
+    "p50_us": 2.464,
+    "p95_us": 3.2,
+    "p99_us": 4.256,
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "median_us": 5.232,
+   "p50_us": 5.232,
+   "p95_us": 5.36,
+   "p99_us": 5.52,
+   "roundtrip": {
+    "endpoint": "roundtrip",
+    "p50_us": 7.792,
+    "p95_us": 8.08,
+    "p99_us": 9.296,
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "runs": 10000,
+   "threads_per_block": 32,
+   "warp": "1 warp (32 threads)",
+   "warps": 1
+  },
+  "sixH": {
+   "endpoint": "launch_sync",
+   "event": {
+    "endpoint": "event",
+    "p50_us": 2.976,
+    "p95_us": 4.416,
+    "p99_us": 5.056,
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "median_us": 5.68,
+   "p50_us": 5.68,
+   "p95_us": 5.888,
+   "p99_us": 6.24,
+   "roundtrip": {
+    "endpoint": "roundtrip",
+    "p50_us": 7.92,
+    "p95_us": 8.192,
+    "p99_us": 9.632,
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "runs": 10000,
+   "threads_per_block": 32,
+   "warp": "1 warp (32 threads)",
+   "warps": 1
+  }
+ },
+ "batched_throughput_frames_per_s": {
+  "eight": {
+   "e2m1_b16384": 823813354.8,
+   "e2m1_b262144": 1148293836.8,
+   "e2m1_suite": 42553191.5,
+   "gpu_lut_b262144": 1266432843.5
+  },
+  "eightH": {
+   "e2m1_b16384": 913470116.0,
+   "e2m1_b262144": 1432653105.8,
+   "e2m1_suite": 39306003.4,
+   "gpu_lut_b262144": 1264966173.5
+  },
+  "seven": {
+   "e2m1_b16384": 831126667.7,
+   "e2m1_b262144": 1149179796.1,
+   "e2m1_suite": 21505376.3,
+   "gpu_lut_b262144": 1265845767.5
+  },
+  "sevenH": {
+   "e2m1_b16384": 920811555.1,
+   "e2m1_b262144": 1434911598.9,
+   "e2m1_suite": 20618556.7,
+   "gpu_lut_b262144": 1266334959.7
+  },
+  "six": {
+   "e2m1_b16384": 825806451.6,
+   "e2m1_b262144": 1148454818.7,
+   "e2m1_suite": 10899182.6,
+   "gpu_lut_b262144": 1266726585.7
+  },
+  "sixH": {
+   "e2m1_b16384": 931756141.9,
+   "e2m1_b262144": 1489446082.7,
+   "e2m1_suite": 10230179.0,
+   "gpu_lut_b262144": 1266732706.8
+  }
+ },
+ "boundary": "Lean 4.37.0 certifies the exact strict-ternary E2M1 mathematical semantics of the six concrete 3-layer and 4-layer SurfaceFrontier plans; this record certifies empirical parity and measured timing on the full 896-word suite on one NVIDIA GB10 (sm_121a) only.",
+ "cuda_version": "13.0",
+ "device": "one NVIDIA GB10 (sm_121a)",
+ "driver_version": "580.178.04",
+ "license": "Apache-2.0",
+ "mismatches_per_line": {
+  "eight": 0,
+  "eightH": 0,
+  "seven": 0,
+  "sevenH": 0,
+  "six": 0,
+  "sixH": 0
+ },
+ "negctl_mismatches": {
+  "gb10_negctl1_weight_outputs.txt": 12,
+  "gb10_negctl2_scale_outputs.txt": 28
+ },
+ "negctl_outputs_sha256": {
+  "gb10_negctl1_weight_outputs.txt": "ef4fa1bf69bc90e4dc0f19c49fa428ec8611de8f2927e2ab1d74f0c1f8cc69ab",
+  "gb10_negctl2_scale_outputs.txt": "c726bd9e9e930e25a4ffaeb4c2285fa45d4ac38c3d594022d01818caf40370c2"
+ },
+ "negctl_perturbation": [
+  {
+   "byte_offset": 1840,
+   "file": "weights/dense.e2m1",
+   "id": "negctl1_weight",
+   "line": "eight",
+   "new_hex": "0xa0",
+   "old_hex": "0xaa",
+   "suite_cases": 256
+  },
+  {
+   "byte_offset": 572,
+   "file": "weights/hooks/block.e4m3",
+   "id": "negctl2_scale",
+   "line": "eightH",
+   "new_hex": "0x40",
+   "old_hex": "0x38",
+   "suite_cases": 256
+  }
+ ],
+ "note": "Transcribed public summary (option c) from the sealed GB10 mechanical parity record. Only the files listed under shipped_files are included (each byte-identical to the sealed record); unshipped provenance artifacts (source, logs, report prose, sealed receipt JSON) are recorded under provenance_digests_not_shipped. Derived archive version: package_reference and kit_zip_sha256 moved under provenance_digests_not_shipped; every digest that equals a file shipped in this archive is listed under verifiable_digests_in_archive.",
+ "nvcc_version": "V13.0.88",
+ "op_locations": {
+  "matmul": "GPU Blackwell Tensor Core OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X (5 static sites 3-layer, 9 static sites 4-layer, 0 spills, 1 warp = 32 threads)",
+  "readout": "GPU warp-register __shfl_sync + __ballot_sync 18-bit correction word pack (lane 0 writes uint64_t)",
+  "relu_activation": "GPU warp-register __ballot_sync(f > 0.0f) step binarization fused inline into E2M1 activation registers (0 shared memory)"
+ },
+ "outputs_sha256": "d236f49fc4f997b21247bb527d6e2e542809488e178bf4423de37aa90bec6b72",
+ "package": "packages/surface-frontier",
+ "paired_gpu_lut_control_b1_latency_us": {
+  "eight": {
+   "endpoint": "launch_sync",
+   "event": {
+    "endpoint": "event",
+    "p50_us": 2.464,
+    "p95_us": 3.68,
+    "p99_us": 6.816,
+    "role": "paired_gpu_lut_control",
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "median_us": 5.312,
+   "p50_us": 5.312,
+   "p95_us": 5.408,
+   "p99_us": 6.992,
+   "role": "paired_gpu_lut_control",
+   "roundtrip": {
+    "endpoint": "roundtrip",
+    "p50_us": 7.873,
+    "p95_us": 8.192,
+    "p99_us": 14.56,
+    "role": "paired_gpu_lut_control",
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "runs": 10000,
+   "threads_per_block": 32,
+   "warp": "1 warp (32 threads)",
+   "warps": 1
+  },
+  "eightH": {
+   "endpoint": "launch_sync",
+   "event": {
+    "endpoint": "event",
+    "p50_us": 2.464,
+    "p95_us": 3.648,
+    "p99_us": 5.056,
+    "role": "paired_gpu_lut_control",
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "median_us": 5.36,
+   "p50_us": 5.36,
+   "p95_us": 5.6,
+   "p99_us": 5.856,
+   "role": "paired_gpu_lut_control",
+   "roundtrip": {
+    "endpoint": "roundtrip",
+    "p50_us": 8.0,
+    "p95_us": 8.272,
+    "p99_us": 10.241,
+    "role": "paired_gpu_lut_control",
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "runs": 10000,
+   "threads_per_block": 32,
+   "warp": "1 warp (32 threads)",
+   "warps": 1
+  },
+  "seven": {
+   "endpoint": "launch_sync",
+   "event": {
+    "endpoint": "event",
+    "p50_us": 2.592,
+    "p95_us": 3.52,
+    "p99_us": 5.056,
+    "role": "paired_gpu_lut_control",
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "median_us": 5.344,
+   "p50_us": 5.344,
+   "p95_us": 5.52,
+   "p99_us": 5.792,
+   "role": "paired_gpu_lut_control",
+   "roundtrip": {
+    "endpoint": "roundtrip",
+    "p50_us": 7.809,
+    "p95_us": 8.032,
+    "p99_us": 10.033,
+    "role": "paired_gpu_lut_control",
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "runs": 10000,
+   "threads_per_block": 32,
+   "warp": "1 warp (32 threads)",
+   "warps": 1
+  },
+  "sevenH": {
+   "endpoint": "launch_sync",
+   "event": {
+    "endpoint": "event",
+    "p50_us": 2.432,
+    "p95_us": 3.552,
+    "p99_us": 4.224,
+    "role": "paired_gpu_lut_control",
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "median_us": 5.344,
+   "p50_us": 5.344,
+   "p95_us": 5.52,
+   "p99_us": 5.648,
+   "role": "paired_gpu_lut_control",
+   "roundtrip": {
+    "endpoint": "roundtrip",
+    "p50_us": 7.92,
+    "p95_us": 8.16,
+    "p99_us": 9.344,
+    "role": "paired_gpu_lut_control",
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "runs": 10000,
+   "threads_per_block": 32,
+   "warp": "1 warp (32 threads)",
+   "warps": 1
+  },
+  "six": {
+   "endpoint": "launch_sync",
+   "event": {
+    "endpoint": "event",
+    "p50_us": 2.464,
+    "p95_us": 3.072,
+    "p99_us": 4.192,
+    "role": "paired_gpu_lut_control",
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "median_us": 5.216,
+   "p50_us": 5.216,
+   "p95_us": 5.345,
+   "p99_us": 5.472,
+   "role": "paired_gpu_lut_control",
+   "roundtrip": {
+    "endpoint": "roundtrip",
+    "p50_us": 7.792,
+    "p95_us": 8.064,
+    "p99_us": 9.249,
+    "role": "paired_gpu_lut_control",
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "runs": 10000,
+   "threads_per_block": 32,
+   "warp": "1 warp (32 threads)",
+   "warps": 1
+  },
+  "sixH": {
+   "endpoint": "launch_sync",
+   "event": {
+    "endpoint": "event",
+    "p50_us": 2.464,
+    "p95_us": 3.232,
+    "p99_us": 4.48,
+    "role": "paired_gpu_lut_control",
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "median_us": 5.376,
+   "p50_us": 5.376,
+   "p95_us": 5.584,
+   "p99_us": 5.808,
+   "role": "paired_gpu_lut_control",
+   "roundtrip": {
+    "endpoint": "roundtrip",
+    "p50_us": 7.904,
+    "p95_us": 8.144,
+    "p99_us": 9.457,
+    "role": "paired_gpu_lut_control",
+    "runs": 10000,
+    "warp": "1 warp (32 threads)"
+   },
+   "runs": 10000,
+   "threads_per_block": 32,
+   "warp": "1 warp (32 threads)",
+   "warps": 1
+  }
+ },
+ "path": "native",
+ "provenance_digests_not_shipped": {
+  "LICENSE": {
+   "sha256": "fe7581f5ffa36960b64bed7def770f88e523ea98e4fc503ae09d93d50865e0fd"
+  },
+  "REPORT.md": {
+   "sha256": "7cc66e4e53640e994c1603150ad82731b6679cb451235aa47674926db3e263a2"
+  },
+  "SHA256SUMS": {
+   "sha256": "1c346a7a7921fc59b73a4c70292bb44271d3bc100de9e819a98ff884d93a7dd2"
+  },
+  "derived_from_transcribed_summary_sha256": "5c5fc32245c89ec163d15515a12e96dd56b5660f2edb3f4a9d62a177514ee95c",
+  "gb10_live_run.log": {
+   "sha256": "04511e21cbd89fc57e2ef10205e9d65f417e1bce0852c400b370bb54c809c76c"
+  },
+  "gb10_sf_r2_receipt.json": {
+   "sha256": "4c20cfd37f42169dcfb09332e9a9a423de12c0395691e5efcf5bedf38fd91144"
+  },
+  "gb10_sf_r2_runner.cu": {
+   "sha256": "f88d3b82a2f4e197454433f3de7d4da345c2b309f22ce3c7b1770364d461ed8c"
+  },
+  "kit_zip_sha256": "4cf0c033d3bb10aa6c8fb2b11952df5861a8e4d1efbdd81eab3319a77acbb9e6",
+  "nvcc_version.txt": {
+   "sha256": "bdfae8c97a7f2b553bc5fd8891d113ee5a5e09818e3531e9bf58f80392df9a40"
+  },
+  "package_reference_leaf_tar_sha256": "1f9ac746f4e4fa3876b8b8f7c2ac89ca23d616a4e15d25858716074fd6aaf3d3",
+  "package_reference_note": "SurfaceFrontier leaf r0, tar sha256 <package_reference_leaf_tar_sha256>",
+  "ptxas_sf_r2.log": {
+   "sha256": "330f009968371a34f7a06f242d0ceb161f93e5408d827e188c4e3245b43174e0"
+  }
+ },
+ "record_kind": "transcribed_public_summary",
+ "sass_instruction": "OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X",
+ "shipped_files": {
+  "gb10_negctl1_weight_outputs.txt": {
+   "sha256": "ef4fa1bf69bc90e4dc0f19c49fa428ec8611de8f2927e2ab1d74f0c1f8cc69ab"
+  },
+  "gb10_negctl2_scale_outputs.txt": {
+   "sha256": "c726bd9e9e930e25a4ffaeb4c2285fa45d4ac38c3d594022d01818caf40370c2"
+  },
+  "gb10_outputs.txt": {
+   "sha256": "d236f49fc4f997b21247bb527d6e2e542809488e178bf4423de37aa90bec6b72"
+  },
+  "sass_omma_sf_excerpt.txt": {
+   "sha256": "28c07dee0619fe65d1992b279446c5907c1fecc610857e2d02f6cfc4ce732824"
+  },
+  "sf_r2_sm_121a.sass": {
+   "sha256": "134619085f5ec351e881133f908fc0c9b7391adb156e04e45ae63acda374b1ee"
+  }
+ },
+ "sm_arch": "sm_121a",
+ "suite": {
+  "expected_kind": "Lean 4.37.0 #eval full-domain 896-word table (six/seven/eight + sixH/sevenH/eightH)",
+  "expected_sha256": "d236f49fc4f997b21247bb527d6e2e542809488e178bf4423de37aa90bec6b72",
+  "total_cases": 896
+ },
+ "timer_method": "launch_sync (with paired event and roundtrip sub-objects; CUDA-Graph captured AB/BA)",
+ "timing_note": "B = 1 single-frame latency (10,000 paired AB/BA CUDA-Graph runs, 1 warp = 32 threads, per endpoint event/launch_sync/roundtrip), paired GPU LUT control latency, and batched throughput (frames/s) are separate measurements; batched frames per second are never latency.",
+ "utc_end": "2026-12-18T21:15:43Z",
+ "utc_start": "2026-12-18T21:15:40Z",
+ "verifiable_digests_in_archive": {
+  "134619085f5ec351e881133f908fc0c9b7391adb156e04e45ae63acda374b1ee": [
+   "receipts/surface-frontier-gb10/sf_r2_sm_121a.sass"
+  ],
+  "28c07dee0619fe65d1992b279446c5907c1fecc610857e2d02f6cfc4ce732824": [
+   "receipts/surface-frontier-gb10/sass_omma_sf_excerpt.txt"
+  ],
+  "2fe23a555be843efddf153447c42412fe72b5a0c648e30d89daa79fdc3adfcd9": [
+   "packages/surface-frontier/weights/launch.u32le"
+  ],
+  "3631a795b75e32fff9e9e7327653eda7852959960ffd3b959e9849259472c2f5": [
+   "packages/surface-frontier/weights/hooks/launch.u32le"
+  ],
+  "535918286916675b94b05c03a164174657cb7c1c85b5c721755b86b65a38719f": [
+   "packages/surface-frontier/weights/tensor.f32le"
+  ],
+  "68a3d8dd42607ed2df6a19abe3c589a3fa0832dc076c850b01d9d06db6e44dbd": [
+   "packages/surface-frontier/weights/block.e4m3"
+  ],
+  "6ea78411bee8a810b9a18819c5a4ac7c827e71678cc4d1db9a0ab8c8d8a9b2e2": [
+   "packages/surface-frontier/weights/hooks/tensor.f32le"
+  ],
+  "92f22938c44a0292a80a260153cf6a2df37e9a5ca40aeed74fab3c85d084ad4e": [
+   "packages/surface-frontier/weights/dense.e2m1"
+  ],
+  "c726bd9e9e930e25a4ffaeb4c2285fa45d4ac38c3d594022d01818caf40370c2": [
+   "receipts/surface-frontier-gb10/gb10_negctl2_scale_outputs.txt"
+  ],
+  "c82a22664486543ee667ff8551903dcc0bcc9ebc9edfdcf34582d46d0ac26564": [
+   "packages/surface-frontier/weights/hooks/block.e4m3"
+  ],
+  "d236f49fc4f997b21247bb527d6e2e542809488e178bf4423de37aa90bec6b72": [
+   "receipts/surface-frontier-gb10/gb10_outputs.txt"
+  ],
+  "ef4fa1bf69bc90e4dc0f19c49fa428ec8611de8f2927e2ab1d74f0c1f8cc69ab": [
+   "receipts/surface-frontier-gb10/gb10_negctl1_weight_outputs.txt"
+  ],
+  "f4af05a3da8b63870ceca544070e695a34a2100a84584dff174efc95e4004eb8": [
+   "packages/surface-frontier/weights/hooks/dense.e2m1"
+  ]
+ },
+ "warp_label": "1 warp (32 threads)",
+ "weights_sha256": {
+  "weights_block_e4m3": "68a3d8dd42607ed2df6a19abe3c589a3fa0832dc076c850b01d9d06db6e44dbd",
+  "weights_dense_e2m1": "92f22938c44a0292a80a260153cf6a2df37e9a5ca40aeed74fab3c85d084ad4e",
+  "weights_hooks_block_e4m3": "c82a22664486543ee667ff8551903dcc0bcc9ebc9edfdcf34582d46d0ac26564",
+  "weights_hooks_dense_e2m1": "f4af05a3da8b63870ceca544070e695a34a2100a84584dff174efc95e4004eb8",
+  "weights_hooks_launch_u32le": "3631a795b75e32fff9e9e7327653eda7852959960ffd3b959e9849259472c2f5",
+  "weights_hooks_tensor_f32le": "6ea78411bee8a810b9a18819c5a4ac7c827e71678cc4d1db9a0ab8c8d8a9b2e2",
+  "weights_launch_u32le": "2fe23a555be843efddf153447c42412fe72b5a0c648e30d89daa79fdc3adfcd9",
+  "weights_tensor_f32le": "535918286916675b94b05c03a164174657cb7c1c85b5c721755b86b65a38719f"
+ }
+}

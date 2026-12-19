@@ -1,0 +1,43 @@
+=== Blackwell sm_121a OMMA.SF.16864 SASS Excerpt (gb10_v05_mech_runner.cu) ===
+23:		Function : _Z8shot_v05ILi4ELi1ELb0EEv4PlanIXT_EEPK5uint4PKjPKmPmPj
+189:        /*0520*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R8, R20, R4, R28, R29, URZ ;   /* 0x71d01c140804747f */
+343:        /*09f0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R8, R20, R4, R28, R29, URZ ;   /* 0x71d01c140804747f */
+497:        /*0ec0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R8, R20, R4, R28, R29, URZ ;   /* 0x71d01c140804747f */
+667:        /*1410*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R8, R12, R4, R29, R28, URZ ;   /* 0x71c01d0c0804747f */
+908:		Function : _Z8shot_v05ILi4ELi8ELb0EEv4PlanIXT_EEPK5uint4PKjPKmPmPj
+1074:        /*0520*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R8, R20, R4, R28, R29, URZ ;   /* 0x71d01c140804747f */
+1228:        /*09f0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R8, R20, R4, R28, R29, URZ ;   /* 0x71d01c140804747f */
+1382:        /*0ec0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R8, R20, R4, R28, R29, URZ ;   /* 0x71d01c140804747f */
+1552:        /*1410*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R8, R12, R4, R29, R28, URZ ;   /* 0x71c01d0c0804747f */
+1793:		Function : _Z8shot_v05ILi8ELi4ELb0EEv4PlanIXT_EEPK5uint4PKjPKmPmPj
+1959:        /*0520*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+2113:        /*09f0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+2267:        /*0ec0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+2421:        /*1390*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+2575:        /*1860*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+2729:        /*1d30*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+2883:        /*2200*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+3053:        /*2750*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R6, R8, R16, R17, URZ ;   /* 0x711010060c08747f */
+3398:		Function : _Z8shot_v05ILi8ELi1ELb0EEv4PlanIXT_EEPK5uint4PKjPKmPmPj
+3564:        /*0520*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+3718:        /*09f0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+3872:        /*0ec0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+4026:        /*1390*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+4180:        /*1860*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+4334:        /*1d30*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+4488:        /*2200*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+4658:        /*2750*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R6, R8, R16, R17, URZ ;   /* 0x711010060c08747f */
+5003:		Function : _Z8shot_v05ILi4ELi8ELb1EEv4PlanIXT_EEPK5uint4PKjPKmPmPj
+5169:        /*0520*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R8, R20, R4, R28, R29, URZ ;   /* 0x71d01c140804747f */
+5373:        /*0b80*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R8, R20, R4, R28, R29, URZ ;   /* 0x71d01c140804747f */
+5577:        /*11e0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R8, R20, R4, R28, R29, URZ ;   /* 0x71d01c140804747f */
+5795:        /*18b0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R8, R12, R4, R29, R28, URZ ;   /* 0x71c01d0c0804747f */
+5984:		Function : _Z8shot_v05ILi8ELi4ELb1EEv4PlanIXT_EEPK5uint4PKjPKmPmPj
+6150:        /*0520*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+6354:        /*0b80*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+6558:        /*11e0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+6762:        /*1840*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+6966:        /*1ea0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+7170:        /*2500*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+7374:        /*2b60*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R20, R8, R28, R29, URZ ;  /* 0x71d01c140c08747f */
+7592:        /*3230*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R12, R6, R8, R16, R17, URZ ;   /* 0x711010060c08747f */

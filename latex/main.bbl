@@ -1,0 +1,194 @@
+\begin{thebibliography}{10}
+
+\bibitem{AnkerMarvian2025}
+Benjamin Anker and Milad Marvian.
+\newblock Compressing syndrome measurement sequences.
+\newblock arXiv:2509.07288v1, \url{https://arxiv.org/abs/2509.07288}, September
+  2025.
+
+\bibitem{AshikhminLaiBrun2019}
+Alexei Ashikhmin, Ching-Yi Lai, and Todd~A. Brun.
+\newblock Quantum data-syndrome codes.
+\newblock {\em IEEE Journal on Selected Areas in Communications},
+  38(3):449--462, 2020.
+\newblock \url{https://doi.org/10.1109/JSAC.2020.2968997} (arXiv:1907.01393).
+
+\bibitem{Bausch2024alphaqubit}
+Johannes Bausch, Andrew~W. Senior, Francisco J.~H. Heras, Thomas Edlich, et~al.
+\newblock Learning high-accuracy error decoding for quantum processors.
+\newblock {\em Nature}, 635:834--840, 2024.
+
+\bibitem{Bodeker2025interp}
+Lukas B{\"o}deker, Luc J.~B. Kusters, and Markus M{\"u}ller.
+\newblock On the interpretability of neural network decoders.
+\newblock arXiv:2502.20269, \url{https://arxiv.org/abs/2502.20269}, February
+  2025.
+
+\bibitem{ChamberlandRonagh2018}
+Christopher Chamberland and Pooya Ronagh.
+\newblock Deep neural decoders for near term fault-tolerant experiments.
+\newblock {\em Quantum Science and Technology}, 3(4):044002, 2018.
+
+\bibitem{ChaoReichardt2017}
+Rui Chao and Ben~W. Reichardt.
+\newblock Quantum error correction with only two extra qubits.
+\newblock {\em Physical Review Letters}, 121(5):050502, 2018.
+
+\bibitem{Chu2026intrinsic}
+Chia-Tung Chu.
+\newblock The intrinsic cost of quantum syndrome extraction.
+\newblock arXiv:2609.39705v2, \url{https://arxiv.org/abs/2609.39705}, September
+  2026.
+
+\bibitem{Crick2026iwsp}
+Keven Crick.
+\newblock Certified weight-space programming in hardware-native {E2M1}
+  ({NVFP4}).
+\newblock Zenodo v1.0.0, \url{https://doi.org/10.5281/zenodo.25392967} (Concept
+  DOI \texttt{10.5281/zenodo.25392966}), December 2026.
+
+\bibitem{Rouhani2023mx}
+Bita Darvish~Rouhani, Ritchie Zhao, Ankit More, Mathew Hall, Alireza
+  Khodamoradi, et~al.
+\newblock Microscaling data formats for deep learning.
+\newblock arXiv:2310.10537, \url{https://arxiv.org/abs/2310.10537}, October
+  2023.
+
+\bibitem{DehmelLi2026}
+Frederick Dehmel and Shilun Li.
+\newblock A symplectic proof of the quantum singleton bound.
+\newblock arXiv:2602.20186v3, \url{https://arxiv.org/abs/2602.20186}, February
+  2026.
+
+\bibitem{DelfosseReichardt2020}
+Nicolas Delfosse and Ben~W. Reichardt.
+\newblock Short {Shor}-style syndrome sequences.
+\newblock arXiv:2008.05051v1, \url{https://arxiv.org/abs/2008.05051}, August
+  2020.
+
+\bibitem{Ehatamm2026}
+Mattias Ehatamm, Yi~Lee, Xiaodi Wu, and Runzhou Tao.
+\newblock End-to-end formalization of quantum error correction.
+\newblock arXiv:2605.16523v1, \url{https://arxiv.org/abs/2605.16523}, May 2026.
+
+\bibitem{Fujiwara2014qds}
+Yuichiro Fujiwara.
+\newblock Ability of stabilizer quantum error correction to protect itself from
+  its own imperfection.
+\newblock {\em Physical Review A}, 90(6):062304, 2014.
+
+\bibitem{Govindankutty2026smt}
+Arun Govindankutty.
+\newblock Generalised bit-vector abstractions for formal verification of
+  quantum error-detection and entanglement circuits over $\{H, X,
+  \text{C-NOT}\}$.
+\newblock arXiv:2610.03794, \url{https://arxiv.org/abs/2610.03794}, October
+  2026.
+
+\bibitem{Hasan2026cuverflo}
+Mahadi Hasan, Anamul~Hoque Emtiaj, Xiayan Ji, and Wenxi Wang.
+\newblock {CuVerFlo}: An agentic harness for generating formally verified
+  {Rust} {CUDA} kernels.
+\newblock arXiv:2612.29125v1, \url{https://arxiv.org/abs/2612.29125}, December
+  2026.
+
+\bibitem{He2026qecert}
+Keming He, Jiahan Chen, Enji Xiong, Zhongyi Ni, et~al.
+\newblock {QECert}: Formal foundations for quantum error-correction theory in
+  {Lean}.
+\newblock arXiv:2611.05047v1, \url{https://arxiv.org/abs/2611.05047}, November
+  2026.
+
+\bibitem{IEEE754}
+{IEEE Computer Society}.
+\newblock {IEEE} standard for floating-point arithmetic ({IEEE} std 754-2019).
+\newblock IEEE, \url{https://doi.org/10.1109/IEEESTD.2019.8766229}, 2019.
+
+\bibitem{Jain2026qeclean}
+Stavan Jain, Nithin Raveendran, and Aws Albarghouthi.
+\newblock Specifying \& verifying quantum error-correcting codes.
+\newblock arXiv:2611.21236v1, \url{https://arxiv.org/abs/2611.21236}, November
+  2026.
+
+\bibitem{Jiang2026synth}
+Hongjian Jiang, Matthew Hague, Philipp R{\"u}mmer, and Anthony~Widjaja Lin.
+\newblock Synthesis and verification of transformer programs (technical
+  report).
+\newblock arXiv:2602.16473v2, \url{https://arxiv.org/abs/2602.16473}, February
+  2026.
+
+\bibitem{KrastanovJiang2017}
+Stefan Krastanov and Liang Jiang.
+\newblock Deep neural network probabilistic decoder for stabilizer codes.
+\newblock {\em Scientific Reports}, 7:11003, 2017.
+
+\bibitem{Lindner2023tracr}
+David Lindner, J{\'a}nos Kram{\'a}r, Sebastian Farquhar, Matthew Rahtz, Thomas
+  McGrath, and Vladimir Mikulik.
+\newblock {Tracr}: Compiled transformers as a laboratory for interpretability.
+\newblock arXiv:2301.05062, \url{https://arxiv.org/abs/2301.05062}, January
+  2023.
+
+\bibitem{Malarchick2026window}
+Rylan Malarchick.
+\newblock The verifier side of speculative window decoding: A predictability
+  bracket, a machine-checked blast-radius bound, and a decoder-agnostic recover
+  loop.
+\newblock arXiv:2607.13062v2, \url{https://arxiv.org/abs/2607.13062}, July
+  2026.
+
+\bibitem{Mehta2026wsp}
+Yash Mehta, Chandan Singh, Weijia Xu, Richard~J. Antonello, Adeen Flinker,
+  et~al.
+\newblock Interpretable weight-space programming builds transparent
+  transformers and brain encoding models.
+\newblock arXiv:2611.18114v1, \url{https://arxiv.org/abs/2611.18114}, November
+  2026.
+
+\bibitem{Shaw2024alta}
+Peter Shaw, James Cohan, Jacob Eisenstein, Kenton Lee, Jonathan Berant, and
+  Kristina Toutanova.
+\newblock {ALTA}: Compiler-based analysis of transformers.
+\newblock arXiv:2410.18077v2, \url{https://arxiv.org/abs/2410.18077}, October
+  2024.
+
+\bibitem{Tansuwannont2022adaptive}
+Theerapat Tansuwannont, Balint Pato, and Kenneth~R. Brown.
+\newblock Adaptive syndrome measurements for {Shor}-style error correction.
+\newblock {\em Quantum}, 7:1075, 2023.
+
+\bibitem{TomitaSvore2014}
+Yu~Tomita and Krysta~M. Svore.
+\newblock Low-distance surface codes under realistic quantum noise.
+\newblock {\em Physical Review A}, 90(6):062320, 2014.
+
+\bibitem{TorlaiMelko2017}
+Giacomo Torlai and Roger~G. Melko.
+\newblock Neural decoder for topological codes.
+\newblock {\em Physical Review Letters}, 119:030501, 2017.
+
+\bibitem{Wang2026scaling}
+Zhai Wang, Muchun Yang, Boyu Jin, and Di~Luo.
+\newblock Scaling laws for neural quantum error decoding.
+\newblock arXiv:2612.02250, \url{https://arxiv.org/abs/2612.02250}, December
+  2026.
+
+\bibitem{Weiss2021rasp}
+Gail Weiss, Yoav Goldberg, and Eran Yahav.
+\newblock Thinking like transformers.
+\newblock arXiv:2106.06981, \url{https://arxiv.org/abs/2106.06981}, June 2021.
+
+\bibitem{YangChiang2024crasp}
+Andy Yang and David Chiang.
+\newblock Counting like transformers: Compiling temporal counting logic into
+  softmax transformers.
+\newblock arXiv:2404.04393v2, \url{https://arxiv.org/abs/2404.04393}, April
+  2024.
+
+\bibitem{YePalsberg2026}
+John~Zhuoyang Ye and Jens Palsberg.
+\newblock Parametric proof-carrying compilation for quantum error-correction.
+\newblock arXiv:2611.12985v2, \url{https://arxiv.org/abs/2611.12985}, November
+  2026.
+
+\end{thebibliography}

@@ -1,0 +1,4 @@
+name = "NoisySurfaceCodeNVFP4"
+defaultTargets = ["NoisySurfaceCodeNVFP4"]
+[[lean_lib]]
+name = "NoisySurfaceCodeNVFP4"

@@ -1,0 +1,6 @@
+# empirical, outside Lean; independent re-enumeration of the staged third-party Trial-Helium circuit model (its layout, parallel 4-layer schedule, 623 single faults per round) vs its published counts; plus the Lean surface lookup and a space-time single-fault table under that model
+schedule,fail_1r_ideal,pub,fail_1r_minweight_s1,pub,fail_3r_majority_by_round,pub,by_kind,pub,reproduces,r2_85_label_set_equal,lean_lookup_1r,lean_lookup_3r_majority,spacetime_table_3r
+N/N,20,20,103,103,[20; 103; 20],[20; 103; 20],{"anc": 12; "cnot": 108; "data": 23; "meas": 0},{"anc": 12; "cnot": 108; "data": 23; "meas": 0},True,,105,[32; 97; 20],28
+REV,40,40,121,121,[40; 121; 40],[40; 121; 40],{"anc": 24; "cnot": 154; "data": 23; "meas": 0},{"anc": 24; "cnot": 154; "data": 23; "meas": 0},True,,124,[36; 119; 40],40
+TS,0,0,85,85,[0; 85; 0],[0; 85; 0],{"anc": 0; "cnot": 62; "data": 23; "meas": 0},{"anc": 0; "cnot": 62; "data": 23; "meas": 0},True,True,89,[18; 81; 0],0
+Z/Z,20,20,103,103,[20; 103; 20],[20; 103; 20],{"anc": 12; "cnot": 108; "data": 23; "meas": 0},{"anc": 12; "cnot": 108; "data": 23; "meas": 0},True,,108,[22; 103; 20],28

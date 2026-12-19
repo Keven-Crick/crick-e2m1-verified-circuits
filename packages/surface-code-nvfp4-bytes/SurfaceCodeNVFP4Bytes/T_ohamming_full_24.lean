@@ -1,0 +1,4 @@
+import SurfaceCodeNVFP4Bytes.W_hamming_full
+open SurfaceCodeNVFP4 SurfaceCodeNVFP4.Shallow LowerL3
+set_option maxRecDepth 16000
+theorem T_ohamming_full_24 : LowerL3.emit dall_hamming_full 8 ((((stages hamming).2.2).drop 24).take 6) os_hamming_full_18 = some (ox_hamming_full_24, os_hamming_full_24) := by decide +kernel

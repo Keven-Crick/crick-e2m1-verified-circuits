@@ -1,0 +1,123 @@
+{
+ "accumulation_dtype": "FP32",
+ "activation_format_at_each_matmul_input": {
+  "O": "E2M1 (W4A4)",
+  "QKV": "E2M1 (W4A4)",
+  "W1": "E2M1 (W4A4)",
+  "W2": "E2M1 (W4A4)"
+ },
+ "boundary": "Lean certifies the exact E2M1-weight mathematical semantics; this record certifies empirical parity on the tested suite and single GB10 device only. E2M1 rounding of activations is not covered by the Lean theorems of this package.",
+ "cases_per_network": {
+  "add": 1468,
+  "cmp": 1468,
+  "max": 1195,
+  "sub": 1468,
+  "tiny": 1468
+ },
+ "cubin_sha256": "5ba20a9a28e6038de76e0d5baf6dd4985072006b75bef4e2ac7e36850f78d649",
+ "cuda": "CUDA Driver API 13.0 (13000)",
+ "device": "one NVIDIA GB10",
+ "downcast_rounding_modes": {
+  "e2m1_to_fp16_to_fp32_unpack": "exact widening (cvt.rn.f16x2.e2m1x2 + cvt.f32.f16)",
+  "fp32_to_e2m1_after_hardmax_winner": "hardware cvt.rn.satfinite.e2m1x2.f32 (round-to-nearest-even, finite saturation [-6, +6])",
+  "fp32_to_e2m1_after_qkv": "hardware cvt.rn.satfinite.e2m1x2.f32 (round-to-nearest-even, finite saturation [-6, +6])",
+  "fp32_to_e2m1_after_relu_w1": "hardware cvt.rn.satfinite.e2m1x2.f32 (round-to-nearest-even, finite saturation [-6, +6])",
+  "fp32_to_e2m1_after_residual_add": "hardware cvt.rn.satfinite.e2m1x2.f32 (round-to-nearest-even, finite saturation [-6, +6])"
+ },
+ "driver": "580.178.04",
+ "gpu_kernel_ms_per_network_batched": {
+  "add": 0.390144,
+  "cmp": 0.699665,
+  "max": 0.688593,
+  "sub": 0.374001,
+  "tiny": 0.683153
+ },
+ "mismatches_per_network": {
+  "add": 0,
+  "cmp": 0,
+  "max": 0,
+  "sub": 0,
+  "tiny": 0
+ },
+ "negative_controls": [
+  {
+   "cases": 1468,
+   "mismatches": 490,
+   "perturbation": "dense.e2m1 byte 420 0xA4->0x04 (one weight, -1 -> 0), network add"
+  },
+  {
+   "cases": 1468,
+   "mismatches": 1402,
+   "perturbation": "nvfp4.e4m3 byte 86 0x38->0x40 (one block scale, 1.0 -> 2.0), network add"
+  }
+ ],
+ "negctl_outputs_sha256": null,
+ "nonfinite_values": 0,
+ "note": "Transcribed from the sealed hardware parity record. Only the files listed under shipped_files are included; each is byte-identical to the sealed record (sha256 below). Logs, runner sources and report prose are not included. This record has no per-case outputs file; counts are as recorded.",
+ "nvcc": "V13.0.88 (Build cuda_13.0.r13.0/compiler.36424714_0)",
+ "op_locations": {
+  "activation_quant": "native Blackwell hardware FP4 converter (cvt.rn.satfinite.e2m1x2.f32 -> F2FP.SATFINITE.E2M1.F32.PACK_AB_MERGE_C)",
+  "attention_score_and_argmax": "scalar FP32 CUDA cores (q_j * k_i; chronological scan 0 <= i < j; null candidate score=0.0f value=0.0f; replace iff score >= best so newest maximizing row wins ties; non-tensor-core GPU op)",
+  "e2m1_unpack": "native Blackwell hardware FP4 unpack (cvt.rn.f16x2.e2m1x2 -> F2FP.F16.E2M1.UNPACK_B + cvt.f32.f16)",
+  "host_io_and_compare": "aarch64 C++20 via dlopen(libcuda.so.1)",
+  "matmul_O": "native FP4 MMA (OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X)",
+  "matmul_QKV": "native FP4 MMA (OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X)",
+  "matmul_W1": "native FP4 MMA (OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X, D-03 scale-row mapping m_sf = gid + 8*(tid & 1))",
+  "matmul_W2": "native FP4 MMA (OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X)",
+  "relu": "scalar FP32 CUDA cores (fmaxf(d, 0.0f), non-tensor-core GPU op)",
+  "residual_add": "scalar FP32 CUDA cores (old_x + delta, non-tensor-core GPU op)"
+ },
+ "outputs_sha256": null,
+ "package": "packages/verified-rasp",
+ "path": "native",
+ "provenance_digests_not_shipped": {
+  "executed_runner_sha256": "91c1d0a4f8dc572ad8e1cdd48f85283ed63f2b2afe0bbbd27578e50d0625c50a",
+  "note": "Provenance digests of files that are not shipped in this release (for example the frozen parity specification or suite inputs, the executed runner source, a kit archive or a perturbed buffer). They identify the sealed record and cannot be re-verified from the shipped files.",
+  "parity_spec_sha256": "f9f5f51d8acc8b53775bb1e73cc24ef7e05a32a5d1b7dc22edf0425e1552a08c"
+ },
+ "readout_values_per_network": {
+  "add": 12063,
+  "cmp": 2936,
+  "max": 10101,
+  "sub": 11862,
+  "tiny": 1468
+ },
+ "record_kind": "transcribed_public_summary",
+ "sass_audit": {
+  "f2fp_f16_e2m1_count": 35,
+  "f2fp_satfinite_e2m1_count": 9,
+  "kernels": 4,
+  "ldl_stl_count": 0,
+  "max_registers": 32,
+  "nonzero_spill_or_stack": 0,
+  "omma_sf_16864_count": 4,
+  "warnings": 0
+ },
+ "shipped_files": {
+  "sass_omma_sf_excerpt.txt": {
+   "sha256": "4ba9f117d44f1581c3fe62dba4bac4ef51d2ed24388c9ca961d8667e5fa66f0a"
+  },
+  "silon_rasp_gb10_omma_sf_sm_121a.cubin": {
+   "sha256": "5ba20a9a28e6038de76e0d5baf6dd4985072006b75bef4e2ac7e36850f78d649"
+  },
+  "sm_121a.sass": {
+   "sha256": "c467c8276b31d7670ef657e120249d3ab5644b71507b22164ef40ba10bee22d1"
+  }
+ },
+ "sm_arch": "sm_121a",
+ "timing_note": "Batched GPU kernel time for the whole suite per network; not single-frame latency.",
+ "total_gpu_kernel_ms_batched": 2.83556,
+ "utc_end": "2026-12-18T18:23:34Z",
+ "utc_start": "2026-12-18T18:23:33Z",
+ "verifiable_digests_in_archive": {
+  "4ba9f117d44f1581c3fe62dba4bac4ef51d2ed24388c9ca961d8667e5fa66f0a": [
+   "receipts/verified-rasp-gb10/sass_omma_sf_excerpt.txt"
+  ],
+  "5ba20a9a28e6038de76e0d5baf6dd4985072006b75bef4e2ac7e36850f78d649": [
+   "receipts/verified-rasp-gb10/silon_rasp_gb10_omma_sf_sm_121a.cubin"
+  ],
+  "c467c8276b31d7670ef657e120249d3ab5644b71507b22164ef40ba10bee22d1": [
+   "receipts/verified-rasp-gb10/sm_121a.sass"
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+23:		Function : _Z11shot_scaledILi4ELb0EEv4PlanIXT_EEPK5uint4PKjPKmPmPj
+141:        /*03a0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R10, RZ, R27, R28, URZ ;        /* 0x71c01b0a0404747f */
+181:        /*04e0*/               @P3 OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R16, R16, R4, RZ, R25, R28, URZ ;       /* 0x71c019041010347f */
+187:        /*0510*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R20, R20, R4, RZ, R9, R28, URZ ;        /* 0x71c009041414747f */
+263:        /*0770*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R12, R12, R2, RZ, R33, R28, URZ ;       /* 0x71c021020c0c747f */
+289:        /*0840*/               @P1 OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R2, RZ, R35, R28, URZ ;         /* 0x71c023020404147f */
+293:        /*0860*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R8, R2, RZ, R31, R28, URZ ;         /* 0x71c01f020808747f */
+297:        /*0880*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R24, R24, R2, RZ, R37, R28, URZ ;       /* 0x71c025021818747f */
+361:        /*0a80*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R16, R16, R2, RZ, R15, R28, URZ ;       /* 0x71c00f021010747f */
+365:        /*0aa0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R20, R20, R2, RZ, R13, R28, URZ ;       /* 0x71c00d021414747f */
+460:		Function : _Z11shot_scaledILi3ELb0EEv4PlanIXT_EEPK5uint4PKjPKmPmPj
+580:        /*03b0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R20, R20, R30, RZ, R34, R25, URZ ;      /* 0x7190221e1414747f */
+620:        /*04f0*/               @P0 OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R16, R16, R20, RZ, R32, R25, URZ ;      /* 0x719020141010047f */
+624:        /*0510*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R12, R12, R20, RZ, R28, R25, URZ ;      /* 0x71901c140c0c747f */
+672:        /*0690*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R8, R16, RZ, R0, R25, URZ ;         /* 0x719000100808747f */
+676:        /*06b0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R16, RZ, R2, R25, URZ ;         /* 0x719002100404747f */
+769:		Function : _Z11shot_scaledILi4ELb1EEv4PlanIXT_EEPK5uint4PKjPKmPmPj
+847:        /*0260*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R8, RZ, R19, R16, URZ ;         /* 0x710013080404747f */
+975:        /*0660*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R8, R20, RZ, R19, R16, URZ ;        /* 0x710013140808747f */
+1087:        /*09e0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R20, R4, R20, RZ, R9, R16, URZ ;        /* 0x710009140414747f */
+1215:        /*0de0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R8, R14, RZ, R21, R16, URZ ;        /* 0x7100150e0808747f */
+1301:        /*1090*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R14, RZ, R9, R16, URZ ;         /* 0x7100090e0404747f */
+1399:        /*13a0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R8, R14, RZ, R5, R16, URZ ;         /* 0x7100050e0808747f */
+1519:        /*1760*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R14, RZ, R23, R16, URZ ;        /* 0x7100170e0404747f */
+1645:        /*1b50*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R8, RZ, R11, R16, URZ ;         /* 0x71000b080404747f */
+1731:        /*1e00*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R12, R12, R8, RZ, R5, R16, URZ ;        /* 0x710005080c0c747f */
+1910:		Function : _Z11shot_scaledILi3ELb1EEv4PlanIXT_EEPK5uint4PKjPKmPmPj
+1988:        /*0260*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R12, R12, R4, RZ, R19, R0, URZ ;        /* 0x700013040c0c747f */
+2116:        /*0660*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R12, RZ, R19, R0, URZ ;         /* 0x7000130c0404747f */
+2230:        /*09f0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R20, R4, R20, RZ, R15, R0, URZ ;        /* 0x70000f140414747f */
+2354:        /*0dd0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R12, RZ, R15, R0, URZ ;         /* 0x70000f0c0404747f */
+2444:        /*10a0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R8, R8, R14, RZ, R5, R0, URZ ;          /* 0x7000050e0808747f */
+2619:		Function : _Z11lookup_ctrlPKmS0_Pm

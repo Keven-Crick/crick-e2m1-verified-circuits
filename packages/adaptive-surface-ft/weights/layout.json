@@ -1,0 +1,38 @@
+{
+  "layers": [
+    {
+      "rows": 109,
+      "columns": 321,
+      "stride": 384,
+      "offset": 0,
+      "scale_offset": 0,
+      "bias": true,
+      "relu": true
+    },
+    {
+      "rows": 210,
+      "columns": 110,
+      "stride": 128,
+      "offset": 20928,
+      "scale_offset": 2616,
+      "bias": true,
+      "relu": true
+    },
+    {
+      "rows": 8,
+      "columns": 210,
+      "stride": 256,
+      "offset": 34368,
+      "scale_offset": 4296,
+      "bias": false,
+      "relu": false
+    }
+  ],
+  "round_offsets": [
+    0,
+    64,
+    128
+  ],
+  "prefix_offset": 192,
+  "unit": 320
+}

@@ -1,0 +1,776 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.88in,top=0.85in,bottom=0.88in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,shapes.geometric}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Exact E2M1 Circuits in Lean 4: Compiled Transformers, Quantum Error-Correction Decoders, and NVFP4 Execution},
+  pdfauthor={Keven Crick},
+  pdfsubject={Weight-Space Programming, E2M1, NVFP4, Hard Attention, RASP, Quantum Error-Correction Decoders, Blackwell GB10, Lean 4}
+]{hyperref}
+\emergencystretch=2.6em
+
+% Colorblind-safe cohesive palette
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{CrimsonAccent}{HTML}{991B1B}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{TintAmber}{HTML}{FEF7EC}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4.5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8.5pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Captions
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=5.5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Exact E2M1 Circuits in Lean 4: Compiled Transformers, QEC Decoders, and NVFP4 Execution}}
+\fancyhead[R]{\footnotesize\color{SlateText}v1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments (upright definition style for clean monospace identifiers)
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Callout boxes
+\newtcolorbox{scopebox}[1]{
+  colback=TintBlue,
+  colframe=NavyAccent!70,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  boxrule=0.6pt,arc=2pt
+}
+\newtcolorbox{epistemicbox}[1]{
+  colback=TintAmber,
+  colframe=AmberAccent!75,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\newcommand{\LeanTag}{\textsf{\scriptsize\color{NavyAccent}[Lean-Proved]}}
+\newcommand{\SiliconTag}{\textsf{\scriptsize\color{TealAccent}[Empirical GB10 Silicon]}}
+\newcommand{\ReadbackTag}{\textsf{\scriptsize\color{AmberAccent}[Independent CPU Check]}}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} Exact E2M1 Circuits in Lean 4: Compiled Transformers,\\[4pt]
+  Quantum Error-Correction Decoders, and NVFP4 Execution}\\[10pt]
+  {\large\bfseries Keven Crick}\\[3pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+\end{center}
+\vspace{5pt}
+
+\begin{abstract}
+\noindent
+Weight-space programming constructs fixed, untrained transformer parameter tables that execute symbolic algorithms without approximation. When targeting modern 4-bit floating-point accelerators (\texttt{E2M1} / \texttt{NVFP4}), however, two persistent gaps separate theoretical constructions from deployed hardware: (i)~the absence of a machine-checked compiler guaranteeing all-length semantic soundness and rounding invariance, and (ii)~the absence of end-to-end execution parity on physical \texttt{NVFP4} tensor cores.
+
+This paper unifies eleven independent pure-core \texttt{Lean~4.37.0} (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}) packages of compiled transformer circuits and quantum error-correction decoders (covering distance-$3$ and distance-$7$ stabilizer codes alongside multi-round and adaptive syndrome-decoding bounds), shipped unmodified side by side with eight audited physical \texttt{NVIDIA GB10} (\texttt{sm\_121a}) \nolinkurl{OMMA.SF.16864} silicon execution records and eight archived noise-model CSVs, maintaining a strict separation between kernel-proved semantics, external computations, and empirical silicon parity:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=3pt]
+  \item \textbf{Bit-Register Sequence Compiler and Static Rounding Certificates (\texttt{VerifiedRASP}, $28$ theorems) \LeanTag:} A deterministic compiler maps every program built from $\{-1, 0, 1\}$-affine updates (with optional ReLU or $0/1$ clip) and newest-strictly-earlier hard-attention lookups to sparse residual layers whose stored weights lie unconditionally in $\{0, \pm 1, \pm 2\} \subset \texttt{E2M1}$. Exact equivalence with the source interpreter holds at every position and length (\texttt{compile\_sound}, \texttt{compile\_dyadic}), and from an input-magnitude bound $k \ge 1$ a static budget bounds every intermediate in $[-b, b]$ so any integer rounding fixing $[-b, b]$ (covering integer round-to-nearest-even on the \texttt{BF16}, \texttt{FP16}, and \texttt{FP32} significand grids for all four benchmarks: addition, subtraction, comparison, and running maximum, static budget $\le 80$) is exact. Here \texttt{E2M1} is the \emph{weight storage format only}; no theorem in \texttt{VerifiedRASP} certifies 4-bit activations.
+  \item \textbf{Architectural Minimality and \texttt{E2M1}-vs-$\mathbb{R}$ Width Separation \LeanTag:} Within an explicitly stated position-free, strictly-past hard-attention summary interface with fixed terminal readout and zero terminal $a$-bit ($a_L = \texttt{false}$), $(D, H, d_{\mathrm{model}}, d_{\mathrm{ff}}) = (2, 1, 2, 0)$ is minimal for unsigned comparison, and width~$1$ fails at every fixed depth. In a fixed scalar residual block, realizing $x + 5\,\mathrm{ReLU}(x)$ requires two \texttt{E2M1} ReLU units whereas real weights require one.
+  \item \textbf{W4A4-Exact Boolean Coprocessor Compilation (\texttt{VerifiedCoprocessor}, $34$ theorems) \LeanTag:} Specializing source registers to bits keeps every expression-tree node strictly inside $\{-2, -1, 0, +1, +2\} \subset \texttt{E2M1}$, certifying exactness in Lean's per-node integer rounding model for any rounding fixing $[-2, 2]$ (including \texttt{E2M1}, \texttt{FP8}, \texttt{BF16}, \texttt{FP16}, and \texttt{FP32}), for four exported networks: depth-$\le 2$ \texttt{Dyck-2} (two bracket types, nesting depth at most~$2$, exact at every length, rejecting depth-$3$ words such as \texttt{((()))}; $35$ layers, width $28$), Steane $[[7, 1, 3]]$ Pauli-frame QEC recovery (ideal noise-free syndromes, exact recovery for at most one affected site via per-lane Hamming lookup; $104$ layers, width $71$), measured-syndrome Steane decoding ($80$ layers, width $57$), and parameterized parity clauses ($54$ layers, width $5$ for default lags $[0, 2, 4, 6]$).
+  \item \textbf{Shallow Distance-$3$ Decoders and Kernel-Checked Dense Bytes (\texttt{SurfaceCodeNVFP4 v0.5} [$51$ thms] and \nolinkurl{surface-code-nvfp4-bytes}) \LeanTag:} Compiles parallel ReLU decoders with strict-ternary $\{-1, 0, +1\}$ weights and intermediates in $[-2, 2]$ for four distance-$3$ stabilizer codes---rotated surface $[[9, 1, 3]]$, five-qubit $[[5, 1, 3]]$, Steane $[[7, 1, 3]]$ (independent formalization), and quantum Hamming $[[15, 7, 3]]$---in at most $8$ layers (full frame) and $4$ layers (direct measured signs), proved equal to the exact decoder specification $(\texttt{signal}, \texttt{choose}(\texttt{signal}))$ for \emph{all} rounding formats, frames, and sign lists under code-capacity, single-site, ideal one-round syndromes. Using \nolinkurl{surface-code-nvfp4-bytes} (importing \nolinkurl{surface-code-nvfp4} unmodified): A companion Lean package checks in the kernel that the shipped dense bytes decode to the proved networks for every rounding format and input. The correspondence between the Lean literals and the shipped files is checked by an external byte comparison, the dense-evaluation and decoding definitions are stated for review, and block scales (all 1.0) are not modelled.
+  \item \textbf{Multi-Round Syndrome Bounds, Space-Time Decoders, and Adaptive Staircase (\nolinkurl{NoisySurfaceCodeNVFP4} [$24$ thms], \nolinkurl{six-check-circuit-boundary} [$5$ thms], \texttt{SurfaceFrontier} [$11$ thms], \nolinkurl{spacetime-nvfp4-silonv3} [$19$ thms], \nolinkurl{spacetime-nvfp4-leapfrog} [$8$ thms], \nolinkurl{adaptive-surface-ft} [$11$ thms]) \LeanTag:} Formalizes three-round single-fault modelled histories on rotated $[[9,1,3]]$ (plus Steane $[[7,1,3]]$ and $[[15,1,3]]$ Reed--Muller): proving an immediate end-of-round-$2$ obstruction, a tight $r \ge 6$ fixed $\mathbb{F}_2$-linear lower bound, $3$- and $4$-layer hook-tail ternary decoders, a three-tier weight-$\le 4$ closing-measurement staircase ($7$-fixed / $6$-adaptive ideal closure in \nolinkurl{six-check-circuit-boundary}, $8$-fixed / $7$-adaptive noisy closing readout in \nolinkurl{spacetime-nvfp4-silonv3} and \nolinkurl{adaptive-surface-ft}, and depth-$\le 7$ impossibility vs.\ depth-$8$ sufficiency for closing controlled-gate fault containment on $h = 0$ in \nolinkurl{adaptive-surface-ft}, with an in-Lean $1{,}630$-path bare-ancilla catalogue), and an unconditional $6$-bit side-information lower bound with two-stage strict-threshold ($> 0$) decoders (\nolinkurl{spacetime-nvfp4-leapfrog}, no hardware claim).
+  \item \textbf{Distance-$7$ Shared-Tile Shor $[[49,1,7]]$ and Quantum Golay $[[23,1,7]]$ Decoders (\nolinkurl{silon-cubed-decoders}) \LeanTag:} Certifies the \texttt{shor49} $16 \times 64$ strictly ternary tile and five-stage recovery for every Pauli of support $\le 3$ under ideal syndromes (\texttt{Shor49.solution}), proves odd-length repetition recovery for every $t$ (\texttt{Repetition.recover}), and, for \texttt{golay23}, certifies only the $2{,}048$-entry recovery \texttt{words} table, gated readout identity, and joint $X/Z$ recovery (\texttt{Golay.decoded}, \texttt{Golay.gated}, \texttt{Golay.readPrefix}, \texttt{Golay.both})---not the \texttt{golay23} address layers or packed \texttt{E2M1}/\texttt{E4M3} weight files (checked outside Lean). A shared $64$-byte lookup table is smaller and direct popcount + XOR needs no table; no speed advantage is demonstrated.
+  \item \textbf{Physical Blackwell \texttt{GB10} (\texttt{sm\_121a}) \texttt{OMMA.SF.16864} Empirical Parity Receipts \SiliconTag:} Executing unmodified exported \texttt{dense.e2m1} and \texttt{block.e4m3}/\texttt{nvfp4.e4m3} buffers on one physical \texttt{NVIDIA GB10} via audited zero-spill \texttt{OMMA.SF.16864} instructions yields zero mismatches across eight separate receipts: \texttt{VerifiedCoprocessor} ($0 / 581{,}205$ Lean bits \texttt{2b78efc6}), \texttt{VerifiedRASP} ($0 / 38{,}430$ readouts), \texttt{SurfaceCodeNVFP4 v0.5} shallow ($0 / 445{,}326$ recomputed output lines \texttt{e09f45e6}, $B = 1$ device-event / launch+sync medians $< 10\,\mu\mathrm{s}$ on all $8$ lines), \texttt{v0.4} deep baseline ($0 / 41{,}572$ Lean bits \texttt{31f80d1c}), \texttt{SurfaceFrontier} ($0 / 896$ full-domain Lean outputs \texttt{d236f49f}, $10{,}000$ paired AB/BA runs against a GPU LUT control: not faster at $B = 1$), \nolinkurl{spacetime-nvfp4-silonv3} ($0 / 3{,}523$ Lean output lines \texttt{5cf0306e}, $39/39$ checker PASS: compact $256$/$512$\,B LUTs faster on every endpoint and in batch), \nolinkurl{silon-cubed-decoders} ($0 / 508{,}180$ Shor events and $0 / 4{,}194{,}304$ joint Golay pairs; lookup tables and direct popcount are faster than the networks), and \nolinkurl{adaptive-surface-ft} ($0 / 456$ selector outputs \texttt{4a870739}, $39/39$ checker PASS; no lookup-table comparison was recorded, and no speed advantage is claimed).
+\end{enumerate}
+\end{abstract}
+
+\begin{epistemicbox}{Hard Epistemic Boundary: Lean Kernel Semantics vs.\ Physical Silicon Parity}
+\small
+Every claim in this paper is explicitly tagged with its verification basis:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \LeanTag{} denotes theorems formally proved inside pure-core \texttt{Lean~4.37.0} (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}, strictly standard axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$). \textbf{Lean certifies exact mathematical semantics and abstract value-preserving rounding; it does not model any GPU microarchitecture, PTX/SASS instruction, or IEEE~754 NaN/infinity/signed-zero edge case.}
+  \item \SiliconTag{} denotes empirical execution parity measured on one physical \texttt{NVIDIA GB10} (\texttt{sm\_121a}) device on the named test suites and execution paths only. In particular, for \texttt{VerifiedRASP}, activation \texttt{E2M1} (\texttt{W4A4}) exactness on the $7{,}067$-case suite is an empirical observation only and is \emph{not} covered by the Lean theorems.
+  \item \ReadbackTag{} denotes external CPU readback / desk-model cross-checks of exported binary weight buffers outside Lean (noting that \texttt{VerifiedCoprocessor}'s bundled \texttt{readback.py} is the package's own script, corroborated by an independent desk re-implementation).
+\end{itemize}
+\end{epistemicbox}
+
+\tableofcontents
+\vspace{4pt}
+
+%======================================================================
+\section{Introduction and Systems Motivation}
+\label{sec:intro}
+%======================================================================
+
+Compiling symbolic algorithms directly into fixed transformer parameter tables---starting from RASP~\cite{Weiss2021rasp} and explored in Tracr~\cite{Lindner2023tracr}, ALTA~\cite{Shaw2024alta}, C-RASP~\cite{YangChiang2024crasp}, transformer-program verification~\cite{Jiang2026synth}, and interpretable weight-space programming~\cite{Mehta2026wsp}---provides deterministic, zero-training neural circuits whose execution semantics are completely transparent. In prior work (\texttt{CertifiedIWSP}~\cite{Crick2026iwsp}), we formalized two hand-crafted scalar-\texttt{E2M1} circuits for \texttt{Dyck-1} recognition and $L$-bit binary addition. Scaling beyond isolated hand proofs to nested multi-bracket parsers (\texttt{Dyck-2}) and quantum error-correction decoders (Steane $[[7, 1, 3]]$ recovery) requires a verified compiler, while deploying exported 4-bit buffers onto modern microscaling hardware~\cite{Rouhani2023mx} requires audited end-to-end silicon parity.
+
+Figure~\ref{fig:pipeline} illustrates our two-layer verification architecture. All symbolic compilation guarantees live inside pure-core \texttt{Lean~4.37.0} \LeanTag{} and hold universally at every input length. Independently, the unmodified exported binary weight and scale buffers execute on physical \texttt{NVIDIA GB10} (\texttt{sm\_121a}) hardware \SiliconTag{}, with op-by-op SASS auditing and deliberate in-memory negative controls demonstrating sensitivity to a single weight nibble (both suites) and a single block scale (\texttt{VerifiedRASP}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={rectangle, draw=NavyAccent, fill=TintBlue, rounded corners=2pt, thick, minimum height=1.08cm, align=center, font=\scriptsize},
+  ebox/.style={rectangle, draw=AmberAccent, fill=TintAmber, rounded corners=2pt, thick, minimum height=1.08cm, align=center, font=\scriptsize},
+  sbox/.style={rectangle, draw=TealAccent, fill=RowShade, rounded corners=2pt, thick, minimum height=1.08cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=6pt]}, thick, SlateText}
+]
+  \node[box, minimum width=2.45cm] (src) at (0, 0) {\textbf{Source Program}\\Bit / Int Registers\\(\texttt{set}, \texttt{select\_last})};
+  \node[box, minimum width=2.75cm] (cmp) at (3.45, 0) {\textbf{Lean 4 Compiler}\\Sparse Residual Layers\\+ Sparse Packed Stream};
+  \node[ebox, minimum width=2.75cm] (exp) at (6.95, 0) {\textbf{Dense Interchange}\\Exporter + \texttt{dense.e2m1}\\(\{0,$\pm 1$,$\pm 2$\}) \& \texttt{0x38} scales};
+  \node[sbox, minimum width=3.15cm] (gpu) at (10.75, 0) {\textbf{Physical GB10 (\texttt{sm\_121a})}\\Native \texttt{OMMA.SF.16864}\\+ \texttt{F2FP.SATFINITE.E2M1}};
+
+  \draw[arr] (src) -- (cmp);
+  \draw[arr, AmberAccent] (cmp) -- (exp);
+  \draw[arr, TealAccent, dashed] (exp) -- (gpu);
+
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, NavyAccent, thick] (-1.22, -0.74) -- (4.82, -0.74) node[midway, below=6pt, font=\scriptsize\bfseries, color=NavyAccent] {Lean Kernel Boundary \LeanTag};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, AmberAccent, thick] (5.58, -0.74) -- (8.32, -0.74) node[midway, below=6pt, font=\scriptsize\bfseries, color=AmberAccent!90!black] {Export / Layout};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, TealAccent, thick] (9.18, -0.74) -- (12.32, -0.74) node[midway, below=6pt, font=\scriptsize\bfseries, color=TealAccent] {Empirical Parity \SiliconTag};
+\end{tikzpicture}
+\caption{End-to-end verified compilation and physical Blackwell \texttt{GB10} execution pipeline. Lean kernel proofs \LeanTag{} cover compilation and the sparse packed stream; compiled export to \texttt{compiled.json} and zero-padded \texttt{dense.e2m1}/\texttt{e4m3} interchange layouts are checked outside the kernel; physical \texttt{NVIDIA GB10} execution provides empirical parity \SiliconTag.}
+\label{fig:pipeline}
+\end{figure}
+
+%======================================================================
+\section{Source Language, \texorpdfstring{\texttt{E2M1}}{E2M1} Encoding, and Deterministic Compilation}
+\label{sec:compiler}
+%======================================================================
+
+\subsection{Scalar \texttt{E2M1} Alphabet, Nibble Layout, and Dense Interchange}
+
+The 4-bit floating-point payload alphabet \texttt{E2M1} (1 sign bit, 2 exponent bits, 1 mantissa bit~\cite{Rouhani2023mx}) represents the fifteen distinct values $\{0, \pm 0.5, \pm 1, \pm 1.5, \pm 2, \pm 3, \pm 4, \pm 6\}$. Across the exported binaries, \texttt{VerifiedRASP} emits five nibbles---codes $0, 2, 4, 10, 12$, encoding $\{0, +1, +2, -1, -2\}$---while \texttt{VerifiedCoprocessor} emits four nibbles---codes $0, 2, 4, 10$, encoding $\{0, +1, +2, -1\}$---stored two nibbles per byte (low nibble first) in \texttt{sparse.e2m1} and row-major $32$-padded \texttt{dense.e2m1}, paired with unit \texttt{UE4M3} per-$16$ block scales (\texttt{0x38}) and unit FP32 tensor scales. Inside Lean, coefficients are stored as doubled signed integers ($\{0, \pm 2, \pm 4\}$ in \texttt{VerifiedRASP}; $\{0, \pm 2, +4\}$ in \texttt{VerifiedCoprocessor}) for exact division-free arithmetic; lossless 4-bit sparse nibble round-trip packing is proved by \texttt{pack\_e2m1} (\texttt{VerifiedRASP}) and \texttt{code\_ok}, \texttt{pair\_ok}, \nolinkurl{compile_pack_roundtrip}, \texttt{packed\_boot}, and \texttt{packed\_sound} (\texttt{VerifiedCoprocessor}). The exported \texttt{compiled.json} files are checked byte-identical against compiled Lean export evaluation (not a kernel proof), while \texttt{dense.e2m1}, \texttt{block.e4m3}, \texttt{tensor.f32le}, and \texttt{layout.json} are portable interchange buffers checked outside Lean. Table~\ref{tab:formats} contrasts the certified exact integer intervals across floating-point formats proved in Lean.
+
+\begin{table}[htbp]
+\centering
+\caption{\LeanTag{} Certified exact integer rounding intervals and emitted \texttt{E2M1} nibble codes (all four benchmarks of \texttt{VerifiedRASP} have static budget $\le 80$; all four circuits of \texttt{VerifiedCoprocessor} stay strictly inside $[-2, 2]$).}
+\label{tab:formats}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Format / Code} & \textbf{Signif.\ Bits} & \textbf{Certified Exact Integer Range} & \textbf{Coverage Across Compiled Circuits} \\
+\midrule
+\texttt{E2M1} (\texttt{W4A4}) & $2$ (payload) & $[-2, 2]$ (emitted: $0,2,4,10[,12]$) & All $4$ \texttt{VerifiedCoprocessor} circuits ($0,2,4,10$) \LeanTag{}; \texttt{VerifiedRASP} weights ($0,2,4,10,12$) only \\
+\rowcolor{RowShade}
+\texttt{FP8 E5M2} & $3$ & $[-8, 8]$ & All $4$ \texttt{VerifiedCoprocessor} circuits \LeanTag{} \\
+\texttt{FP8 E4M3} & $4$ & $[-16, 16]$ & All $4$ \texttt{VerifiedCoprocessor} circuits \LeanTag{} \\
+\rowcolor{RowShade}
+\texttt{BF16} & $8$ & $[-256, 256]$ ($257$ non-representable) & All $4$ \texttt{VerifiedRASP} ($\le 80$) + all $4$ \texttt{VerifiedCoprocessor} circuits \LeanTag{} \\
+\texttt{FP16} (\texttt{binary16}) & $11$ & $[-2048, 2048]$ & All $4$ \texttt{VerifiedRASP} + all $4$ \texttt{VerifiedCoprocessor} circuits \LeanTag{} \\
+\rowcolor{RowShade}
+\texttt{FP32} (\texttt{binary32}) & $24$ & $[-16{,}777{,}216,\, 16{,}777{,}216]$ & All $4$ \texttt{VerifiedRASP} + all $4$ \texttt{VerifiedCoprocessor} circuits \LeanTag{} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Bit-Register Sequence Programs and \texttt{VerifiedRASP} Compilation}
+
+A \texttt{VerifiedRASP} program is a finite list of instructions over $n$ integer channels:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt,topsep=2.5pt]
+  \item \texttt{set d m f}: evaluates an affine form $f$ with coefficients and bias strictly in $\{-1, 0, 1\}$, optionally applies $\mathrm{ReLU}(x) = \max(x, 0)$ or a $0/1$ clip, and overwrites channel $d$;
+  \item \texttt{select\_last\_where d k v}: adds to channel $d$ the value of channel $v$ at the newest strictly earlier position $j < i$ where channel $k$ is positive (or $0$ if no such position exists).
+\end{itemize}
+Each instruction lowers deterministically to a sparse residual layer: either a ReLU feed-forward update (all taps reading the pre-layer state, modifying one destination wire) or a single strictly-causal rightmost hard-attention head (query $1$, key $2k - 1$, fallback score and value $0$, breaking score ties in favour of the newer position). No softmax, positional encoding, layer normalization, or learned scale factor is used.
+
+\begin{theorem}[Compiler Soundness, \texttt{E2M1} Packing, and Static Rounding Certificates \LeanTag{}]
+\label{thm:rasp}
+In \texttt{VerifiedRASP/Solution.lean}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{All-Length Exactness} (\texttt{compile\_sound}, \texttt{compile\_dyadic}, \texttt{compile\_prefix}, \texttt{compile\_append}): For every program and every integer input stream, the compiled circuit matches the source interpreter at every position in both exact integer and exact dyadic evaluators, with causal prefix invariance (outputs below $L$ depend only on inputs below $L$).
+  \item \textbf{Unconditional \texttt{E2M1} Weight Emission} (\texttt{compile\_wf}, \texttt{pack\_e2m1}, \texttt{compile\_packed}): Every emitted weight across every program lies in $\{0, \pm 1, \pm 2\} \subset \texttt{E2M1}$ with zero extra hypotheses, and 4-bit nibble packing round-trips exactly.
+  \item \textbf{Static Rounding Invariance} (\nolinkurl{compile_rounding_invariant}, \nolinkurl{compile_bitwise}, \nolinkurl{automatic_certificate}, \texttt{fp\_bounds}, \nolinkurl{nearest_formats}, \nolinkurl{compile_nearest}, \texttt{bf16\_limit}): Given an input-magnitude bound $k \ge 1$, a static budget computes $b$ bounding every expression-tree node in $[-b, b]$. Any integer rounding rule fixing $[-b, b]$ (including integer round-to-nearest-even on the \texttt{BF16}, \texttt{FP16}, and \texttt{FP32} significand grids~\cite{IEEE754}---fixing $[-256, 256]$, $[-2048, 2048]$, and $[-2^{24}, 2^{24}]$, while $257$ fails $8$-bit significand exactness) reproduces the source output bit-for-bit at every length.
+  \item \textbf{Four Compiled Benchmarks} (\nolinkurl{compiled_addition}, \nolinkurl{compiled_subtraction}, \nolinkurl{compiled_comparison}, \texttt{compiled\_max}): LSB-first binary addition, subtraction, unsigned comparison ($[A < B]$ and $[A = B]$), and running maximum over $\{0, 1, 2\}$ achieve static budgets $24, 24, 40, 80 \le 80$ (\nolinkurl{benchmark_budgets}, \nolinkurl{benchmark_formats}) and are therefore exact at every length under exact arithmetic and any integer rounding fixing $[-80, 80]$ (\texttt{BF16}, \texttt{FP16}, \texttt{FP32}).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Weight Format vs.\ Activation Format in \texttt{VerifiedRASP}]
+In \texttt{VerifiedRASP}, \texttt{E2M1} refers strictly to the \emph{weight storage format}. Because the certified static budget reaches $80$ (even though observed peaks on the $7{,}067$-case suite are $\le 2$, and $\le 4$ for \texttt{tiny}), \textbf{no Lean theorem in \texttt{VerifiedRASP} certifies 4-bit (\texttt{E2M1}) rounding of activations or intermediates}.
+\end{remark}
+
+%======================================================================
+\section{Architectural Minimality and \texorpdfstring{\texttt{E2M1}}{E2M1}-vs-Real Width Separation}
+\label{sec:minimality}
+%======================================================================
+
+Consider the position-free, strictly-past hard-attention model with raw bit-pair inputs, affine input maps, strictly-earlier rightmost hard attention (ties to newest, affine score in key row for fixed query, values reported without indices), and fixed terminal readout.
+
+\begin{theorem}[Comparison Minimality and \texttt{E2M1} Width Separation \LeanTag{}]
+\label{thm:min}
+In \nolinkurl{VerifiedRASP/Solution.lean}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Exact Tuple Minimality} (\nolinkurl{comparison_spec}, \nolinkurl{comparison_upper}, \nolinkurl{comparison_heads}, \nolinkurl{comparison_depth}, \nolinkurl{comparison_width}): Linked to unsigned comparison via \texttt{comparison\_spec}, within this model $(D, H, d_{\mathrm{model}}, d_{\mathrm{ff}}) = (2, 1, 2, 0)$ is attained by a $2$-layer, $1$-head, width-$2$, zero-FFN \texttt{E2M1}-weight circuit deciding $[A < B]$ at every length with a zero terminal pair ($a_L = \texttt{false}$), and every coordinate is minimal: $H = 0$ is constant; $D = 1$ fails even if the output receives the winning raw pair for every affine score at once; and $d_{\mathrm{model}} = 1$ fails.
+  \item \textbf{All-Depth Width-$1$ Impossibility} (\nolinkurl{comparison_width_all_depths}): Residual width~$1$ cannot decide unsigned comparison at \emph{any} fixed depth $D$ within the stated scalar summary interface (strictly-past attention, no BOS/null row, no positional features, arbitrary terminal decoder seeing only terminal summaries, over any linear order with cancellation). Other attention interfaces are not covered.
+  \item \textbf{\texttt{E2M1}-vs-$\mathbb{R}$ Width Separation} (\nolinkurl{width_one_obstruction}, \nolinkurl{width_separation}): In the fixed scalar residual block $4x + o \cdot \mathrm{ReLU}(w x + b) + 2c$ (doubled coefficients), no single \texttt{E2M1} ReLU unit realizes $x + 5\,\mathrm{ReLU}(x)$ on $\{0, 1, 2\}$, whereas two \texttt{E2M1} units realize it exactly (while real weights require only one unit with slope $5$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketches]
+For \texttt{comparison\_width\_all\_depths} (\texttt{Depth.lean}: \texttt{universalCollision}, \texttt{noFixed}), a scalar summary is determined entirely by the set of strictly-past values together with the newest row (any nonconstant affine score is injective on the scalar range, and a constant score returns the newest row). Taking blocks $P = 00^{[n+1]}01$ and $Q = 00^{[n+1]}10$, the words $PQ(PQ)^n$ and $QP(PQ)^n$ (newest first) have opposite $[A < B]$ values yet induce identical terminal summaries after $n$ refinement layers, proved inductively with a general common tail. For \texttt{width\_one\_obstruction}, matching $f(0) = 0, f(1) = 6, f(2) = 12$ requires doubled product $o \cdot w = 20$ (real slope $5$); exhausting the finite \texttt{E2M1} pairs $(o, w)$ proves $5$ is missed, whereas $2 \cdot \mathrm{ReLU}(2x) + 1 \cdot \mathrm{ReLU}(x)$ yields $5\,\mathrm{ReLU}(x)$ with two \texttt{E2M1} units.
+\end{proof}
+
+%======================================================================
+\section{\texorpdfstring{\texttt{W4A4}}{W4A4}-Exact Boolean Coprocessor Compilation: \texorpdfstring{\texttt{Dyck-2}}{Dyck-2} and Steane QEC}
+\label{sec:coprocessor}
+%======================================================================
+
+In \texttt{VerifiedCoprocessor}, constraining every source register to a single bit $\{0, 1\}$ prevents unbounded integer growth and unlocks a uniform \textbf{\texttt{W4A4}-exact} guarantee in Lean's per-node integer rounding model. Writing $R(x) = \max(x, 0)$, Boolean operations compile directly into unit-scale \texttt{E2M1} ReLU gadgets:
+\begin{equation}
+  \mathrm{AND}(x, y) = R(x + y - 1), \qquad \mathrm{NOR}(x, y) = R(1 - x - y), \qquad \mathrm{XOR}(x, y) = R(x - y) + R(y - x),
+  \label{eq:bool-gadgets}
+\end{equation}
+with residual overwrite subtracting $R(d)$ from old destination $d$, and attention clearing scratch wire~$0$, querying the newest matching past row with $(q, k) = (1, 2k - 1)$, and copying back into the destination wire.
+
+\begin{theorem}[W4A4-Exact {$[-2, 2]$} Integer-Rounding Invariance and Compiled Coprocessors \LeanTag{}]
+\label{thm:coproc}
+\mbox{}
+Across the seven core modules of the \texttt{VerifiedCoprocessor} library (\texttt{Compiler}, \texttt{Precision}, \texttt{Brackets}, \texttt{Syndrome}, \texttt{Steane}, \texttt{Pauli}, re-exported via \texttt{Solution}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Uniform Per-Node Integer-Rounding Exactness:} Every intermediate scalar across all partial sums, products, ReLU inputs, attention scores, and comparison operands lies strictly inside $\{-2, -1, 0, +1, +2\} \subset \texttt{E2M1}$ (proved backwards through residual overwrites as well). Consequently, in Lean's per-node integer rounding model (no fractions, subnormals, or NaN), \emph{any} rounding rule fixing $[-2, 2]$---including integer round-to-nearest-even \texttt{E2M1} (saturation $\pm 6$), \texttt{FP8} (\texttt{E4M3} $[-16, 16]$, \texttt{E5M2} $[-8, 8]$), \texttt{BF16} $[-256, 256]$, \texttt{FP16} $[-2048, 2048]$, and \texttt{FP32} $[-2^{24}, 2^{24}]$---reproduces every output bit identically at every length. Agreement with the silicon \texttt{W4A4} path (activations quantized at matmul inputs, FP32 accumulation, FP32 ReLU/hard-max) is empirical.
+  \item \textbf{Depth-$\le 2$ \texttt{Dyck-2} Recognizer (exported: $35$ layers, width $28$, $173$ nonzeros, $141$\,B packed):} Recognizes two bracket types at nesting depth at most~$2$ exactly at every length (rejecting depth-$3$ words such as \texttt{((()))}), proved equivalent to an independent finite stack parser at \emph{every prefix}, including after the first error (\texttt{dyck\_correct}, \texttt{dyck\_exact}, \texttt{aperiodic}; internally via $p + f$ depth tracking in \texttt{Brackets.parser\_invariant}).
+  \item \textbf{Steane $[[7, 1, 3]]$ QEC Recovery (exported: $104$ layers, width $71$, $580$ nonzeros, $466$\,B packed) and Measured-Syndrome Decoder ($80$ layers, width $57$, $388$ nonzeros, $322$\,B packed):} Assumes \textbf{ideal (noise-free) syndromes} and decodes each lane via standard Hamming syndrome lookup. On classical $7$-qubit Pauli frames, \texttt{steane\_exact} holds for arbitrary streams while \texttt{frame\_recovery} and \texttt{direct\_recovery} prove exact recovery (zeroing all seven residual Pauli symbols to \texttt{IIIIIII}) for \textbf{at most one affected site} (identity or any single-qubit $X, Y, Z$ error).
+  \item \textbf{Parameterized Parity Clauses (\texttt{syndrome\_verifier}):} Compiles arbitrary lag-offset parity clauses (exported default lags $[0, 2, 4, 6]$: $54$ layers, width $5$, $220$ nonzeros, $210$\,B packed).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  nodebox/.style={rectangle, draw=NavyAccent, fill=TintBlue, rounded corners=2pt, thick, minimum height=0.88cm, align=center, font=\scriptsize},
+  qbox/.style={rectangle, draw=TealAccent, fill=RowShade, rounded corners=2pt, thick, minimum height=0.88cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=5.5pt]}, thick, SlateText}
+]
+  \node[font=\bfseries\scriptsize, color=NavyAccent, anchor=west] at (-0.2, 2.35) {(a) Depth-$\le 2$ \texttt{Dyck-2} Compiled Flow ($35$ layers, width $28$, $141$\,B packed \LeanTag)};
+  \node[nodebox, minimum width=2.4cm] (d1) at (1.1, 1.55) {Token $(o_t, s_t)$\\open / square bit};
+  \node[nodebox, minimum width=2.9cm] (d2) at (4.35, 1.55) {Attention Lookups\\$p$: prev open; $f$: newest\\equal-dir pair; outer type};
+  \node[nodebox, minimum width=2.7cm] (d3) at (7.75, 1.55) {Depth \& Type Check\\$d_t = p + f \in \{0,1,2\}$\\error latch (depth $\ge 3$ rej.)};
+  \node[nodebox, minimum width=2.2cm] (d4) at (10.85, 1.55) {Prefix Output\\$d_t = 0 \land \neg \mathrm{err}$\\$=$ stack parser};
+  \draw[arr] (d1) -- (d2);
+  \draw[arr] (d2) -- (d3);
+  \draw[arr] (d3) -- (d4);
+
+  \node[font=\bfseries\scriptsize, color=TealAccent, anchor=west] at (-0.2, 0.35) {(b) Steane $[[7,1,3]]$ QEC Recovery Flow ($104$ layers, width $71$, $466$\,B packed \LeanTag)};
+  \node[qbox, minimum width=2.4cm] (s1) at (1.1, -0.45) {7-Qubit Frame\\$(X_1\dots X_7, Z_1\dots Z_7)$\\chronological stream};
+  \node[qbox, minimum width=2.9cm] (s2) at (4.35, -0.45) {6 Ideal Checks\\$Z$-synd.\ $(g_1,g_2,g_3)$\\$X$-synd.\ $(g_1,g_2,g_3)$};
+  \node[qbox, minimum width=2.7cm] (s3) at (7.75, -0.45) {Per-Lane Hamming\\$3$-bit binary lookup\\$\to$ 1-site $X/Y/Z$ fix};
+  \node[qbox, minimum width=2.2cm] (s4) at (10.85, -0.45) {Residual Frame\\$\mathrm{XOR}$ recovery\\(\texttt{IIIIIII} if $\le 1$ site)};
+  \draw[arr, TealAccent] (s1) -- (s2);
+  \draw[arr, TealAccent] (s2) -- (s3);
+  \draw[arr, TealAccent] (s3) -- (s4);
+\end{tikzpicture}
+\caption{\LeanTag{} Compiled dataflow architectures in \texttt{VerifiedCoprocessor} (W4A4-exact in Lean's per-node integer rounding model): (a)~depth-$\le 2$ \texttt{Dyck-2} stack-invariant tracking across $35$ exported layers (rejecting depth-$\ge 3$ words); (b)~Steane $[[7,1,3]]$ Pauli-frame syndrome extraction and per-lane Hamming recovery across $104$ exported layers (ideal syndromes; residual \texttt{IIIIIII} for at most one affected site).}
+\label{fig:coproc-flow}
+\end{figure}
+
+\begin{example}[Worked Walkthroughs: Depth-$\le 2$ \texttt{Dyck-2} and Steane $Y_3$ Recovery \LeanTag{}]
+\label{ex:walkthrough}
+\mbox{}
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Depth-$\le 2$ \texttt{Dyck-2} (proof-internal sketch of \texttt{Brackets.parser\_invariant}):} On \texttt{([])[]}, position~$0$ (\texttt{(}) sets $p = 1$, outer type $= \text{round}$; position~$1$ (\texttt{[}) sets consecutive-open $f = 1$, depth $p + f = 2$; position~$2$ (\texttt{]}) follows an open so it checks against previous token (\text{square}, match) and drops $p \to 0$, depth $= 1$; position~$3$ (\texttt{)}) checks against saved outer type (\text{round}, match) and drops depth to $0$; \texttt{[]} returns depth $0$ with error $= 0$ (\texttt{ACCEPT}). On \texttt{([)]}, position~$2$ mismatches previous open (\text{square}), latching error $= 1$ (\texttt{REJECT}); similarly depth-$3$ \texttt{((()))} latches overflow error (\texttt{REJECT}).
+  \item \textbf{Steane $[[7, 1, 3]]$ (\texttt{frame\_recovery}/\texttt{direct\_recovery} instance):} On Pauli frame \texttt{IIYIIII} ($Y$ on qubit~$3$, carrying both $X_3$ and $Z_3$), both the $Z$-check and $X$-check syndromes equal \texttt{110} (LSB-first $(g_1, g_2, g_3) = (1, 1, 0)$, value~$3$). Both decoders emit $Y$ on qubit~$3$, yielding residual frame \texttt{IIIIIII}.
+\end{itemize}
+\end{example}
+
+%======================================================================
+\section{Shallow Strict-Ternary Distance-\texorpdfstring{$3$}{3} QEC Decoders (\texorpdfstring{\texttt{SurfaceCodeNVFP4 v0.5}}{SurfaceCodeNVFP4 v0.5})}
+\label{sec:surfacecode}
+%======================================================================
+
+The third independent Lake package, \texttt{SurfaceCodeNVFP4} (\texttt{v0.5}), generalizes verified strict-ternary QEC decoding beyond the Steane $[[7, 1, 3]]$ code to a family of four distance-$3$ stabilizer codes: the rotated surface code $[[9, 1, 3]]$ (which is degenerate: $28$ identity and single-site Pauli errors map to $24$ distinct syndromes, with pairs $(Z_0, Z_3)$, $(X_1, X_2)$, $(Z_5, Z_8)$, $(X_6, X_7)$ equivalent modulo stabilizers), the five-qubit Laflamme code $[[5, 1, 3]]$, an independent formalization of the Steane code $[[7, 1, 3]]$, and the quantum Hamming code $[[15, 7, 3]]$ (using the parity-check layout of Chao and Reichardt~\cite{ChaoReichardt2017}). Every network weight is strictly ternary ($\{-1, 0, +1\} \subset \texttt{E2M1}$), and the package retains the earlier deep compiled decoder (\texttt{v0.4}) and its $33$ theorems unchanged alongside the $11$ new shallow parallel ReLU theorems (\texttt{Dense.lean}'s $9$ dense-lowering theorems include $2$ of the $33$, \texttt{dense\_wf} and \texttt{dense\_roundtrip}, for $51$ distinct theorems in total).
+
+\begin{theorem}[Shallow Strict-Ternary QEC Decoders and Universal Specification Exactness \LeanTag{}]
+\label{thm:surface}
+In \texttt{SurfaceCodeNVFP4.Solution} (namespace \texttt{SurfaceCodeNVFP4.Shallow}; \texttt{Staged.lean} and \texttt{Solution.lean}, $11$ main audited theorems) and \texttt{SurfaceCodeNVFP4.Dense} ($9$ deep-lowering theorems, axiom-audited in \texttt{verify\_all}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Strict-Ternary Weights, $[-2, 2]$ Range, and Depth $\le 8$ (\nolinkurl{compileShallowQEC_wf}, \nolinkurl{compileShallowQEC_range}, \nolinkurl{compileShallowQEC_depth_bound}):} For every code satisfying \texttt{Fits} (at most $8$ checks and at most $15$ taps per check), all compiled weights lie in $\{-1, 0, +1\}$, on every input (frame and sign list) every intermediate node value stays in $[-2, 2]$, and the compiled full-frame network has depth at most $8$ layers.
+  \item \textbf{Universal Per-Format Exactness (\nolinkurl{compileShallowQEC_exact}, \texttt{staged\_exact}, \texttt{index\_ok}):} For every code satisfying \texttt{Fits}, across \emph{every} supported rounding format $f \in \{\texttt{E2M1}, \texttt{E4M3}, \texttt{E5M2}, \texttt{BF16}, \texttt{FP16}, \texttt{FP32}\}$, \emph{every} Pauli frame $e$, \emph{every} sign list $s$, and \emph{every} output coordinate $i$, the compiled $8$-layer expression tree evaluates identically to $(\texttt{signal } c\ e\ s,\; \texttt{choose } c\ (\texttt{signal } c\ e\ s))$---kernel-checked equality to the full decoder specification on all inputs, not only single-site errors.
+  \item \textbf{Distance-$3$ Stabilizer Recovery and $4$-Layer Direct Sign Path (\nolinkurl{compileShallowQEC_recovers_all_d3}, \texttt{all\_signs}, \texttt{sign\_only}, \texttt{allFour}, \texttt{allDirect}):} For all four codes, every identity and single-site $X, Z, Y$ error is restored \emph{up to a stabilizer} from either the Pauli frame or its ideal syndrome; the $4$-layer direct path (\texttt{sign\_only}, \texttt{allDirect}) takes the measured signs \emph{as given} and matches the full path on a zero frame for every sign list.
+  \item \textbf{Composition Equivalence with Retained Deep Decoders:} Because the retained deep decoders (\texttt{v0.4}) are proved equal to the exact same specification by \nolinkurl{compileQEC_syndrome_exact} and \nolinkurl{measured_exact}, the shallow and deep networks compute the same function on all inputs by composition (there is no separate \texttt{shallow\_eq\_kit} theorem).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope and Kernel-Checked Dense-Bytes Companion (\nolinkurl{surface-code-nvfp4-bytes})]
+\label{rem:sc-scope}
+\textbf{Noise scope:} Theorem~\ref{thm:surface} assumes code-capacity noise, at most one affected site, and ideal one-round syndromes; measurement errors, repeated rounds, and circuit-level or hook faults (cf.\ Tomita--Svore~\cite{TomitaSvore2014}) are outside the theorems. \textbf{Lean-to-bytes boundary (with \nolinkurl{packages/surface-code-nvfp4-bytes/}):} A companion Lean package checks in the kernel that the shipped dense bytes decode to the proved networks for every rounding format and input. The correspondence between the Lean literals and the shipped files is checked by an external byte comparison, the dense-evaluation and decoding definitions are stated for review, and block scales (all 1.0) are not modelled. Concretely, \texttt{SurfaceCodeNVFP4Bytes} (directory \nolinkurl{surface-code-nvfp4-bytes}, importing \nolinkurl{surface-code-nvfp4} unmodified as a Lake path dependency) defines the stage-tree lowering \texttt{lowerL} in \texttt{LowerL3.lean}, proves \texttt{lowerL\_sound} (\texttt{Sound1}--\texttt{Sound8}), proves nibble decode inversion (\texttt{fromNibbles} via \texttt{decode4}), checks \texttt{LOWER\_<net>} across all eight shipped networks via \texttt{decide +kernel}, and establishes \texttt{BYTES\_<c>\_full}/\texttt{direct} and \texttt{SPEC\_<c>\_full}/\texttt{direct} for all four codes \LeanTag{}. Physical \texttt{GB10} silicon parity and $B = 1$ latency for the shipped \texttt{v0.5} shallow weights are reported in \S\ref{subsec:sc-v05-silicon}.
+\end{remark}
+
+%======================================================================
+\section{Multi-Round Syndrome Bounds, Hook-Tail Decoders, and Adaptive Separation}
+\label{sec:multiround}
+%======================================================================
+
+Motivated by the single-round circuit-level boundary empirically observed in \S\ref{subsec:noise-study}, six independent pure-core \texttt{Lean~4.37.0} packages analyze multi-round single-fault syndrome schedules, ultra-shallow $3$- and $4$-layer strict-ternary decoders, closing-readout and closing-gate fault staircases, and two-stage space-time decoders on the rotated $[[9,1,3]]$ surface code (plus Steane $[[7,1,3]]$ and $[[15,1,3]]$ Reed--Muller).
+
+\begin{theorem}[Three-Round Single-Fault Obstruction, Six-Check Linear Lower Bound, and Strict-Ternary Decoders \LeanTag{}]
+\label{thm:noisy}
+In \texttt{NoisySurfaceCodeNVFP4.Solution} ($24$ audited theorems, pure \texttt{Init}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Immediate End-of-Round-$2$ Obstruction (\texttt{obstruction}, \nolinkurl{surface_impossible}, \nolinkurl{steane_impossible}, \nolinkurl{common_correction}):} Under the canonical generators of $[[9,1,3]]$ and $[[7,1,3]]$, no deterministic function of the $3$-round syndrome record restores every legal $\le 1$-fault phenomenological history into the original stabilizer span immediately after noisy round~$2$ with no ideal boundary round.
+  \item \textbf{Tight Six-Bit $\mathbb{F}_2$-Linear Lower Bound (\nolinkurl{surface_minimum}, \nolinkurl{steane_minimum}, \nolinkurl{patch_six_tight}, \nolinkurl{steane_six_tight}):} Any fixed non-adaptive $\mathbb{F}_2$-linear map on canonical syndromes enabling noiseless single-site recovery modulo the stabilizer span requires $r \ge 6$ bits for both $[[9,1,3]]$ and $[[7,1,3]]$, and $r = 6$ is tight.
+  \item \textbf{Revised Bases, Proper Rank-$6$ Subgroup, and Compiled Ternary Decoders (\nolinkurl{patch_basis}, \nolinkurl{seven_basis}, \nolinkurl{patch_recovers}, \nolinkurl{seven_recovers}, \nolinkurl{six_products}, \nolinkurl{six_recovers}, \nolinkurl{compiled_exact}, \nolinkurl{safe_layers}, \texttt{ternary}, \texttt{packed}, \nolinkurl{dense_wf}, \nolinkurl{dense_roundtrip}, \nolinkurl{compile_pack_roundtrip}, \nolinkurl{format_bounds}, \nolinkurl{safe_encoding}, \nolinkurl{exists_input}):} Revised bases \texttt{patch} ($8$ checks, support $34$) and \texttt{seven} ($6$ checks, support $28$) and the proper rank-$6$ subgroup \texttt{six} ($6$ products, support $34$) recover all $288$ modelled single-fault histories ($106 + 82 + 100$) modulo the full stabilizer groups, with compiled strict-ternary \texttt{E2M1} networks ($1{,}325$, $805$, and $1{,}027$ layers; $257{,}360$\,B dense reproduced byte for byte by \texttt{Export.lean}) keeping every intermediate in $[-2, 2]$ across all six modelled integer rounding formats.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope and Prior-Art Disclosures for \texttt{NoisySurfaceCodeNVFP4}]
+All $288$ test cases are \textbf{modelled fault histories, not a physical noise simulation} ($3$ discrete atomic rounds, $\le 1$ phenomenological fault total; no gate, ancilla, hook-error, reset, or multi-fault histories). The obstruction is relative to requiring zero residual right after noisy round~$2$ with no ideal boundary round (extended-rectangle FT semantics avoid it by permitting a correctable residual; the \texttt{tweakF} lookup is round-$2$-only). The $6 \le r$ bound applies strictly to fixed non-adaptive $\mathbb{F}_2$-linear check maps and does not exclude adaptive schedules or unrestricted nonlinear maps. The six checks of \texttt{six} form a proper rank-$6$ subgroup ($|\mathrm{Span}\,\texttt{six}| = 64 < 256$) assuming codespace entry. No GPU or QPU execution is recorded for this package. Prior art: Fujiwara~\cite{Fujiwara2014qds} already established the canonical Steane single-fault obstruction and an explicit $6$-generator Steane data-syndrome basis (see also~\cite{AshikhminLaiBrun2019}); Anker and Marvian~\cite{AnkerMarvian2025} already introduced compressed $< n - k$ stabilizer-product subgroups and data-syndrome readout.
+\end{remark}
+
+\begin{theorem}[Hook-Tail $3$-/$4$-Layer Strict-Ternary Decoders and $7$-Fixed vs.\ $6$-Adaptive Separation \LeanTag{}]
+\label{thm:frontier-boundary}
+Across the two independent packages \texttt{SurfaceFrontier} ($11$ audited theorems, $718$\,L standalone) and \texttt{six-check-circuit-boundary} ($5$ audited theorems, Lake package, namespace \texttt{Boundary}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{\texttt{SurfaceFrontier} ($3$- and $4$-Layer Bit-Sliced Decoders):} \nolinkurl{SurfaceFrontier.six_necessary} proves $6 \le m$ for any fixed $8$-bit $\mathbb{F}_2$-linear map injective on the $24$ distinct identity-plus-single-site syndromes of $[[9,1,3]]$; \nolinkurl{checks_six}, \nolinkurl{checks_seven}, \nolinkurl{checks_eight}, \texttt{recover}, and \nolinkurl{ignore_flip} verify $3$-layer strict-ternary bit-sliced MLP decoders for atomic plans \texttt{six} $(6,34,6)$, \texttt{seven} $(7,32,6)$, and \texttt{eight} $(8,32,4)$ (all partial sums in $[-2, 2]$ in any summation order); and \nolinkurl{sixH_ok}, \nolinkurl{sevenH_ok}, \nolinkurl{eightH_ok}, \nolinkurl{recovery_tail}, and \texttt{covers} verify $4$-layer strict-ternary decoders for bare-ancilla hook-tail plans \texttt{sixH} $(6,36)$, \texttt{sevenH} $(7,32)$, and \texttt{eightH} $(8,32)$ over all $171$, $155$, and $155$ single-site plus hook-tail residuals.
+  \item \textbf{\texttt{six-check-circuit-boundary} ($7$-Fixed Linear vs.\ $6$-Adaptive Separation):} Starting from $61$ hardcoded ambiguity groups (\nolinkurl{Boundary.computed}), \nolinkurl{Boundary.lower} proves $7 \le r$ for any fixed history-independent $\mathbb{F}_2$-linear closing readout, \nolinkurl{Boundary.upper} exhibits a $7$-check linear realization (\texttt{compress}, kernel $\{0, 200\}$), \nolinkurl{Boundary.adaptiveLower} proves $6 \le r$ even without linearity on the $41$ classes of the all-zero noisy record, and \nolinkurl{Boundary.adaptiveUpper} exhibits $61$ depth-$\le 6$ binary decision trees over $10$ allowed checks.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope Disclosures for \texttt{SurfaceFrontier} and \texttt{six-check-circuit-boundary}]
+\textbf{\texttt{SurfaceFrontier}:} Lean proves $m \ge 6$ and the six concrete plans and decoders only; total-weight $W$ and peak-weight $P$ Pareto frontier \emph{optimality} ($W \ge 32$; $m = 6 \Rightarrow W \ge 34$ in Model~A; $m = 6 \Rightarrow W \ge 36, P \ge 8$ in Model~H) is \textbf{computational, outside Lean} \ReadbackTag{}. Model~H assumes an ideal final reading (no hook-propagating gate faults inside the final round); because all six schedules have rank $6$ or $7 < 8$, codespace entry is assumed, and \texttt{peak} weights ($8, 6, 4$) lie outside \texttt{correctTail}; binary weight serialization (\nolinkurl{weights/}, \nolinkurl{weights/hooks/}) is checked externally across $896$ syndrome words and $1{,}914$ histories rather than proved in Lean; its physical \texttt{GB10} parity receipt with a paired GPU lookup-table control is reported separately in \S\ref{subsec:sf-st-silicon}. \textbf{\texttt{six-check-circuit-boundary}:} Lean starts from the hardcoded \texttt{groups} (circuit-to-list extraction across $1{,}630$ paths, Stim replay, and readout-wait crossover are outside Lean); \nolinkurl{Boundary.lower} rules out fixed history-independent linear maps only; closing checks are idealized; physical check weight $\le 4$ and worst-case summed support $\le 24$ are desk-checked on bundled JSON data, not proved in Lean; no device or latency certification is claimed.
+\end{remark}
+
+\begin{theorem}[{Noisy Closing-Readout Bounds, Two-Stage Space-Time Decoders, and $[[15,1,3]]$ Reed--Muller \LeanTag{}}]
+\label{thm:spacetime}
+Across the two independent packages \nolinkurl{spacetime-nvfp4-silonv3} (Lake package name \texttt{AdaptiveSurfaceFT}, namespace \texttt{SpaceTime} and \texttt{SpaceTime.RM}; unrelated to \nolinkurl{packages/adaptive-surface-ft/}; $19$ audited theorems, $324$\,L) and \nolinkurl{spacetime-nvfp4-leapfrog} (standalone $5$-file layout without a lakefile, shared namespace \texttt{SpaceTime}; $8$ audited theorems, $297$\,L):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{\nolinkurl{spacetime-nvfp4-silonv3} (Tight $8$-Fixed / $7$-Adaptive Closing Bounds and $4$-Layer Decoders):} Over three noisy bare-ancilla rounds of the six-product rotated $[[9,1,3]]$ schedule where closing queries are restricted to the $26$ nonidentity weight-$\le 4$ stabilizer products (\texttt{SpaceTime.hardware}) and the single total fault may be a closing readout flip: \nolinkurl{SpaceTime.witnesses}, \nolinkurl{SpaceTime.fiveImpossible}, \nolinkurl{SpaceTime.exclusive}, \nolinkurl{SpaceTime.fixedNecessary} ($8 \le \texttt{qs.length}$), and \nolinkurl{SpaceTime.adaptiveNecessary} ($7 \le \texttt{qs.length} + 1$) prove that $8$ fixed checks and $7$ adaptive checks are necessary (with \nolinkurl{SpaceTime.noHistoryOnly} exhibiting the silent hook witness $(5, 4, 1)$ of syndrome~$39$); \nolinkurl{SpaceTime.idealNetwork}, \nolinkurl{SpaceTime.noisyNetwork}, \texttt{schedule}, \nolinkurl{closingReadout}, \texttt{allFaults}, \nolinkurl{decoder_exact}, and \texttt{compiled} certify the ternary truth-plane semantics of two $4$-layer strict-ternary ReLU networks (\texttt{ideal}: $6 \to 12 \to 16 \to 61 \to 18$; \texttt{noisy}: $7 \to 14 \to 23 \to 61 \to 18$, partial sums in $[-2, 2]$ in any summation order) covering all $539$ reduced single-fault cases ($1{,}630$ three-round paths) and rejecting single closing readout flips on the quiet path; and \nolinkurl{SpaceTime.RM.selfOrthogonal}, \nolinkurl{generatorRank}, \nolinkurl{distanceWitness}, \texttt{network}, and \nolinkurl{correctsBoth} certify the ternary truth-plane semantics of the $2$-layer strict-ternary $[[15,1,3]]$ CSS Reed--Muller decoder (\texttt{rm15}, $8 \to 16 \to 30$) across all $16 \times 16$ $X/Z$ linear syndromes.
+  \item \textbf{\nolinkurl{spacetime-nvfp4-leapfrog} (Unconditional $6$-Bit Side-Information Bound and Two-Stage Threshold Decoders):} Over $1{,}546$ single-fault bare-ancilla events spanning $406$ distinct $24$-bit syndrome histories ($30$ ambiguous histories certified by \texttt{SpaceTime.examples}, $33$ hidden Pauli classes at $h = 0$), \texttt{SpaceTime.needSix} proves unconditionally---without assuming linearity of the side-information map or decoder---that $< 6$ bits of side information ($\texttt{side } p < 32$) cannot recover all $1{,}546$ events; \texttt{SpaceTime.layout}, \texttt{recovery}, and \texttt{covered} certify a two-stage strict-ternary network pair (\texttt{front}: $5$ layers, $24$-bit input, $19$-bit output with ambiguity flag bit~$18$; \texttt{closeNet}: $4$ layers, $8$-bit closing key, $18$-bit output; combined packed size $17{,}280$\,B) recovering all $1{,}546$ events modulo stabilizers; \texttt{SpaceTime.partition} and \texttt{atomic} prove \texttt{front} recovers all $106$ atomic (no-gate) events directly; and \texttt{SpaceTime.bonus} verifies a $2$-layer $1{,}728$-B $[[15,1,3]]$ Reed--Muller decoder over all $46$ identity-plus-single-site Pauli errors.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope Disclosures for \nolinkurl{spacetime-nvfp4-silonv3} and \nolinkurl{spacetime-nvfp4-leapfrog}]
+\label{rem:spacetime-scope}
+\textbf{\nolinkurl{spacetime-nvfp4-silonv3}:} Because its Lake package name (\texttt{AdaptiveSurfaceFT}) and namespace (\texttt{SpaceTime}) collide with sibling packages, it is built in an isolated workspace and referenced here strictly by directory name \nolinkurl{spacetime-nvfp4-silonv3}. Closing gates are idealized, one total fault excludes a closing readout flip combined with an earlier fault, optional \texttt{next0..6} selection banks are outside Lean, Lean certifies the ternary truth-plane semantics of the \texttt{ideal}, \texttt{noisy}, and \texttt{rm15} networks (\nolinkurl{SpaceTime.idealNetwork}, \nolinkurl{SpaceTime.noisyNetwork}, \nolinkurl{SpaceTime.RM.network}) and \nolinkurl{decoder_exact}---not the \texttt{E2M1}/\texttt{E4M3} weight packs (encoded outside Lean and checked by CPU readback)---and independent dual-ISA \texttt{Lean~4.37.0} verification is the sole verification of record (its physical \texttt{GB10} parity receipt with LUT comparisons is in \S\ref{subsec:sf-st-silicon}). \textbf{\nolinkurl{spacetime-nvfp4-leapfrog}:} \texttt{SpaceTime.neuron} implements a \textbf{strict binary step threshold ($\mathrm{sum} > 0$), not unbounded ReLU}: inside \texttt{front}, pre-activations reach $+2$ on $2{,}157$ evaluations across the $1{,}546$ events and are clamped to~$1$ (\texttt{closeNet} and \texttt{reedMuller} never exceed $+1$). The bundled $1\,\mathrm{KiB} + 2\text{-XOR}$ factored lookup-table baseline (\nolinkurl{weights/front/control.u32le}) and binary weight serialization are outside Lean; closing checks are idealized; in its specification-mutation audit, two arithmetic mutants on \texttt{Proof.lean} \texttt{def passes} ($18 \to 19$ and $18 \to 17$) ended in \textbf{inconclusive timeouts} (neither killed nor surviving; \texttt{def passes} is pinned byte-identically by \texttt{pp.all}). \textbf{No hardware claim is made for \nolinkurl{spacetime-nvfp4-leapfrog} in this release.}
+\end{remark}
+
+\begin{theorem}[{In-Lean Bare-Ancilla Catalogue, Noisy Closing Readout, and Closing-Gate Fault Containment (\nolinkurl{adaptive-surface-ft}) \LeanTag{}}]
+\label{thm:asft}
+In \nolinkurl{packages/adaptive-surface-ft/} (Lake package and namespace \texttt{AdaptiveSurfaceFT}, $11$ audited theorems in \nolinkurl{AdaptiveSurfaceFT/Solution.lean}, pure \texttt{Init}; distinct from \nolinkurl{packages/spacetime-nvfp4-silonv3/}, which shares this Lake package name and the module name \nolinkurl{AdaptiveSurfaceFT.Solution}---each is built in an isolated workspace), across three sequential bare-ancilla rounds of the rotated $[[9,1,3]]$ six-product schedule \texttt{compact6} ($102$ controlled gates, $18$ readouts) with closing checks restricted to weight-$\le 4$ stabilizer products (\texttt{masks}) and at most one total fault across the three rounds and closing stage:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{In-Lean $1{,}630$-Path Catalogue and Allowed Checks (\nolinkurl{catalog_exact}, \nolinkurl{path_iff}, \nolinkurl{masks_exact}):} Proves inside Lean that \texttt{pathWords.length = 1630}, \texttt{histories.length = 374} ($61$ ambiguous, $41$ classes on $h = 0$), \texttt{groups.length = 374}, membership equivalence $v \in \texttt{pathWords} \iff v \in \texttt{catalog}$ ($578$ unique $(\text{history}, \text{class})$ pairs), and that filtering $0\text{..}255$ for nonzero $\mathrm{Span}(\texttt{local8})$ combinations of physical Pauli weight $\le 4$ yields the exact $26$-element list \texttt{masks}.
+  \item \textbf{Noisy Closing-Readout Tier (\nolinkurl{fixed_lower}, \nolinkurl{fixed_upper}, \texttt{missed}, \nolinkurl{adaptive_lower}, \nolinkurl{adaptive_upper}):} Any fixed check list \texttt{ms} satisfying \texttt{FixedOK ms} obeys $8 \le \texttt{ms.length} \land 32 \le \texttt{load ms}$ (matched by an explicit $8$-check, load-$32$ list in \nolinkurl{fixed_upper}). Every list of at most $5$ checks in \texttt{masks} misses a nonzero \texttt{silent} class on $h = 0$ (\texttt{missed}); consequently every \texttt{TreeOK} decision tree on $h = 0$ obeys $7 \le \texttt{depth t} \land 6 \le (\texttt{cleanPath t}).\texttt{length}$ (\nolinkurl{adaptive_lower}), matched across all $374$ histories by \texttt{forest} (\texttt{Works forest}: $\texttt{depth} \le 7$, $\texttt{mass} \le 28$, clean-path length~$6$; \nolinkurl{adaptive_upper}).
+  \item \textbf{Closing Controlled-Gate Fault Tier on $h = 0$ (\texttt{attack}, \nolinkurl{gate_lower}, \nolinkurl{gate_upper}):} On the $20$-class core subset of \texttt{silent} on $h = 0$, any \texttt{TreeOK} tree satisfying \texttt{necessary t = true} (which holds under \emph{any} valid per-step closing gate ordering \texttt{os} satisfying \texttt{physical t os = true}) requires $8 \le \texttt{depth t}$ (\texttt{attack}, \nolinkurl{gate_lower}). Conversely, \nolinkurl{gate_upper} proves \texttt{Robust guarded guardOrder} on $h = 0$ with $\texttt{depth guarded} = 8$, $(\texttt{cleanPath guarded}).\texttt{length} = 6$, and $\texttt{mass guarded} \le 32$ (attaining $32$), containing all $6 \times 4 \times 15 = 360$ clean-spine closing controlled-gate faults on $h = 0$ to residual weight at most~$1$ modulo $\mathrm{Span}(\texttt{local8})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope and Outside-Lean Disclosures for \nolinkurl{adaptive-surface-ft}]
+\label{rem:asft-scope}
+All $1{,}630$ trajectories are \textbf{modelled fault histories, not a physical noise simulation} ($\le 1$ total fault across $3$ rounds + closing; codespace entry assumed). The ideal-closure baseline tier ($7$-fixed-linear vs.\ $6$-adaptive) is proved in the companion package \nolinkurl{six-check-circuit-boundary} (\texttt{Boundary.lean}) and is not re-proved here. \nolinkurl{gate_upper} proves \texttt{Robust} strictly on the zero-history ($h = 0$) tree; splicing \texttt{guarded} at $h = 0$ with \texttt{forest[1..373]} across $1{,}996$ trajectories and mapping $10$-bit coset IDs to physical $9$-qubit Pauli corrections are checked outside Lean \ReadbackTag{}. Likewise, the portable $3$-layer strictly ternary \texttt{E2M1} next-check selector buffers (\nolinkurl{weights/}, $39{,}828$\,B; \nolinkurl{guarded_weights/}, $67{,}620$\,B; emitting only the $8$-bit next-check mask), $\ker(\texttt{cls}) = \mathrm{Span}(\texttt{local8})$, $-1$ Hermitian stabilizer signs, and Clifford/Stim circuit replay are outside Lean. All lower bounds quantify over \texttt{masks} (weight $\le 4$); whether a fixed weight-$\le 4$ list achieves closing-gate containment is open. In external $468$-point multi-fault stochastic timing/feedback sweeps (outside this archive), serial $3$-round \texttt{compact6} achieves $0/468$ mean-elapsed-time wins and $0/468$ ideal-final-syndrome logical-error wins over parallel \texttt{local8}; no speed or threshold advantage over parallel extraction is claimed. Prior short/adaptive Shor-style syndrome schedules are credited to Delfosse and Reichardt~\cite{DelfosseReichardt2020} and Tansuwannont, Pato, and Brown~\cite{Tansuwannont2022adaptive}. Physical \texttt{GB10} parity for the two selector buffers is reported in \S\ref{subsec:sf-st-silicon}.
+\end{remark}
+
+%======================================================================
+\section{Distance-\texorpdfstring{$7$}{7} Decoders: Shor \texorpdfstring{$[[49,1,7]]$}{[[49,1,7]]} and Golay \texorpdfstring{$[[23,1,7]]$}{[[23,1,7]]} (\texorpdfstring{\texttt{silon-cubed-decoders}}{silon-cubed-decoders})}
+\label{sec:silon-cubed}
+%======================================================================
+
+Moving beyond distance-$3$ stabilizer codes, \nolinkurl{packages/silon-cubed-decoders/} formalizes distance-$7$ decoding for the generalized Shor $[[49,1,7]]$ code, arbitrary odd-length repetition families, and the quantum Golay $[[23,1,7]]$ code in pure-core \texttt{Lean~4.37.0} (\texttt{Init} only, zero external packages).
+
+\begin{theorem}[{Shared-Tile Shor $[[49,1,7]]$, Odd-Length Repetition Family, and Golay $[[23,1,7]]$ Lookup \LeanTag{}}]
+\label{thm:silon-cubed}
+In \nolinkurl{packages/silon-cubed-decoders/} (\nolinkurl{qec49/Solution.lean}, \nolinkurl{proofs/Family.lean}, and \nolinkurl{proofs/Golay.lean}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Single Shared $16 \times 64$ Strictly Ternary Tile for Shor $[[49,1,7]]$ (\texttt{Shor49.solution}):} Decoding generalized Shor $[[49,1,7]]$ splits into eight length-$7$ repetition problems (seven $X$ rows plus the $Z$-row parity word), all sharing the same $6$-bit majority-and-XOR syndrome map. One shared $16 \times 64$ strictly ternary tile (packed outside Lean into $580$ parameter bytes $= 512\,\mathrm{B}$ \texttt{dense.e2m1} $+ 64\,\mathrm{B}$ \texttt{block.e4m3} $+ 4\,\mathrm{B}$ \texttt{input.e4m3}) evaluates this map in five disjoint-window stages using strict positive-dot-product indicators ($\mathrm{dot} > 0$). \texttt{Shor49.solution : Shor49.Goal Shor49.tile} certifies the \texttt{shor49} tile well-formedness, every ordered partial sum in $[-2, 2]$ across all $64$ syndromes, and exact canonical-frame recovery for every Pauli error of support at most~$3$ under ideal syndromes.
+  \item \textbf{Arbitrary Odd-Length Repetition Recovery (\texttt{Repetition.recover}, \texttt{Repetition.margin}):} For every $t$, a threshold counter built from one exact strict-ternary gate recovers any length-$(2t+1)$ repetition word with $\le t$ errors from its syndrome, and $2 \cdot 2^k (n^2 + 3n) \le 2^n$ holds for $n = 12 + 4k$.
+  \item \textbf{Quantum Golay $[[23,1,7]]$ Recovery Words and Gated Readout (\nolinkurl{Golay.decoded}, \nolinkurl{Golay.gated}, \nolinkurl{Golay.readPrefix}, \nolinkurl{Golay.both}):} For \texttt{golay23}, Lean certifies only the $2{,}048$-entry serialized recovery \texttt{words} table (returning the exact error mask for every ordered support of size $\le 3$, padded with sentinel~$23$), the abstract gated cofactor and readout identity, and joint $X/Z$ recovery---not the $57$-tile \texttt{golay23} address layers or packed weight files.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope, Competitor Baselines, and Hardware Disclosure for \nolinkurl{silon-cubed-decoders}]
+\label{rem:silon-cubed-scope}
+All theorems assume \textbf{ideal syndromes only} (no noisy measurements, repeated rounds, or circuit-level faults) in an abstract row-word/parity model; $Z$ recovery on Shor $[[49,1,7]]$ is modulo within-row even-weight $Z$ stabilizers. Lean certifies the \texttt{shor49} tile and recovery and, for \texttt{golay23}, only the recovery \texttt{words} and the gated readout identity---not the \texttt{golay23} address layers or the \texttt{E2M1}/\texttt{E4M3} weight packs (checked outside Lean in C++ and \nolinkurl{tools/check.py}). Outside Lean \ReadbackTag{}, \nolinkurl{tools/check.py} and C++ checks verify stabilizer commutation/$k$/$d$, byte equality between packed weights and the Lean \texttt{shor49} literal, exhaustive recovery of all $508{,}180$ Paulis of support $\le 3$ (with two negative controls each mutating $224{,}279$ cases), and agreement of the bundled $57$-tile ($32{,}836$\,B) \texttt{golay23} network (address layers and packs) with the Lean \texttt{words} table on all $2{,}048$ syndromes (every ordered partial sum in $[-2, 2]$; the joint $\le 3$ $X$ and $\le 3$ $Z$ promise covers $2{,}048^2 = 4{,}194{,}304$ pairs). \textbf{Competitor baselines:} a shared $64$-byte lookup table ($2^6$ entries, invoked $8$ times) is strictly smaller than the $580$-byte tile, direct popcount + XOR needs no table at all, and an $8\,\mathrm{KiB}$ shared table or flat table are reference competitors for Golay; \textbf{no speed advantage is demonstrated}. Physical \texttt{GB10} silicon parity and head-to-head lookup-table/popcount measurements for \nolinkurl{silon-cubed-decoders} are reported in \S\ref{subsec:sf-st-silicon}.
+\end{remark}
+
+%======================================================================
+\section{Physical Blackwell \texorpdfstring{\texttt{GB10}}{GB10} (\texorpdfstring{\texttt{sm\_121a}}{sm\_121a}) \texorpdfstring{\texttt{OMMA.SF}}{OMMA.SF} Empirical Silicon Parity}
+\label{sec:silicon}
+%======================================================================
+
+All nine unmodified exported circuits ($4$ from \texttt{VerifiedCoprocessor} + $5$ from \texttt{VerifiedRASP}: \texttt{add}, \texttt{sub}, \texttt{cmp}, \texttt{max}, \texttt{tiny}) were executed on one physical \texttt{NVIDIA GB10} (\texttt{sm\_121a}, driver \texttt{580.178.04}, CUDA Driver API \texttt{13.0}, \texttt{nvcc}/\texttt{ptxas V13.0.88}: $0$ warnings, $0$ register spills, $0$ \texttt{LDL}/\texttt{STL}, pure C++20 via \texttt{dlopen("libcuda.so.1")}, zero PyTorch), loading the audited \texttt{.cubin} binaries via \texttt{cuModuleLoadData}.
+
+\begin{table}[htbp]
+\centering
+\caption{\SiliconTag{} Physical \texttt{NVIDIA GB10} (\texttt{sm\_121a}) \texttt{OMMA.SF.16864} mechanical parity across two separate runs on one \texttt{NVIDIA GB10} (\texttt{sm\_121a}): $39{,}317$ cases / $581{,}205$ Lean-evaluated output bits (\texttt{VerifiedCoprocessor}) and $7{,}067$ cases / $38{,}430$ readout values (\texttt{VerifiedRASP}), $0$ mismatches, $0$ non-finite values. Column ``Batched $\mu$s/case'' is batched GPU kernel time divided by cases; single-frame ($B = 1$) latency was not measured for these receipts.}
+\label{tab:gb10-all}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}llr>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+\textbf{Suite} & \textbf{Circuit} & \textbf{$L_{\mathrm{lay}}$ ($W$)} & \textbf{Physical GB10 Suite (Pinned Reference)} & \textbf{Output Unit} & \textbf{Time (ms)} & \textbf{Batched $\mu$s/case} & \textbf{Err.} \\
+\midrule
+\texttt{Coproc.} & \texttt{dyck2} & $35$ ($28$) & $21{,}845$ words vs.\ Lean \texttt{eval} (\texttt{2b78efc6\ldots}) & $21{,}845$ bits & $1.476$ & $0.0676$ & \textbf{$0$} \\
+\rowcolor{RowShade}
+\texttt{Coproc.} & \texttt{steane} & $104$ ($71$) & All $2^{14} = 16{,}384$ Pauli frames vs.\ Lean \texttt{eval} & $557{,}056$ bits & $2.382$ & $0.1454$ & \textbf{$0$} \\
+\texttt{Coproc.} & \texttt{measured} & $80$ ($57$) & All $2^6 = 64$ paired syndromes vs.\ Lean \texttt{eval} & $1{,}280$ bits & $0.394$ & $6.1488$ & \textbf{$0$} \\
+\rowcolor{RowShade}
+\texttt{Coproc.} & \texttt{clause} & $54$ ($5$) & All $2^{10} = 1{,}024$ $10$-bit inputs vs.\ Lean \texttt{eval} & $1{,}024$ bits & $0.353$ & $0.3452$ & \textbf{$0$} \\
+\multicolumn{4}{@{}l}{\textbf{Subtotal (\texttt{VerifiedCoprocessor} run):} $39{,}317$ cases} & \textbf{$581{,}205$ bits} & \textbf{$4.606$} & \textbf{$0.1171$} & \textbf{$0$} \\
+\midrule
+\texttt{RASP} & \texttt{add} & $9$ ($9$) & $1{,}468$ cases ($12{,}063$ rows) vs.\ the frozen parity spec; cubin \texttt{5ba20a9a\ldots} & $12{,}063$ readouts & $0.390$ & $0.2658$ & \textbf{$0$} \\
+\rowcolor{RowShade}
+\texttt{RASP} & \texttt{sub} & $9$ ($9$) & $1{,}468$ cases ($11{,}862$ rows) vs.\ spec & $11{,}862$ readouts & $0.374$ & $0.2548$ & \textbf{$0$} \\
+\texttt{RASP} & \texttt{cmp} & $9$ ($9$) & $1{,}468$ cases ($12{,}112$ rows) vs.\ spec & $2{,}936$ readouts & $0.700$ & $0.4766$ & \textbf{$0$} \\
+\rowcolor{RowShade}
+\texttt{RASP} & \texttt{max} & $7$ ($6$) & $1{,}195$ cases ($11{,}296$ rows) vs.\ spec & $10{,}101$ readouts & $0.689$ & $0.5762$ & \textbf{$0$} \\
+\texttt{RASP} & \texttt{tiny} & $2$ ($2$) & $1{,}468$ cases ($12{,}200$ rows) vs.\ spec & $1{,}468$ readouts & $0.683$ & $0.4654$ & \textbf{$0$} \\
+\multicolumn{4}{@{}l}{\textbf{Subtotal (\texttt{VerifiedRASP} run):} $7{,}067$ cases ($59{,}533$ rows)} & \textbf{$38{,}430$ readouts} & \textbf{$2.836$} & \textbf{$0.4012$} & \textbf{$0$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=0.90, yscale=0.62]
+  \node[font=\bfseries\small, color=NavyAccent] at (4.5, 6.2) {Batched Physical \texttt{NVIDIA GB10} (\texttt{sm\_121a}) Throughput ($B = 1$ Latency Not Measured) \SiliconTag};
+  \draw[thick, SlateText] (0, 0) -- (0, 5.5);
+  \draw[thick, SlateText, -{Stealth[length=5pt]}] (0, 0) -- (8.8, 0) node[right, font=\scriptsize] {Batched ($10^6$ cases/s)};
+  \foreach \x/\lbl in {0/0, 2.6/5, 5.2/10, 7.8/15} {
+    \draw[SlateText!40] (\x, 0) -- (\x, 5.4);
+    \node[below, font=\scriptsize, color=SlateText] at (\x, -0.1) {\lbl};
+  }
+  \fill[NavyAccent] (0, 4.65) rectangle (7.70, 5.20);
+  \node[left, font=\scriptsize\bfseries, color=SlateText] at (-0.1, 4.92) {\texttt{dyck2} ($35$\,L, $W{=}28$)};
+  \node[right, font=\scriptsize\bfseries, color=NavyAccent] at (7.78, 4.92) {$14.8\mathrm{M/s}$ batched ($21{,}845$ cases, $0$ err)};
+
+  \fill[TealAccent] (0, 3.75) rectangle (3.58, 4.30);
+  \node[left, font=\scriptsize\bfseries, color=SlateText] at (-0.1, 4.02) {\texttt{steane} ($104$\,L, $W{=}71$)};
+  \node[right, font=\scriptsize\bfseries, color=TealAccent] at (3.66, 4.02) {$6.88\mathrm{M/s}$ batched (all $16{,}384$ frames, $0$ err)};
+
+  \fill[NavyAccent!70] (0, 2.85) rectangle (2.04, 3.40);
+  \node[left, font=\scriptsize, color=SlateText] at (-0.1, 3.12) {\texttt{add}/\texttt{sub} ($9$\,L, $W{=}9$)};
+  \node[right, font=\scriptsize, color=SlateText] at (2.12, 3.12) {$3.76\text{--}3.92\mathrm{M/s}$ batched ($0$ err)};
+
+  \fill[TealAccent!75] (0, 1.95) rectangle (1.51, 2.50);
+  \node[left, font=\scriptsize, color=SlateText] at (-0.1, 2.22) {\texttt{clause} ($54$\,L, $W{=}5$)};
+  \node[right, font=\scriptsize, color=SlateText] at (1.59, 2.22) {$2.90\mathrm{M/s}$ batched ($0$ err)};
+
+  \fill[NavyAccent!55] (0, 1.05) rectangle (1.12, 1.60);
+  \node[left, font=\scriptsize, color=SlateText] at (-0.1, 1.32) {\texttt{cmp}/\texttt{tiny}/\texttt{max}};
+  \node[right, font=\scriptsize, color=SlateText] at (1.20, 1.32) {$1.74\text{--}2.15\mathrm{M/s}$ batched ($0$ err)};
+
+  \fill[AmberAccent] (0, 0.20) rectangle (0.10, 0.75);
+  \node[left, font=\scriptsize, color=SlateText] at (-0.1, 0.47) {\texttt{measured} ($64$ batch)};
+  \node[right, font=\scriptsize, color=AmberAccent!90!black] at (0.18, 0.47) {$0.163\mathrm{M/s}$ batched ($64$-syndrome launch, $0$ err)};
+\end{tikzpicture}
+\caption{\SiliconTag{} Measured \emph{batched} throughput (cases divided by batched GPU kernel time; single-frame $B = 1$ latency was not measured for these receipts) on one physical \texttt{NVIDIA GB10} (\texttt{sm\_121a}) executing unmodified exported \texttt{E2M1}/\texttt{UE4M3} buffers via native \texttt{OMMA.SF.16864} tensor cores ($0$ mismatches across $39{,}317$ \texttt{VerifiedCoprocessor} cases / $581{,}205$ bits and $7{,}067$ \texttt{VerifiedRASP} cases / $38{,}430$ readouts).}
+\label{fig:throughput}
+\end{figure}
+
+\subsection{Explicit Op-by-Op SASS Audit and Three Physical Failing Negative Controls}
+\label{subsec:sass-controls}
+
+Table~\ref{tab:op-disclosure} discloses every tensor-core vs.\ scalar-CUDA-core operation audited directly from \texttt{sm\_121a.sass}. To test hardware sensitivity to individual weight nibbles (both suites) and \texttt{UE4M3} block scales (\texttt{VerifiedRASP}), three in-memory negative controls were executed on physical silicon (restoring unmodified buffers immediately afterward):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2.5pt]
+  \item \textbf{\texttt{VerifiedCoprocessor} 1-Weight Control \SiliconTag:} Mutating \texttt{dense.e2m1[1712]} (\texttt{0x2A} $\to$ \texttt{0x0A}, high nibble $+1 \to 0$ on \texttt{dyck2} layer~$34$ \texttt{W2} col~$1$) triggered exactly \textbf{$43$ \texttt{dyck2} mismatches} (matching the pre-run desk prediction of $43$ exactly, with $0$ changes on \texttt{steane}, \texttt{measured}, and \texttt{clause}; \texttt{PASS}).
+  \item \textbf{\texttt{VerifiedRASP} Canonical 1-Weight Control \SiliconTag:} Mutating \texttt{dense.e2m1[420]} (\texttt{0xa4} $\to$ \texttt{0x04}, $-1.0 \to 0.0$ on \texttt{add} layer~$5$ \texttt{QKV} bias) triggered \textbf{$490 / 1{,}468$ mismatches} (matching the pre-run desk prediction of $490$ exactly, first mismatch $\{L=1, a=0, b=1\}$; \texttt{PASS}).
+  \item \textbf{\texttt{VerifiedRASP} Scale Control \SiliconTag:} Mutating \texttt{nvfp4.e4m3[86]} (\texttt{0x38} $\to$ \texttt{0x40} on \texttt{add} layer~$8$ \texttt{W2}) triggered \textbf{$1{,}402 / 1{,}468$ mismatches} (\texttt{PASS}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{\SiliconTag{} Op-by-op hardware execution disclosure audited directly from \texttt{sm\_121a.sass} across both physical \texttt{GB10} suites ($0$ register spills, $0$\,B stack).}
+\label{tab:op-disclosure}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Circuit Operation} & \textbf{Physical \texttt{NVIDIA GB10} Unit / Instruction} & \textbf{Audited SASS} \\
+\midrule
+Matmuls \texttt{W1}, \texttt{W2}, \texttt{QKV}, \texttt{O} & Native Blackwell \texttt{NVFP4} Tensor Core (\nolinkurl{mma.sync.aligned.m16n8k64...ue4m3}) & \nolinkurl{OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X} \\
+\rowcolor{RowShade}
+Inter-layer \texttt{W4A4} Downcast & Native Hardware FP4 Converter (\nolinkurl{cvt.rn.satfinite.e2m1x2.f32}) & \nolinkurl{F2FP.SATFINITE.E2M1.F32} \\
+Residual / \texttt{QKV} Unpack & Native Hardware FP4 Unpack (\nolinkurl{cvt.rn.f16x2.e2m1x2} + \nolinkurl{cvt.f32.f16}) & \nolinkurl{F2FP.F16.E2M1.UNPACK_B} \\
+\rowcolor{RowShade}
+ReLU, Residual Add, Hard-Max & Scalar FP32 CUDA Cores (chronological scan, $\ge$ newest tie-break, $0$ spills) & Warp-local scalar kernels \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Lean-\texttt{eval} Ground Truth and Empirical Scope]
+For \texttt{VerifiedCoprocessor}, the expected $581{,}205$ bits are Lean-evaluated (\texttt{2b78efc6\ldots}), and the physical \texttt{NVIDIA GB10} output bitstream (\nolinkurl{gb10_outputs.txt}, SHA-256 \texttt{2b78efc6\ldots}) matched byte for byte (\texttt{cmp -s}) across all $39{,}317$ cases, passing all $32/32$ assertions of a frozen verification checklist. For \texttt{VerifiedRASP}: \emph{Executed on one NVIDIA GB10 (\texttt{sm\_121a}) with native FP4 tensor-core MMA (\texttt{OMMA.SF}, \texttt{E2M1} weights and \texttt{E2M1} activations, unit NVFP4 \texttt{UE4M3} block scales, FP32 accumulation; ReLU, attention scores and argmax in FP32 on CUDA cores); $7{,}067/7{,}067$ suite cases ($38{,}430$ readout values) matched the Lean-specified values, and the one-weight negative control failed as required ($490$ mismatches). This is empirical parity on that suite and path only; \texttt{E2M1} rounding of activations is not covered by the Lean theorems, and Lean certifies the mathematical \texttt{E2M1}-weight semantics and does not model the GPU.} More generally, Lean certifies the exact \texttt{E2M1}-weight semantics of \texttt{VerifiedRASP} (under any rounding fixing the certified budget, $\le 80$ for the benchmarks) and the per-node integer-rounding \texttt{W4A4} semantics of \texttt{VerifiedCoprocessor}, whereas both receipts reflect empirical parity on the tested suites and single device only.
+\end{remark}
+
+\subsection{Shipped \texttt{SurfaceCodeNVFP4 v0.5} Shallow Decoders and \texttt{v0.4} Deep Baseline on Physical \texttt{GB10}}
+\label{subsec:sc-v05-silicon}
+
+\textbf{Shipped \texttt{v0.5} shallow networks (\nolinkurl{receipts/surface-code-gb10-v0.5/}).} Executing the unmodified shipped \texttt{v0.5} shallow dense buffers (\nolinkurl{weights/} and \nolinkurl{weights/signs/}) on one physical \texttt{NVIDIA GB10} (\texttt{sm\_121a}) via native \texttt{OMMA.SF.16864} with FP32 accumulation ($36$ \texttt{OMMA.SF} sites across $6$ kernels, $0$\,B spills, $0$\,B stack; \texttt{sm\_121a.sass} \texttt{b899eb83}, excerpt \texttt{69c15888}, \texttt{ptxas\_sm\_121a.log} \texttt{17e4adf1}, \texttt{receipt\_summary.json} \texttt{b7a40262}) achieved \textbf{$0$ recomputed mismatches across all $445{,}326$ output lines} on all eight lines ($4$ codes $\times$ $8$-layer full / $4$-layer direct; \texttt{gb10\_outputs.txt} \texttt{e09f45e6}, $33/33$ frozen independent checker assertions passed). Two negative controls, each run on the complete suite of the affected network, failed as required: mutating \nolinkurl{weights/dense.e2m1[10432]} (\texttt{0x20} $\to$ \texttt{0x00} on \texttt{surface.full}) caused $1{,}025 / 262{,}399$ mismatching distinct inputs ($1{,}028 / 262{,}684$ output lines, \texttt{8592f14d}); mutating \nolinkurl{weights/signs/block.e4m3[100]} (\texttt{0x38} $\to$ \texttt{0x40} on \texttt{surface.direct}) caused $14 / 256$ output mismatches (\texttt{5acaa648}). Across $2{,}000$ warmed $B = 1$ single-frame runs (fixed warps: $4$ for $8$L, $8$ for $4$L; Table~\ref{tab:sc-v05-silicon}), \textbf{device-event and host launch+sync medians are below $10\,\mu\mathrm{s}$ on all eight lines} ($6.08\text{--}8.16\,\mu\mathrm{s}$ / $7.97\text{--}9.33\,\mu\mathrm{s}$ for $8$L; $4.26\text{--}6.14\,\mu\mathrm{s}$ / $6.86\text{--}7.78\,\mu\mathrm{s}$ for $4$L), while host round-trip (H2D + kernel + D2H) medians span $10.29\text{--}12.18\,\mu\mathrm{s}$ ($8$L) and $8.46\text{--}10.10\,\mu\mathrm{s}$ ($4$L), with $p99$ tails reaching up to $46.64\,\mu\mathrm{s}$.
+
+\begin{table}[htbp]
+\centering
+\caption{\SiliconTag{} Physical \texttt{NVIDIA GB10} (\texttt{sm\_121a}) empirical parity and $B = 1$ single-frame latency ($2{,}000$ warmed runs; fixed warps: $4$ for $8$L, $8$ for $4$L) for the shipped \texttt{SurfaceCodeNVFP4 v0.5} shallow decoders (\texttt{b7a40262}; $0 / 445{,}326$ recomputed output lines mismatched, \texttt{e09f45e6}). All three timer endpoints and $p99$ tails are disclosed separately; saturated batched throughput ($B = 16{,}384$) is reported in the final column and is not latency.}
+\label{tab:sc-v05-silicon}
+\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrrr@{}}
+\toprule
+\textbf{Line (\texttt{v0.5} Shipped)} & \textbf{Dev p50} & \textbf{L+S p50} & \textbf{L+S p99} & \textbf{Gr.\ L+S p50} & \textbf{RT p50} & \textbf{RT p99} & \textbf{Batch $16\mathrm{K}$} \\
+\midrule
+\texttt{surface.full} ($8$L, $4$\,w) & $8.16\,\mu\mathrm{s}$ & $8.98\,\mu\mathrm{s}$ & $19.87\,\mu\mathrm{s}$ & $8.67\,\mu\mathrm{s}$ & $11.49\,\mu\mathrm{s}$ & $40.13\,\mu\mathrm{s}$ & $165.8\mathrm{M/s}$ \\
+\rowcolor{RowShade}
+\texttt{surface.direct} ($4$L, $8$\,w) & $6.14\,\mu\mathrm{s}$ & $7.50\,\mu\mathrm{s}$ & $10.86\,\mu\mathrm{s}$ & $7.26\,\mu\mathrm{s}$ & $10.00\,\mu\mathrm{s}$ & $28.48\,\mu\mathrm{s}$ & $209.6\mathrm{M/s}$ \\
+\texttt{perfect.full} ($8$L, $4$\,w) & $6.11\,\mu\mathrm{s}$ & $7.97\,\mu\mathrm{s}$ & $8.29\,\mu\mathrm{s}$ & $7.58\,\mu\mathrm{s}$ & $10.29\,\mu\mathrm{s}$ & $11.50\,\mu\mathrm{s}$ & $412.2\mathrm{M/s}$ \\
+\rowcolor{RowShade}
+\texttt{perfect.direct} ($4$L, $8$\,w) & $4.26\,\mu\mathrm{s}$ & $6.86\,\mu\mathrm{s}$ & $7.15\,\mu\mathrm{s}$ & $6.51\,\mu\mathrm{s}$ & $8.46\,\mu\mathrm{s}$ & $10.53\,\mu\mathrm{s}$ & $664.1\mathrm{M/s}$ \\
+\texttt{steane.full} ($8$L, $4$\,w) & $6.08\,\mu\mathrm{s}$ & $8.02\,\mu\mathrm{s}$ & $11.50\,\mu\mathrm{s}$ & $7.63\,\mu\mathrm{s}$ & $10.37\,\mu\mathrm{s}$ & $24.72\,\mu\mathrm{s}$ & $308.2\mathrm{M/s}$ \\
+\rowcolor{RowShade}
+\texttt{steane.direct} ($4$L, $8$\,w) & $4.86\,\mu\mathrm{s}$ & $6.88\,\mu\mathrm{s}$ & $16.56\,\mu\mathrm{s}$ & $5.87\,\mu\mathrm{s}$ & $8.70\,\mu\mathrm{s}$ & $46.64\,\mu\mathrm{s}$ & $441.4\mathrm{M/s}$ \\
+\texttt{hamming.full} ($8$L, $4$\,w) & $8.06\,\mu\mathrm{s}$ & $9.33\,\mu\mathrm{s}$ & $13.09\,\mu\mathrm{s}$ & $8.93\,\mu\mathrm{s}$ & $12.18\,\mu\mathrm{s}$ & $26.06\,\mu\mathrm{s}$ & $139.0\mathrm{M/s}$ \\
+\rowcolor{RowShade}
+\texttt{hamming.direct} ($4$L, $8$\,w) & $6.11\,\mu\mathrm{s}$ & $7.78\,\mu\mathrm{s}$ & $14.80\,\mu\mathrm{s}$ & $7.34\,\mu\mathrm{s}$ & $10.10\,\mu\mathrm{s}$ & $32.51\,\mu\mathrm{s}$ & $192.0\mathrm{M/s}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Earlier \texttt{v0.4} deep-network baseline (\nolinkurl{receipts/surface-code-gb10-v0.4-deep-baseline/}).} For the earlier deep exports (\textbf{not} the shipped \texttt{v0.5} shallow weights), the archived receipt (\texttt{receipt\_summary.json} \texttt{cf5ea6e3}, cubin \texttt{c48b5fd6}, SASS \texttt{97875e04}, excerpt \texttt{3300bfed}) records audited zero-spill \texttt{OMMA.SF.16864} execution ($18$ \texttt{OMMA.SF} sites across $7$ kernels, $0$ spills, $0$ \texttt{LDL}/\texttt{STL}) on one \texttt{NVIDIA GB10} (\texttt{sm\_121a}): $0 / 41{,}572$ Lean-evaluated bits mismatched (\texttt{31f80d1c}, $34/34$ checklist assertions passed), with the layer-$0$ bias control triggering $3{,}102$ surface mismatches (\texttt{de2fc9c6}). Table~\ref{tab:sc-v04-baseline} reports its $B = 1$ host launch+sync latency ($1$ warp, $1{,}000$ runs after $100$ warmup, input copied prior to timing) and $B = 16{,}384$ batched throughput. On matched host launch+sync endpoints, \texttt{v0.5} $8$-layer \texttt{launch\_sync} p50 compares to \texttt{v0.4} \texttt{Dir.}\ p50 as $8.98$ vs.\ $1{,}351.5\,\mu\mathrm{s}$ (surface, $150.6\times$) and $9.33$ vs.\ $4{,}197.8\,\mu\mathrm{s}$ (Hamming, $450.0\times$), and on matched CUDA-graph launch+sync endpoints \texttt{v0.5} CUDA-graph \texttt{launch\_sync} p50 compares to \texttt{v0.4} CUDA-graph \texttt{Gr.}\ p50 as $8.67$ vs.\ $1{,}351.1\,\mu\mathrm{s}$ (surface, $155.8\times$)---explicitly noting the configuration differences: $1$ warp (\texttt{v0.4}) vs.\ $4$ warps ($8$L) / $8$ warps ($4$L), $1{,}000$ vs.\ $2{,}000$ timed runs, deep $2{,}195\text{--}5{,}489$-layer vs.\ $8$-/$4$-layer networks, and no device identifier in either record.
+
+\begin{table}[htbp]
+\centering
+\caption{\SiliconTag{} Deep-network baseline on one physical \texttt{NVIDIA GB10} (\texttt{sm\_121a}) for the \emph{earlier deep} \texttt{SurfaceCodeNVFP4 v0.4} exports (\texttt{cf5ea6e3}; latency/throughput baseline only, \textbf{not} the shipped \texttt{v0.5} shallow weights). Host launch+sync $B = 1$ latency ($1$ warp, $1{,}000$ runs, no H2D/D2H) and saturated batched throughput ($B = 16{,}384$) are reported separately ($0 / 41{,}572$ Lean-evaluated bits mismatched, \texttt{31f80d1c}).}
+\label{tab:sc-v04-baseline}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+\textbf{Code (\texttt{v0.4} Deep Baseline)} & \textbf{Bits} & \textbf{Err.} & \textbf{$B{=}1$ Dir.\ p50} & \textbf{$B{=}1$ Dir.\ p99} & \textbf{$B{=}1$ Gr.\ p50} & \textbf{Batch $16\mathrm{K}$} \\
+\midrule
+Rotated surface $[[9, 1, 3]]$ & $11{,}992$ & \textbf{$0$} & $1{,}351.5\,\mu\mathrm{s}$ & $1{,}429.7\,\mu\mathrm{s}$ & $1{,}351.1\,\mu\mathrm{s}$ & $5.27\mathrm{M/s}$ \\
+\rowcolor{RowShade}
+Five-qubit $[[5, 1, 3]]$ & $3{,}968$ & \textbf{$0$} & $498.3\,\mu\mathrm{s}$ & $557.9\,\mu\mathrm{s}$ & $498.0\,\mu\mathrm{s}$ & $14.93\mathrm{M/s}$ \\
+Steane $[[7, 1, 3]]$ & $6{,}456$ & \textbf{$0$} & $932.4\,\mu\mathrm{s}$ & $1{,}000.0\,\mu\mathrm{s}$ & $932.1\,\mu\mathrm{s}$ & $7.69\mathrm{M/s}$ \\
+\rowcolor{RowShade}
+Quantum Hamming $[[15, 7, 3]]$ & $19{,}156$ & \textbf{$0$} & $4{,}197.8\,\mu\mathrm{s}$ & $4{,}512.7\,\mu\mathrm{s}$ & $4{,}197.4\,\mu\mathrm{s}$ & $1.55\mathrm{M/s}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Multi-Round, Distance-\texorpdfstring{$7$}{7}, and Adaptive Selector Receipts on Physical \texorpdfstring{\texttt{GB10}}{GB10}}
+\label{subsec:sf-st-silicon}
+
+Four further archived physical \texttt{NVIDIA GB10} (\texttt{sm\_121a}) receipts test the ultra-shallow multi-round, distance-$7$, and adaptive selector networks using audited zero-spill \nolinkurl{OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X} instructions (FP32 accumulation, $0$\,B spills) alongside head-to-head GPU lookup-table and direct-popcount baselines where recorded (Table~\ref{tab:sf-st-silicon}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{\texttt{SurfaceFrontier} (\nolinkurl{receipts/surface-frontier-gb10/}, \texttt{adcaf8a8}):} All six shipped networks ($3$L \texttt{six}/\texttt{seven}/\texttt{eight} [$5$ static \texttt{OMMA.SF} sites]; $4$L \texttt{sixH}/\texttt{sevenH}/\texttt{eightH} [$9$ sites]; SASS \texttt{13461908}, excerpt \texttt{28c07dee}) matched the Lean-evaluated full-domain suite on all \textbf{$896 / 896$ outputs ($0$ mismatches, \texttt{d236f49f})}, with both negative controls failing as required ($12$ mismatches on \texttt{eight} weight byte~$1{,}840$, \texttt{ef4fa1bf}; $28$ mismatches on \texttt{eightH} scale byte~$572$, \texttt{c726bd9e}). A GPU lookup table was timed alongside strictly as a \textbf{paired AB/BA control} ($10{,}000$ CUDA-graph runs per network, $1$ warp). Across all three $B = 1$ endpoints (device event, host launch+sync, host round-trip), \textbf{the networks are not faster than the lookup-table control at $B = 1$} (Table~\ref{tab:sf-st-silicon}). Reported separately as batched throughput ($B = 262{,}144$, not latency), the $3$-layer networks are slower than the lookup-table control ($1.15 \times 10^9$ vs.\ $1.27 \times 10^9$\,frames/s) while the $4$-layer networks exceed the lookup-table control in batch ($1.43\text{--}1.49 \times 10^9$ vs.\ $1.26\text{--}1.27 \times 10^9$\,frames/s); these are single-device, single-suite measurements with no general speed claim.
+  \item \textbf{\nolinkurl{spacetime-nvfp4-silonv3} (\nolinkurl{receipts/spacetime-nvfp4-silonv3-gb10/}, \texttt{b829e00f}):} The shipped \texttt{ideal}, \texttt{noisy}, and \texttt{rm15} networks (Lean certifies the ternary truth-plane semantics of \texttt{ideal}/\texttt{noisy}/\texttt{rm15} via \nolinkurl{SpaceTime.idealNetwork}, \nolinkurl{noisyNetwork}, \nolinkurl{RM.network} and \nolinkurl{decoder_exact}, not the \texttt{E2M1}/\texttt{E4M3} weight packs, which are encoded outside Lean and checked by CPU readback; $40$ \texttt{OMMA.SF} sites across $8$ kernels, $0$\,B spills; SASS \texttt{c7c444cf}, \texttt{ptxas} \texttt{9d00ad88}) matched all \textbf{$3{,}523 / 3{,}523$ Lean-evaluated output lines ($0$ mismatches, \texttt{5cf0306e}; $39/39$ frozen checker assertions PASS)}, with both \texttt{noisy.direct} negative controls failing as required ($9 / 584$ unique inputs / $18$ lines on weight byte~$3{,}584$, \texttt{e8a09eea}; $43 / 584$ unique inputs / $111$ lines on scale byte~$448$, \texttt{aa2ddb3d}). \textbf{Lookup tables are faster than the network, and no speed advantage is claimed:} for \texttt{ideal} and \texttt{noisy}, compact lookup tables ($256$\,B and $512$\,B) beat the network on every $B = 1$ endpoint ($2{,}000$ runs, $1$ warp) and in batch ($30.1\text{--}30.2 \times 10^9$ vs.\ $7.03\text{--}7.43 \times 10^9$\,frames/s at $B = 262{,}144$), and flat lookup tables are faster in batch on the fault-case workload ($24.4\text{--}24.5 \times 10^9$\,frames/s); only on the uniform-input workload do the flat tables' batched throughputs drop below the network (\texttt{ideal} $4.97$ vs.\ $7.43 \times 10^9$; \texttt{noisy} $3.85$ vs.\ $7.03 \times 10^9$\,frames/s), while the compact tables remain faster ($30.2 \times 10^9$\,frames/s).
+  \item \textbf{\nolinkurl{silon-cubed-decoders} (\nolinkurl{receipts/silon-cubed-decoders-gb10/}, \texttt{529750ab}):} Executing the shipped Shor $[[49,1,7]]$ tile ($5$ static \texttt{OMMA.SF} sites, $1$ warp) and $57$-tile Golay $[[23,1,7]]$ network ($26$ static \texttt{OMMA.SF} sites, $8$ warps; Lean certifies the \texttt{shor49} tile + recovery and, for \texttt{golay23}, only the recovery \texttt{words} + gated readout identity, not the \texttt{golay23} address layers or weight packs, which are verified by external C++/Python checks; $0$\,B spills; SASS \texttt{89e8f738}, \texttt{ptxas} \texttt{fff2155e}) matched the Lean-evaluated expected outputs across all \textbf{$508{,}180$ Shor suite events ($150{,}200$ distinct inputs, \texttt{504901e7} [gzip]) and all $4{,}194{,}304$ joint Golay syndrome pairs (\texttt{31455d71} [gzip], $0$ mismatches)}. All four negative controls failed as required: a Shor weight sign and a Shor block scale each changed $73{,}557 / 150{,}200$ distinct inputs (the two mutations produce identical decode tables, so their output files are byte-identical, \texttt{19305517} [gzip], and both are shipped), and a Golay readout weight and block scale changed $254{,}079$ (\texttt{f94ced3c} [gzip]) and $3{,}143{,}679$ (\texttt{8755aaa0} [gzip]) of $4{,}194{,}304$ inputs. \textbf{Lookup tables and direct popcount are faster than the networks, and no speed advantage is claimed:} in batched throughput (separate from latency), Shor ($B = 508{,}180$) runs at $1.36 \times 10^9$\,frames/s vs.\ $58.4 \times 10^9$ ($64$\,B factored LUT) and $53.7 \times 10^9$ (direct popcount), and Golay ($B = 4{,}194{,}304$) runs at $0.56 \times 10^9$\,frames/s vs.\ $18.4 \times 10^9$ ($8$\,KiB factored LUT) and $8.1 \times 10^9$ ($16$\,MiB flat LUT). At $B = 1$ ($2{,}000$ runs each, Table~\ref{tab:sf-st-silicon}), Shor round-trip medians are within $0.05\,\mu\mathrm{s}$ ($8.08$ vs.\ $8.13$ vs.\ $8.10\,\mu\mathrm{s}$, where the network is not slower), while Golay lags both the $8$\,KiB factored LUT and $16$\,MiB flat LUT across every endpoint ($10.75$ vs.\ $4.19 / 4.58\,\mu\mathrm{s}$ graph event; $20.62$ vs.\ $8.00 / 8.05\,\mu\mathrm{s}$ round-trip). \textbf{Checker disclosure:} the record was checked twice---the initial checker run failed one prose-consistency check ($47/48$, a checker false positive reading the digit in the instruction suffix \texttt{.4X} as a site count), and the re-run with only that check corrected passed every check ($48/48$); both runs are recorded in \texttt{receipt\_summary.json}. The six large output files are shipped gzip-compressed (digests above labelled ``gzip''), and \texttt{RAW-SHA256SUMS} (\texttt{a6769868}) pins the decompressed digests of all six files.
+  \item \textbf{\nolinkurl{adaptive-surface-ft} (\nolinkurl{receipts/adaptive-surface-ft-gb10/}, \texttt{576aa756}):} Executing the shipped $3$-layer strictly ternary \texttt{adaptive.selector} (\nolinkurl{weights/}) and \texttt{guarded.selector} (\nolinkurl{guarded_weights/}) buffers (exported outside Lean; Lean certifies the fault catalogue and decision trees, not these \texttt{E2M1} selector networks; $42$ static \texttt{OMMA.SF} sites across $2$ kernels, $8$ warps $= 256$ threads/CTA, $0$\,B spills; SASS \texttt{3c183826}, \texttt{ptxas} \texttt{78f1b097}) matched the Lean-evaluated expected outputs across all \textbf{$456 / 456$ selector decision-node and sentinel vectors ($212$ \texttt{adaptive.selector} + $244$ \texttt{guarded.selector}, $0$ mismatches, \texttt{4a870739}; $39/39$ frozen checker PASS)}. \textbf{Negative controls:} The weight control changes 1 of 212 outputs (\texttt{adaptive.selector}) and the scale control changes 3 of 244 outputs (\texttt{guarded.selector}) (\nolinkurl{weights/dense.e2m1[34369]} \texttt{0x02} $\to$ \texttt{0x00}, \texttt{8e443b85}; \nolinkurl{guarded_weights/block.e4m3[7384]} \texttt{0x38} $\to$ \texttt{0x00}, \texttt{6990c4c8}); the controls show output dependence on the perturbed bytes; they are not a measure of decoder sensitivity. Across all four named $B = 1$ timing endpoints ($2{,}000$ runs after $64$ warmup, $8$ warps; Table~\ref{tab:sf-st-silicon}): \texttt{adaptive.selector} p50 is $6.59\,\mu\mathrm{s}$ (\texttt{event}, $p99 = 7.87$), $4.86\,\mu\mathrm{s}$ (\texttt{graph\_event}, $p99 = 7.71$), $7.90\,\mu\mathrm{s}$ (\texttt{launch\_sync}, $p99 = 8.66$), and $10.24\,\mu\mathrm{s}$ (\texttt{roundtrip}, $p99 = 12.37$); \texttt{guarded.selector} p50 is $8.90\,\mu\mathrm{s}$ (\texttt{event}, $p99 = 27.62$), $6.59\,\mu\mathrm{s}$ (\texttt{graph\_event}, $p99 = 25.31$), $9.55\,\mu\mathrm{s}$ (\texttt{launch\_sync}, $p99 = 25.15$), and $12.13\,\mu\mathrm{s}$ (\texttt{roundtrip}, $p99 = 41.76$). Reported separately as batched throughput ($B = 65{,}536$, not latency): $75.8 \times 10^6$\,frames/s (\texttt{adaptive.selector}) and $51.8 \times 10^6$\,frames/s (\texttt{guarded.selector}). \textbf{No lookup-table comparison was recorded, and no speed advantage is claimed.}
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{\SiliconTag{} Physical \texttt{NVIDIA GB10} (\texttt{sm\_121a}) empirical parity, $B = 1$ p50 latency by named timing endpoint ($10{,}000$ paired AB/BA CUDA-graph runs for \texttt{SurfaceFrontier}; $2{,}000$ runs for \nolinkurl{spacetime-nvfp4-silonv3}, \nolinkurl{silon-cubed-decoders}, and \nolinkurl{adaptive-surface-ft}), and separate batched throughput (not latency; $B = 65{,}536$, $262{,}144$, $508{,}180$, or $4{,}194{,}304$ as noted) alongside paired GPU LUT and popcount baselines where recorded. No speed advantage over lookup tables or popcount is claimed.}
+\label{tab:sf-st-silicon}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrr@{}}
+\toprule
+\textbf{Suite / Arm (warps/frame)} & \textbf{Err.} & \textbf{Event p50} & \textbf{L+S p50} & \textbf{RT p50} & \textbf{Batch (G/s)} \\
+\midrule
+\texttt{SurfaceFrontier} $3$L net (\texttt{six}--\texttt{eight}, $1$\,w) & $0$ & $2.46\text{--}2.62\,\mu\mathrm{s}$ & $5.23\text{--}5.36\,\mu\mathrm{s}$ & $7.79\text{--}7.89\,\mu\mathrm{s}$ & $1.15$ ($262\mathrm{K}$) \\
+\rowcolor{RowShade}
+\texttt{SurfaceFrontier} $3$L GPU LUT (\textbf{CONTROL}, $1$\,w) & $0$ & $2.46\text{--}2.59\,\mu\mathrm{s}$ & $5.22\text{--}5.34\,\mu\mathrm{s}$ & $7.79\text{--}7.87\,\mu\mathrm{s}$ & $1.27$ ($262\mathrm{K}$) \\
+\texttt{SurfaceFrontier} $4$L net (\texttt{sixH}--\texttt{eightH}, $1$\,w) & $0$ & $2.75\text{--}2.98\,\mu\mathrm{s}$ & $5.63\text{--}5.68\,\mu\mathrm{s}$ & $7.92\text{--}8.00\,\mu\mathrm{s}$ & $1.43\text{--}1.49$ ($262\mathrm{K}$) \\
+\rowcolor{RowShade}
+\texttt{SurfaceFrontier} $4$L GPU LUT (\textbf{CONTROL}, $1$\,w) & $0$ & $2.43\text{--}2.46\,\mu\mathrm{s}$ & $5.34\text{--}5.38\,\mu\mathrm{s}$ & $7.90\text{--}8.00\,\mu\mathrm{s}$ & $1.26\text{--}1.27$ ($262\mathrm{K}$) \\
+\midrule
+\nolinkurl{spacetime-nvfp4-silonv3} \texttt{ideal} net (fault / unif., $1$\,w) & $0$ & $4.45 / 4.48\,\mu\mathrm{s}$ & $5.86 / 5.79\,\mu\mathrm{s}$ & $7.98 / 7.94\,\mu\mathrm{s}$ & $7.43 / 7.43$ ($262\mathrm{K}$) \\
+\rowcolor{RowShade}
+\nolinkurl{spacetime-nvfp4-silonv3} \texttt{ideal} $256$\,B compact LUT & $0$ & $3.49 / 3.49\,\mu\mathrm{s}$ & $5.55 / 5.47\,\mu\mathrm{s}$ & $7.95 / 7.90\,\mu\mathrm{s}$ & $30.1 / 30.2$ ($262\mathrm{K}$) \\
+\nolinkurl{spacetime-nvfp4-silonv3} \texttt{ideal} flat LUT (fault / unif.) & $0$ & $3.58 / 4.64\,\mu\mathrm{s}$ & $5.58 / 5.49\,\mu\mathrm{s}$ & $7.97 / 7.94\,\mu\mathrm{s}$ & $24.4 / 4.97$ ($262\mathrm{K}$) \\
+\rowcolor{RowShade}
+\nolinkurl{spacetime-nvfp4-silonv3} \texttt{noisy} net / $512$\,B / flat (unif.) & $0$ & $4.64 / 4.48 / 4.64\,\mu\mathrm{s}$ & $5.89 / 5.62 / 5.58\,\mu\mathrm{s}$ & $7.97 / 7.92 / 7.97\,\mu\mathrm{s}$ & $7.03 / 30.2 / 3.85$ \\
+\midrule
+\nolinkurl{silon-cubed-decoders} Shor $[[49,1,7]]$ tile ($1$\,w) & $0$ & $4.48\,\mu\mathrm{s}$ & $5.87\,\mu\mathrm{s}$ & $8.08\,\mu\mathrm{s}$ & $1.36$ ($508\mathrm{K}$) \\
+\rowcolor{RowShade}
+\nolinkurl{silon-cubed-decoders} Shor $64$\,B LUT / popcount & $0$ & $4.38 / 3.46\,\mu\mathrm{s}$ & $5.63 / 5.60\,\mu\mathrm{s}$ & $8.13 / 8.10\,\mu\mathrm{s}$ & $58.4 / 53.7$ ($508\mathrm{K}$) \\
+\nolinkurl{silon-cubed-decoders} Golay $[[23,1,7]]$ $57$-tile ($8$\,w) & $0$ & $10.75\,\mu\mathrm{s}$ & $12.18\,\mu\mathrm{s}$ & $20.62\,\mu\mathrm{s}$ & $0.56$ ($4.19\mathrm{M}$) \\
+\rowcolor{RowShade}
+\nolinkurl{silon-cubed-decoders} Golay $8$\,KiB LUT / $16$\,MiB flat & $0$ & $4.19 / 4.58\,\mu\mathrm{s}$ & $5.63 / 5.84\,\mu\mathrm{s}$ & $8.00 / 8.05\,\mu\mathrm{s}$ & $18.4 / 8.1$ ($4.19\mathrm{M}$) \\
+\midrule
+\nolinkurl{adaptive-surface-ft} \texttt{adaptive.selector} ($8$\,w; no LUT) & $0$ & $6.59$ / $4.86$\,gr.\,$\mu\mathrm{s}$ & $7.90\,\mu\mathrm{s}$ & $10.24\,\mu\mathrm{s}$ & $0.076$ ($65.5\mathrm{K}$) \\
+\rowcolor{RowShade}
+\nolinkurl{adaptive-surface-ft} \texttt{guarded.selector} ($8$\,w; no LUT) & $0$ & $8.90$ / $6.59$\,gr.\,$\mu\mathrm{s}$ & $9.55\,\mu\mathrm{s}$ & $12.13\,\mu\mathrm{s}$ & $0.052$ ($65.5\mathrm{K}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Empirical Noise-Model Evaluation of Verified Lookup Decoders (Outside Lean)}
+\label{subsec:noise-study}
+
+To evaluate how the five Lean-verified distance-$3$ lookup decoders behave under stochastic noise beyond their single-error ideal-syndrome Lean theorems, we ran an \textbf{empirical study strictly outside Lean} across all five decoders---\texttt{SUR} (surface $[[9, 1, 3]]$), \texttt{PER} ($[[5, 1, 3]]$), \texttt{STJ} (Steane joint single-site lookup, \texttt{SurfaceCodeNVFP4}), \texttt{STL} (Steane per-lane Hamming lookup, \texttt{VerifiedCoprocessor}), and \texttt{HAM} ($[[15, 7, 3]]$). No Lean theorem is extended, and no asymptotic threshold or fault-tolerance claim is made (each curve characterizes a single distance-$3$ code member).
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2.5pt]
+  \item \textbf{Four-Source Table Identity:} For all four \texttt{SurfaceCodeNVFP4} codes, exact lookup tables extracted from Lean \texttt{eval} (\texttt{31f80d1c\ldots}), the compiled \texttt{v0.4} deep network, the desk \texttt{choose} specification, and the \texttt{v0.5} shallow $4$-layer sign network are \emph{identical}; similarly, for \texttt{STL}, Lean \texttt{eval} (\texttt{2b78efc6\ldots}), desk \texttt{locate}, and the packed \texttt{sparse.e2m1} network agree on all $64$ syndromes.
+  \item \textbf{Exact $4^n$ Pauli Failure Polynomials and Code-Capacity Pseudo-Thresholds (Table~\ref{tab:noise}):} Exhaustive enumeration over all $4^n$ Pauli errors (including all $4^{15} \approx 1.07 \times 10^9$ Paulis for \texttt{HAM}) confirms $A_0 = A_1 = 0$ for all five decoders (empirically echoing the Lean single-error scope) and yields exact code-capacity depolarizing failure polynomials $P_L(p)$ validated by $2.2 \times 10^8$ Monte Carlo shots per decoder ($110/110$ points inside exact Bonferroni Clopper--Pearson intervals). The exact pseudo-threshold crossings $P_L(p) = p$ are $0.0557$ (\texttt{SUR}), $0.1376$ (\texttt{PER}), $0.0774$ (\texttt{STJ}), $0.0811$ (\texttt{STL}), and $0.1596$ (\texttt{HAM} vs.\ $7$ unencoded qubits). Against exact maximum-likelihood (ML) decoding on all $22$ tested noise rates, per-lane \texttt{STL} \emph{equals exact ML at every point}, joint \texttt{STJ} sits at $1.016\text{--}1.041\times$ ML, and \texttt{SUR} sits at $1.14\text{--}1.73\times$ ML (reflecting its four degenerate collision pairs).
+  \item \textbf{Honest One-Round Circuit-Level Boundary ($P_L > p$ Everywhere):} Under one-round circuit-level noise ($15$ error rates $p \in [10^{-4}, 3 \times 10^{-2}]$, $4 \times 10^6$ shots per point; $75/75$ points inside exact single-fault brackets), $P_L(p) > p$ at every tested rate with exact leading slopes $c_1 \in [3.93, 38.47]$ (Table~\ref{tab:noise}). Thus a single noisy syndrome-extraction round decoded by the lookup has \emph{no} circuit-level pseudo-threshold in the tested range, consistent with the Lean theorems' ideal-syndrome scope and motivating multi-round syndrome schedules.
+  \item \textbf{Independent Second Simulator and Multi-Round ($r = 3$, Noisy Readout) Circuit-Level Study:} An independent fresh \texttt{stdlib} simulator (zero shared code) replicates all $185/185$ Phase-1 points ($\max |z| = 2.88$ on code capacity, $\le 2.41$ on one-round circuit noise) with identical exact $A_w$ and $c_1$. On an independently re-enumerated parallel Tomita--Svore $(X{=}Z, Z{=}N)$ circuit model ($623$ single faults per round; empirical, outside Lean), exact single-fault enumeration with minimum-weight lookup yields $0/623$ failures in one ideal round, $85/1{,}869$ failures under three-round bitwise majority, and $0/1{,}869$ with a three-round space-time single-fault table (not ML), whereas the Lean \texttt{SUR} lookup gives $89/623$ ($1$R) and $99/1{,}869$ ($[18, 81, 0]$, $3$R majority) on that model. Separately, in our sequential noisy-readout memory model ($r = 3$, hook-safe orientation; single distance-$3$ member per family), \texttt{SUR} decoded from its final readout (\texttt{D1}/\texttt{D4}, where \texttt{D4} is a space-time single-fault baseline, \emph{not} ML) is single-fault-safe in this model ($c_1 = 0$) and exhibits a CI-separated pseudo-threshold of this specific circuit and decoder at $p \approx 8.6 \times 10^{-4}$ ($Z$: $8.61 \times 10^{-4}$, $X$: $8.66 \times 10^{-4}$; no general fault-tolerance or asymptotic threshold claim), whereas per-round lookup (\texttt{D2}, $c_1 = 5.93/6.27$) and majority-then-lookup (\texttt{D3}, $c_1 = 2.13/1.73$) never cross in $[10^{-4}, 3 \times 10^{-2}]$. The unflagged ascending gate orders tested for Steane (\texttt{STJ}/\texttt{STL}) and \texttt{HAM} have $c_1 > 0$ and are not fault-tolerant.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{\ReadbackTag{} Empirical noise-model evaluation (strictly outside Lean; verified by independent \texttt{J4} aggregation re-check; single distance-$3$ code member per family; no asymptotic threshold or fault-tolerance claim). $A_2$ is the exact weight-$2$ Pauli failure count from exhaustive $4^n$ enumeration ($A_0 = A_1 = 0$ for all five decoders); $p^*$ is the exact code-capacity depolarizing crossing $P_L(p^*) = p^*$ (vs.\ $1 - (1-p)^7$ for \texttt{HAM}); $c_1$ is the exact one-round circuit-level linear slope ($P_L > p$ everywhere).}
+\label{tab:noise}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrr@{}}
+\toprule
+\textbf{Decoder (Single $d=3$ Member)} & \textbf{$A_0, A_1$} & \textbf{Exact $A_2$} & \textbf{Code-Cap.\ $p^*$} & \textbf{vs.\ Exact ML} & \textbf{1R Circuit $c_1$} \\
+\midrule
+\texttt{SUR} — Rotated surface $[[9, 1, 3]]$ & $0, 0$ & $207$ & $0.0557$ & $1.14\text{--}1.73\times$ & $3.93$ ($49$ locs) \\
+\rowcolor{RowShade}
+\texttt{PER} — Five-qubit $[[5, 1, 3]]$ & $0, 0$ & $90$ & $0.1376$ & \textbf{$1.000\times$ ($22/22$)} & $6.93$ ($29$ locs) \\
+\texttt{STJ} — Steane joint (\texttt{SurfaceCodeNVFP4}) & $0, 0$ & $153$ & $0.0774$ & $1.016\text{--}1.041\times$ & $8.40$ ($43$ locs) \\
+\rowcolor{RowShade}
+\texttt{STL} — Steane per-lane (\texttt{VerifiedCoprocessor}) & $0, 0$ & $147$ & $0.0811$ & \textbf{$1.000\times$ ($22/22$)} & $7.73$ ($43$ locs) \\
+\texttt{HAM} — Quantum Hamming $[[15, 7, 3]]$ & $0, 0$ & $909$ & $0.1596$ & --- & $38.47$ ($95$ locs) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Related Work, Scope Boundaries, and Limitations}
+\label{sec:related}
+%======================================================================
+
+Our compilers connect three active literatures: (1)~transformer program compilation---originating with RASP~\cite{Weiss2021rasp} and developed in Tracr~\cite{Lindner2023tracr}, ALTA~\cite{Shaw2024alta}, C-RASP~\cite{YangChiang2024crasp}, synthesis/verification~\cite{Jiang2026synth}, interpretable weight-space programming~\cite{Mehta2026wsp}, and our earlier hand-crafted \texttt{E2M1} circuits~\cite{Crick2026iwsp}; (2)~neural, compressed/adaptive, and formally verified quantum error-correction decoders---whereas prior neural decoders for topological, Steane, and stabilizer codes~\cite{TorlaiMelko2017,KrastanovJiang2017,ChamberlandRonagh2018,Bausch2024alphaqubit,Bodeker2025interp,Wang2026scaling} are trained and statistically evaluated, prior QDS, hook-mitigation, and compressed/adaptive syndrome-measurement works~\cite{TomitaSvore2014,Fujiwara2014qds,ChaoReichardt2017,AshikhminLaiBrun2019,DelfosseReichardt2020,Tansuwannont2022adaptive,AnkerMarvian2025,Chu2026intrinsic} establish data-syndrome protection and short/adaptive schedules without compiled 4-bit neural weights, and recent formal-methods works verify quantum error-correction theory, window decoding, syndrome-extraction circuits, or circuit-level rotated surface codes directly in Lean~4 or SMT~\cite{DehmelLi2026,Ehatamm2026,Malarchick2026window,He2026qecert,YePalsberg2026,Jain2026qeclean,Govindankutty2026smt} rather than compiling 4-bit neural weights, our decoders are deterministically compiled and untrained; the \texttt{SurfaceCodeNVFP4 v0.5} networks are proved equal to the decoder specification on all inputs, and all are proved to recover identity and single-site errors (up to a stabilizer) under their stated syndrome models; and (3)~formal-plus-hardware GPU kernel verification (cf.~\cite{Hasan2026cuverflo}, which pairs formal GPU kernel specs with post-compilation PTX auditing and differential real-GPU testing, whereas our work separates all-length pure-core Lean~4 semantic compilation from post-export SASS-audited physical \texttt{OMMA.SF} parity). The public repository \nolinkurl{PilferedParrot/certwsp} provides Lean~4 specifications and IBP/CROWN/MILP verification benchmarks for weight-space-programmed networks (different object); \nolinkurl{GuillaumeLessard/qector-proof} certifies a decoder implementation against its reference manual in Lean/Coq (different object: software implementation rather than exact ternary network weights); Palomar entry \texttt{PALOMAR-2026-12-10-000023} studies single-layer multihead attention head complexity in a different Boolean model. Narrowly scoped to compiling bit-register sequence programs into \texttt{E2M1}-weight hard-attention layers with a static exact-rounding certificate, exact strict-ternary \texttt{E2M1} network decoders with kernel-checked equality to the decoder specification, the explicit six-product $[[9,1,3]]$ schedule and $r \ge 6$ $\mathbb{F}_2$-linear difference-cover bound, and the $7$-fixed-linear vs.\ $6$-adaptive closing-readout separation on the $61$ ambiguity groups (distinct from general Lean~4 QEC circuit/theory formalizations~\cite{DehmelLi2026,Ehatamm2026,Malarchick2026window,He2026qecert,YePalsberg2026,Jain2026qeclean}), no prior Lean~4 formalization was found in dated searches of arXiv, GitHub, and Palomar (December~18, 2026; GitHub and Palomar for \texttt{VerifiedRASP}/\texttt{SurfaceCodeNVFP4}, arXiv for \texttt{NoisySurfaceCodeNVFP4}/\texttt{SurfaceFrontier}/\texttt{six-check-circuit-boundary}/\nolinkurl{spacetime-nvfp4-silonv3}/\nolinkurl{spacetime-nvfp4-leapfrog}/\nolinkurl{silon-cubed-decoders}/\nolinkurl{adaptive-surface-ft}); absence of a hit does not establish global priority, and priority is unassessed.
+
+%======================================================================
+\section{Dual-ISA Verification, Anti-Vacuity Audits, and Reproducibility}
+\label{sec:verify}
+%======================================================================
+
+All eleven unmodified Lean packages ship side by side (\nolinkurl{packages/verified-rasp/}, \nolinkurl{packages/verified-coprocessor/}, \nolinkurl{packages/surface-code-nvfp4/}, \nolinkurl{packages/surface-code-nvfp4-bytes/}, \nolinkurl{packages/noisy-surface-code-nvfp4/}, \nolinkurl{packages/six-check-circuit-boundary/}, \nolinkurl{packages/surface-frontier/}, \nolinkurl{packages/spacetime-nvfp4-silonv3/}, \nolinkurl{packages/spacetime-nvfp4-leapfrog/}, \nolinkurl{packages/silon-cubed-decoders/}, and \nolinkurl{packages/adaptive-surface-ft/}) as independent projects alongside eight archived hardware receipts, eight empirical noise CSVs under \nolinkurl{results/noise/}, and a fail-closed verifier \nolinkurl{repro/verify_all.py} (Table~\ref{tab:verify}).
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of dual-ISA \texttt{Lean~4.37.0} verification (individual package checks on \texttt{x86\_64} and \texttt{aarch64}), specification-mutation audits, and physical \texttt{GB10} silicon receipts across the unified eleven-package archive (\texttt{verify\_all.py -{}-lean}, run with serialized single-process Lean builds across nine package shards with \nolinkurl{surface-code-nvfp4-bytes} split into four groups: \texttt{PASS 53/53, 53/53, 53/53, 49/49, 46/46, 46/46, 46/46, 46/46, 45/45}; $101$ distinct checks $= 42$ shared $+ 59$ Lean).}
+\label{tab:verify}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.75cm}rr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Component} & \textbf{Scope} & \textbf{Verification} & \textbf{Audit / Controls} & \textbf{Notes} \\
+\midrule
+\texttt{VerifiedRASP} & $28$ thms, $1{,}465$\,L ($15$ mods) & Dual-ISA \texttt{PASS} ($0$/$0$) & $30/30$ + $18/18$ + $174/177$ & $126/126$ \texttt{pp.all} match; $3$ benign surv.\ ($0$ untriaged FA) \\
+\rowcolor{RowShade}
+\texttt{VerifiedCoprocessor} & $34$ thms, $1{,}017$\,L ($8$ mods) & Dual-ISA \texttt{PASS} ($0$/$0$) & $38/38$ + $21/21$ + $61/61$ & $0$ untriaged FA; $2$ expected tie/sat.\ controls; Lean \texttt{eval} \texttt{2b78efc6} \\
+\texttt{SurfaceCodeNVFP4} (\texttt{v0.5}) & $51$ distinct ($11$ sh.\ + $33$ dp.\ + $9$ \texttt{Dense}) & Dual-ISA \texttt{PASS} ($0$/$0$) & $6/6$ v0.5 + $7/7$ v0.4 PASS & $0$ untriaged FA; dense bytes kernel-checked by companion below \\
+\rowcolor{RowShade}
+\nolinkurl{surface-code-nvfp4-bytes} & Companion on unmod.\ \texttt{v0.5} ($8$ nets) & Dual-ISA \texttt{PASS} ($0$/$0$) & $11/11$ mutants killed & Kernel-checks \texttt{lowerL\_sound} + shipped \texttt{dense.e2m1} decode; Lean-literal $\leftrightarrow$ file match by external byte compare; scales ($1.0$) unmodelled \\
+\texttt{NoisySurfaceCodeNVFP4} & $24$ thms (pure \texttt{Init}) & Dual-ISA \texttt{PASS} ($0$/$0$) & $24/24$ + $15/15$ + $107/111$ & $288$ modelled $3$R histories; exporter byte-exact; no GPU/QPU claim \\
+\rowcolor{RowShade}
+\texttt{SurfaceFrontier} & $11$ thms, $718$\,L (standalone) & Dual-ISA \texttt{PASS} ($0$/$0$) & Leaf check \texttt{PASS} & $6$ plans ($3$L/$4$L); Pareto optimality \& serialization outside Lean \\
+\texttt{six-check-circuit-boundary} & $5$ thms (ns.\ \texttt{Boundary}) & Dual-ISA \texttt{PASS} ($0$/$0$) & Leaf check \texttt{PASS} & $61$ hardcoded ambiguity groups; $7$-fixed vs.\ $6$-adaptive; no GPU claim \\
+\rowcolor{RowShade}
+\nolinkurl{spacetime-nvfp4-silonv3} & $19$ thms, $324$\,L (\texttt{SpaceTime}, \texttt{RM}) & Dual-ISA \texttt{PASS} ($0$/$0$) & Leaf check \texttt{PASS} & $8$-fixed / $7$-adaptive bounds + ternary truth-plane semantics (\texttt{ideal}/\texttt{noisy}/\texttt{rm15}); \texttt{E2M1}/\texttt{E4M3} packs outside Lean (CPU readback); isolated build \\
+\nolinkurl{spacetime-nvfp4-leapfrog} & $8$ thms, $297$\,L (standalone $5$ files) & Dual-ISA \texttt{PASS} ($0$/$0$) & Leaf PASS ($2$ inconcl.\ TO) & $6$-bit side-info bound + $2$-stage $>0$ threshold nets ($1{,}546$ events); no GPU claim \\
+\rowcolor{RowShade}
+\nolinkurl{silon-cubed-decoders} & Shor $[[49,1,7]]$, Rep., Golay $[[23,1,7]]$ & Dual-ISA \texttt{PASS} ($0$/$0$) & Leaf PASS + \texttt{check.py} & \texttt{shor49} tile + \texttt{golay23} \texttt{words}/readout only in Lean (address layers \& packs checked externally in C++/Python); $64$-B LUT / popcount+XOR smaller; GB10 receipt below \\
+\nolinkurl{adaptive-surface-ft} & $11$ thms (\texttt{AdaptiveSurfaceFT}) & Dual-ISA \texttt{PASS} ($0$/$0$) & $22/22$ + leaf PASS & $1{,}630$-path catalogue + $8$/$7$ noisy + $8$-depth closing-gate staircase; selector weights outside Lean \\
+\midrule
+Physical \texttt{GB10} (\texttt{Coproc.}) & $4$ circuits, $581{,}205$ Lean bits & \texttt{PASS} ($0$ err.) & $43$-mismatch control & \nolinkurl{receipts/verified-coprocessor-gb10/} (\texttt{fcd61c3d}, \texttt{2b78efc6}, \texttt{2d1c9a08}, \texttt{3ddc14a7}) \\
+\rowcolor{RowShade}
+Physical \texttt{GB10} (\texttt{RASP}) & $5$ circuits, $38{,}430$ readouts & \texttt{PASS} ($0$ err.) & $490$ \& $1{,}402$ controls & \nolinkurl{receipts/verified-rasp-gb10/} (\texttt{5ba20a9a}, \texttt{c467c827}, \texttt{4ba9f117}, \texttt{3eb7ad18}) \\
+Physical \texttt{GB10} (\texttt{v0.5} Sh.) & $8$ lines, $445{,}326$ output lines & \texttt{PASS} ($0$ err.) & $1{,}025$ wt / $14$ sc ctrls & \nolinkurl{receipts/surface-code-gb10-v0.5/} (\texttt{e09f45e6}, \texttt{8592f14d}, \texttt{5acaa648}, \texttt{b899eb83}, \texttt{b7a40262}) \\
+\rowcolor{RowShade}
+Physical \texttt{GB10} (\texttt{v0.4} Dp.) & $4$ QEC codes, $41{,}572$ Lean bits & \texttt{PASS} ($0$ err.) & $3{,}102$-mismatch control & \nolinkurl{receipts/surface-code-gb10-v0.4-deep-baseline/} (\texttt{c48b5fd6}, \texttt{31f80d1c}, \texttt{de2fc9c6}, \texttt{cf5ea6e3}) \\
+Physical \texttt{GB10} (\texttt{Frontier}) & $6$ plans, $896$ full-domain words & \texttt{PASS} ($0$ err.) & $12$ wt / $28$ sc controls & \nolinkurl{receipts/surface-frontier-gb10/} (\texttt{d236f49f}, \texttt{ef4fa1bf}, \texttt{c726bd9e}, \texttt{13461908}, \texttt{28c07dee}, \texttt{adcaf8a8}); LUT control \\
+\rowcolor{RowShade}
+Physical \texttt{GB10} (\texttt{silonv3}) & $3$ nets, $3{,}523$ Lean lines & \texttt{PASS} ($0$ err.) & $9$/$43$ unique ($18$/$111$ L) & \nolinkurl{receipts/spacetime-nvfp4-silonv3-gb10/} (\texttt{5cf0306e}, \texttt{e8a09eea}, \texttt{aa2ddb3d}, \texttt{c7c444cf}, \texttt{9d00ad88}, \texttt{b829e00f}); LUTs faster \\
+Physical \texttt{GB10} (\texttt{Cubed}) & Shor $508\mathrm{K}$ + Golay $4.19\mathrm{M}$ & \texttt{PASS} ($0$ err.) & $4$ ctrls ($73.6\mathrm{K}$, $254\mathrm{K}$, $3.14\mathrm{M}$) & \nolinkurl{receipts/silon-cubed-decoders-gb10/} (gzip: \texttt{504901e7}, \texttt{31455d71}, \texttt{19305517}, \texttt{f94ced3c}, \texttt{8755aaa0}; \texttt{89e8f738}, \texttt{fff2155e}, raw list \texttt{a6769868}, \texttt{529750ab}); LUTs/popcount faster \\
+\rowcolor{RowShade}
+Physical \texttt{GB10} (\texttt{ASFT}) & $2$ selectors, $456$ vectors & \texttt{PASS} ($0$ err.) & $1/212$ wt, $3/244$ sc & \nolinkurl{receipts/adaptive-surface-ft-gb10/} (\texttt{4a870739}, \texttt{8e443b85}, \texttt{6990c4c8}, \texttt{3c183826}, \texttt{78f1b097}, \texttt{576aa756}); $39/39$ PASS; no LUT comparison \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Rounding Equivalence Controls in \texttt{VerifiedCoprocessor}]
+In the \texttt{Model.lean} definition-mutation audit ($21/21$ false definitions killed), two planted equivalence mutations---switching tie-breaking away from zero and clamping \texttt{E2M1} saturation at $\pm 4$---both survived as expected, confirming directly that no theorem in \texttt{VerifiedCoprocessor} depends on rounding tie rules or saturation outside the reachable set $\{-2, -1, 0, +1, +2\}$.
+\end{remark}
+
+%======================================================================
+\clearpage
+\appendix
+\section{Claim-to-Artifact Traceability Map}
+\label{app:trace}
+%======================================================================
+
+\begin{table}[!htbp]
+\centering
+\caption{One-to-one traceability mapping every paper claim to its exact Lean declaration or physical silicon receipt.}
+\label{tab:trace}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.65cm}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Paper Reference} & \textbf{Epistemic Tag} & \textbf{Exact Lean Declaration / Archived Receipt} \\
+\midrule
+Theorem~\ref{thm:rasp} (Compiler + Budgets, $20$ decls) & \LeanTag & \texttt{VerifiedRASP.Solution}: \nolinkurl{compile_sound}, \nolinkurl{compile_dyadic}, \nolinkurl{compile_prefix}, \nolinkurl{compile_append}, \nolinkurl{compile_wf}, \nolinkurl{pack_e2m1}, \nolinkurl{compile_packed}, \nolinkurl{compile_rounding_invariant}, \nolinkurl{compile_bitwise}, \nolinkurl{automatic_certificate}, \nolinkurl{fp_bounds}, \nolinkurl{nearest_formats}, \nolinkurl{compile_nearest}, \nolinkurl{bf16_limit}, \nolinkurl{benchmark_budgets}, \nolinkurl{benchmark_formats}, \nolinkurl{compiled_addition}, \nolinkurl{compiled_subtraction}, \nolinkurl{compiled_comparison}, \nolinkurl{compiled_max} \\
+\rowcolor{RowShade}
+Theorem~\ref{thm:min} (Minimality + Sep., $8$ decls) & \LeanTag & \texttt{VerifiedRASP.Solution}: \nolinkurl{comparison_spec}, \nolinkurl{comparison_upper}, \nolinkurl{comparison_heads}, \nolinkurl{comparison_depth}, \nolinkurl{comparison_width}, \nolinkurl{comparison_width_all_depths}, \nolinkurl{width_one_obstruction}, \nolinkurl{width_separation} \\
+Theorem~\ref{thm:coproc} (Coproc., $34$ decls) & \LeanTag & \texttt{VerifiedCoprocessor}: \nolinkurl{compile_wf}, \nolinkurl{compile_safe}, \nolinkurl{every_layer_safe}, \nolinkurl{compile_sound}; \texttt{stable}, \nolinkurl{fixed_run}, \nolinkurl{format_bounds}, \nolinkurl{fixes_two}, \nolinkurl{layer_rounding}, \nolinkurl{compile_rounding_invariant}, \nolinkurl{arith_ok}; \nolinkurl{code_ok}, \nolinkurl{pair_ok}, \nolinkurl{compile_pack_roundtrip}, \nolinkurl{safe_encoding}, \nolinkurl{packed_boot}, \nolinkurl{packed_sound}; \nolinkurl{dyck_correct}, \nolinkurl{dyck_exact}, \texttt{aperiodic}; \nolinkurl{syndrome_verifier}; \nolinkurl{steane_exact}, \nolinkurl{measured_exact}; \nolinkurl{row_syndrome}, \nolinkurl{one_error}, \nolinkurl{action_inverse}, \texttt{commutation}, \nolinkurl{syndrome_sign}, \texttt{codewords}; \nolinkurl{frame_recovery}, \texttt{transmit}, \nolinkurl{repair_word}, \nolinkurl{direct_recovery}, \nolinkurl{steane_logical} \\
+\rowcolor{RowShade}
+Thm.~\ref{thm:surface} \& Rem.~\ref{rem:sc-scope} (\texttt{v0.5} + \nolinkurl{surface-code-nvfp4-bytes}) & \LeanTag & \texttt{SurfaceCodeNVFP4.Shallow} ($11$ decls), \texttt{Dense} ($9$), retained deep \texttt{v0.4} ($33$); companion \nolinkurl{surface-code-nvfp4-bytes} (imports \nolinkurl{surface-code-nvfp4} unmodified): \nolinkurl{lowerL_sound}, \texttt{fromNibbles}, \texttt{LOWER\_<net>}, \texttt{BYTES\_<c>\_full}/\texttt{direct}, \texttt{SPEC\_<c>\_full}/\texttt{direct} ($8$ networks) \\
+Theorem~\ref{thm:noisy} (\texttt{NoisySurfaceCodeNVFP4}, $24$ decls) & \LeanTag & \texttt{NoisySurfaceCodeNVFP4}: \texttt{obstruction}, \nolinkurl{surface_impossible}, \nolinkurl{steane_impossible}, \nolinkurl{common_correction}, \nolinkurl{surface_minimum}, \nolinkurl{steane_minimum}, \nolinkurl{patch_six_tight}, \nolinkurl{steane_six_tight}, \nolinkurl{patch_basis}, \nolinkurl{seven_basis}, \nolinkurl{patch_recovers}, \nolinkurl{seven_recovers}, \nolinkurl{six_products}, \nolinkurl{six_recovers}, \nolinkurl{exists_input}, \nolinkurl{compiled_exact}, \nolinkurl{safe_layers}, \texttt{ternary}, \texttt{packed}, \nolinkurl{dense_wf}, \nolinkurl{dense_roundtrip}, \nolinkurl{compile_pack_roundtrip}, \nolinkurl{format_bounds}, \nolinkurl{safe_encoding} \\
+\rowcolor{RowShade}
+Theorem~\ref{thm:frontier-boundary} (\texttt{SurfaceFrontier} + \texttt{Boundary}, $16$) & \LeanTag & \texttt{SurfaceFrontier} ($11$): \nolinkurl{six_necessary}, \nolinkurl{checks_six}, \nolinkurl{checks_seven}, \nolinkurl{checks_eight}, \texttt{recover}, \nolinkurl{ignore_flip}, \nolinkurl{sixH_ok}, \nolinkurl{sevenH_ok}, \nolinkurl{eightH_ok}, \nolinkurl{recovery_tail}, \texttt{covers}; \texttt{Boundary} ($5$): \texttt{computed}, \texttt{lower}, \texttt{upper}, \nolinkurl{adaptiveLower}, \nolinkurl{adaptiveUpper} \\
+Theorem~\ref{thm:spacetime} (\nolinkurl{spacetime-nvfp4-silonv3} + \texttt{leapfrog}, $27$) & \LeanTag & \nolinkurl{spacetime-nvfp4-silonv3} ($19$, Lake pkg \texttt{AdaptiveSurfaceFT}, ns.\ \texttt{SpaceTime}/\texttt{RM}): \texttt{hardware}, \nolinkurl{idealNetwork}, \nolinkurl{noisyNetwork}, \texttt{schedule}, \nolinkurl{closingReadout}, \texttt{allFaults}, \nolinkurl{decoder_exact}, \texttt{compiled}, \texttt{witnesses}, \nolinkurl{fiveImpossible}, \texttt{exclusive}, \nolinkurl{fixedNecessary}, \nolinkurl{adaptiveNecessary}, \nolinkurl{noHistoryOnly}, \nolinkurl{RM.selfOrthogonal}, \nolinkurl{RM.generatorRank}, \nolinkurl{RM.distanceWitness}, \texttt{RM.network}, \nolinkurl{RM.correctsBoth} (ternary truth-plane semantics only; \texttt{E2M1}/\texttt{E4M3} packs outside Lean, CPU readback); \nolinkurl{spacetime-nvfp4-leapfrog} ($8$, ns.\ \texttt{SpaceTime}): \texttt{examples}, \texttt{needSix}, \texttt{layout}, \texttt{recovery}, \texttt{covered}, \texttt{bonus}, \texttt{partition}, \texttt{atomic} \\
+\rowcolor{RowShade}
+Theorem~\ref{thm:asft} (\nolinkurl{adaptive-surface-ft}, $11$ decls) & \LeanTag & \texttt{AdaptiveSurfaceFT}: \nolinkurl{catalog_exact}, \nolinkurl{path_iff}, \nolinkurl{masks_exact}, \nolinkurl{fixed_lower}, \nolinkurl{fixed_upper}, \texttt{missed}, \nolinkurl{adaptive_lower}, \nolinkurl{adaptive_upper}, \texttt{attack}, \nolinkurl{gate_lower}, \nolinkurl{gate_upper} (selector weights \& $1{,}996$-path splice outside Lean) \\
+Theorem~\ref{thm:silon-cubed} (\nolinkurl{silon-cubed-decoders}, $d{=}7$) & \LeanTag & \nolinkurl{silon-cubed-decoders}: \texttt{Shor49.solution} (\texttt{shor49} tile + recovery), \texttt{Repetition.recover}, \texttt{Repetition.margin}, \texttt{Golay.decoded}, \texttt{Golay.gated}, \texttt{Golay.readPrefix}, \texttt{Golay.both} (\texttt{golay23} \texttt{words} + gated readout only in Lean; \texttt{golay23} address layers, packs, $508{,}180$ Paulis \& $57$-tile net checked externally via C++/\texttt{tools/check.py}) \\
+\rowcolor{RowShade}
+Table~\ref{tab:formats}, Fig.~\ref{fig:coproc-flow}, Ex.~\ref{ex:walkthrough} & \LeanTag & \texttt{VerifiedRASP}: \nolinkurl{fp_bounds}, \nolinkurl{nearest_formats}, \nolinkurl{bf16_limit}; \texttt{VerifiedCoprocessor}: \nolinkurl{format_bounds}, \nolinkurl{fixes_two}, \nolinkurl{dyck_exact}, \nolinkurl{steane_exact}, \nolinkurl{frame_recovery}, \nolinkurl{direct_recovery} \\
+Table~\ref{tab:gb10-all}, Fig.~\ref{fig:throughput}, Table~\ref{tab:op-disclosure}, \S\ref{subsec:sass-controls} & \SiliconTag & \nolinkurl{receipts/verified-coprocessor-gb10/} (\texttt{2b78efc6}, \texttt{2d1c9a08}, \texttt{fcd61c3d}, \texttt{3ddc14a7}) and \nolinkurl{receipts/verified-rasp-gb10/} (\texttt{5ba20a9a}, \texttt{c467c827}, \texttt{4ba9f117}, \texttt{3eb7ad18}); tagged \texttt{transcribed\_public\_summary} \\
+\rowcolor{RowShade}
+Table~\ref{tab:sc-v05-silicon}, Table~\ref{tab:sc-v04-baseline}, \S\ref{subsec:sc-v05-silicon} & \SiliconTag & \nolinkurl{receipts/surface-code-gb10-v0.5/} (\texttt{e09f45e6}, \texttt{8592f14d}, \texttt{5acaa648}, \texttt{b899eb83}, \texttt{69c15888}, \texttt{17e4adf1}, \texttt{b7a40262}) and \nolinkurl{receipts/surface-code-gb10-v0.4-deep-baseline/} (\texttt{31f80d1c}, \texttt{de2fc9c6}, \texttt{c48b5fd6}, \texttt{97875e04}, \texttt{3300bfed}, \texttt{cf5ea6e3}) \\
+Table~\ref{tab:sf-st-silicon}, \S\ref{subsec:sf-st-silicon} (\texttt{Frontier}, \texttt{silonv3}, \texttt{Cubed}, \texttt{ASFT}) & \SiliconTag & \nolinkurl{receipts/surface-frontier-gb10/} (\texttt{d236f49f}, \texttt{ef4fa1bf}, \texttt{c726bd9e}, \texttt{13461908}, \texttt{28c07dee}, \texttt{adcaf8a8}), \nolinkurl{receipts/spacetime-nvfp4-silonv3-gb10/} (\texttt{5cf0306e}, \texttt{e8a09eea}, \texttt{aa2ddb3d}, \texttt{c7c444cf}, \texttt{9d00ad88}, \texttt{b829e00f}), \nolinkurl{receipts/silon-cubed-decoders-gb10/} (gzip: \texttt{504901e7}, \texttt{31455d71}, \texttt{19305517}, \texttt{f94ced3c}, \texttt{8755aaa0}; \texttt{89e8f738}, \texttt{fff2155e}, raw list \texttt{a6769868}, \texttt{529750ab}), and \nolinkurl{receipts/adaptive-surface-ft-gb10/} (\texttt{4a870739}, \texttt{8e443b85}, \texttt{6990c4c8}, \texttt{3c183826}, \texttt{78f1b097}, \texttt{576aa756}) \\
+\rowcolor{RowShade}
+Table~\ref{tab:noise} \& \S\ref{subsec:noise-study} (Noise Study) & \ReadbackTag & Shipped empirical CSVs under \nolinkurl{results/noise/} (outside Lean: \texttt{fb05a08e}, \texttt{e3e9d92a}, \texttt{9f013fff}, \texttt{8c7b62bd}, \texttt{d43f37f3}, \texttt{46a0c2f5}, \texttt{42275ca1}, \texttt{d2c2ed26}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,383 @@
+{
+ "accumulation_dtype": "FP32",
+ "activation_format_at_each_matmul_input": "E2M1 (W4A4) binary {0,+1} packed inline in warp registers",
+ "b1_latency_us": {
+  "ideal.direct": [
+   {
+    "p50": 4.448,
+    "p95": 5.184,
+    "p99": 5.696,
+    "runs": 2000,
+    "timer_endpoint": "graph_event",
+    "warmup": 64,
+    "warps": 1
+   },
+   {
+    "p50": 5.856,
+    "p95": 6.016,
+    "p99": 6.464,
+    "runs": 2000,
+    "timer_endpoint": "launch_sync",
+    "warmup": 64,
+    "warps": 1
+   },
+   {
+    "p50": 7.984,
+    "p95": 8.48,
+    "p99": 11.056,
+    "runs": 2000,
+    "timer_endpoint": "roundtrip",
+    "warmup": 64,
+    "warps": 1
+   }
+  ],
+  "noisy.direct": [
+   {
+    "p50": 4.736,
+    "p95": 5.184,
+    "p99": 5.376,
+    "runs": 2000,
+    "timer_endpoint": "graph_event",
+    "warmup": 64,
+    "warps": 1
+   },
+   {
+    "p50": 6.048,
+    "p95": 6.24,
+    "p99": 6.368,
+    "runs": 2000,
+    "timer_endpoint": "launch_sync",
+    "warmup": 64,
+    "warps": 1
+   },
+   {
+    "p50": 7.984,
+    "p95": 8.336,
+    "p99": 9.2,
+    "runs": 2000,
+    "timer_endpoint": "roundtrip",
+    "warmup": 64,
+    "warps": 1
+   }
+  ],
+  "rm15.direct": [
+   {
+    "p50": 4.416,
+    "p95": 5.12,
+    "p99": 5.216,
+    "runs": 2000,
+    "timer_endpoint": "graph_event",
+    "warmup": 64,
+    "warps": 1
+   },
+   {
+    "p50": 5.68,
+    "p95": 5.856,
+    "p99": 5.968,
+    "runs": 2000,
+    "timer_endpoint": "launch_sync",
+    "warmup": 64,
+    "warps": 1
+   },
+   {
+    "p50": 8.048,
+    "p95": 8.736,
+    "p99": 9.488,
+    "runs": 2000,
+    "timer_endpoint": "roundtrip",
+    "warmup": 64,
+    "warps": 1
+   }
+  ]
+ },
+ "batched_throughput_frames_per_s": {
+  "ideal.direct": {
+   "batch_size": 262144,
+   "frames_per_s": 7433756743.3
+  },
+  "noisy.direct": {
+   "batch_size": 262144,
+   "frames_per_s": 7025728801.6
+  },
+  "rm15.direct": {
+   "batch_size": 262144,
+   "frames_per_s": 9012101261.1
+  }
+ },
+ "boundary": "Lean certifies the ternary truth-plane semantics of the SpaceTimeNVFP4 ideal, noisy and rm15 networks (SpaceTime.idealNetwork, SpaceTime.noisyNetwork, SpaceTime.RM.network) and the decoding of the 539 reduced fault cases (SpaceTime.decoder_exact), not the E2M1/E4M3 weight packs; the packs are encoded outside Lean and checked against those networks by CPU readback, and this record certifies their empirical parity on the tested suite on one GB10 device only.",
+ "cases_per_line_unique_inputs": {
+  "ideal.direct": 578,
+  "noisy.direct": 584,
+  "rm15.direct": 256
+ },
+ "competitor_head_to_head": {
+  "ideal.direct": {
+   "compact_lut_bytes": 256,
+   "fault": {
+    "compact_lut": {
+     "batch_262144_fps": 30117646530.6,
+     "graph_event_p50_us": 3.488,
+     "launch_sync_p50_us": 5.552,
+     "roundtrip_p50_us": 7.952
+    },
+    "flat_lut": {
+     "batch_262144_fps": 24380952574.5,
+     "graph_event_p50_us": 3.584,
+     "launch_sync_p50_us": 5.584,
+     "roundtrip_p50_us": 7.968
+    },
+    "omma_sf": {
+     "batch_262144_fps": 7433756743.3,
+     "graph_event_p50_us": 4.448,
+     "launch_sync_p50_us": 5.856,
+     "roundtrip_p50_us": 7.984
+    }
+   },
+   "flat_lut_bytes": 67108864,
+   "uniform": {
+    "compact_lut": {
+     "batch_262144_fps": 30228782605.1,
+     "graph_event_p50_us": 3.488,
+     "launch_sync_p50_us": 5.472,
+     "roundtrip_p50_us": 7.904
+    },
+    "flat_lut": {
+     "batch_262144_fps": 4967859358.5,
+     "graph_event_p50_us": 4.64,
+     "launch_sync_p50_us": 5.488,
+     "roundtrip_p50_us": 7.936
+    },
+    "omma_sf": {
+     "batch_262144_fps": 7427017112.1,
+     "graph_event_p50_us": 4.48,
+     "launch_sync_p50_us": 5.792,
+     "roundtrip_p50_us": 7.936
+    }
+   }
+  },
+  "noisy.direct": {
+   "compact_lut_bytes": 512,
+   "fault": {
+    "compact_lut": {
+     "batch_262144_fps": 30228782605.1,
+     "graph_event_p50_us": 4.544,
+     "launch_sync_p50_us": 5.792,
+     "roundtrip_p50_us": 7.936
+    },
+    "flat_lut": {
+     "batch_262144_fps": 24453732093.8,
+     "graph_event_p50_us": 4.512,
+     "launch_sync_p50_us": 5.76,
+     "roundtrip_p50_us": 7.984
+    },
+    "omma_sf": {
+     "batch_262144_fps": 7025728801.6,
+     "graph_event_p50_us": 4.736,
+     "launch_sync_p50_us": 6.048,
+     "roundtrip_p50_us": 7.984
+    }
+   },
+   "flat_lut_bytes": 134217728,
+   "uniform": {
+    "compact_lut": {
+     "batch_262144_fps": 30228782605.1,
+     "graph_event_p50_us": 4.48,
+     "launch_sync_p50_us": 5.616,
+     "roundtrip_p50_us": 7.92
+    },
+    "flat_lut": {
+     "batch_262144_fps": 3849624231.1,
+     "graph_event_p50_us": 4.64,
+     "launch_sync_p50_us": 5.584,
+     "roundtrip_p50_us": 7.968
+    },
+    "omma_sf": {
+     "batch_262144_fps": 7025728801.6,
+     "graph_event_p50_us": 4.64,
+     "launch_sync_p50_us": 5.888,
+     "roundtrip_p50_us": 7.968
+    }
+   }
+  },
+  "rm15.direct": {
+   "compact_lut_bytes": 1024,
+   "fault": {
+    "compact_lut": {
+     "batch_262144_fps": 30340741916.0,
+     "graph_event_p50_us": 4.416,
+     "launch_sync_p50_us": 5.68,
+     "roundtrip_p50_us": 8.048
+    },
+    "omma_sf": {
+     "batch_262144_fps": 9012101261.1,
+     "graph_event_p50_us": 4.416,
+     "launch_sync_p50_us": 5.68,
+     "roundtrip_p50_us": 8.048
+    }
+   },
+   "flat_lut_bytes": 0
+  }
+ },
+ "device": "one NVIDIA GB10",
+ "driver": "580.178.04",
+ "expected_outputs": {
+  "note": "Lean-evaluated expected outputs, 3,523 lines; byte-identical to the shipped outputs.txt",
+  "sha256": "5cf0306eaf67536c1d6b78301b455b64ca6d880eba5416068357672a09f27381"
+ },
+ "label": "hardware evidence for the SpaceTimeNVFP4-SilonV3 package",
+ "mismatches_per_line": {
+  "ideal.direct": 0,
+  "noisy.direct": 0,
+  "rm15.direct": 0
+ },
+ "negative_controls": [
+  {
+   "affected_line": "noisy.direct",
+   "cases_unique_inputs": 584,
+   "kind": "weight",
+   "mismatches_output_lines": 18,
+   "mismatches_unique_inputs": 9,
+   "outputs_sha256": "e8a09eeaf670bb7a9fad4e43b94fac34d3530170ccc13b3eb81220b160416d75",
+   "perturbation": "weights/noisy.dense.e2m1 byte 3584 0x20 -> 0x00 (package path packages/spacetime-nvfp4-silonv3/weights/noisy.dense.e2m1; old byte verified)",
+   "range_flag": 0
+  },
+  {
+   "affected_line": "noisy.direct",
+   "cases_unique_inputs": 584,
+   "kind": "scale",
+   "mismatches_output_lines": 111,
+   "mismatches_unique_inputs": 43,
+   "outputs_sha256": "aa2ddb3ddac3c33a99cc6c20d57ee342f65ce0db915b48a800f185f086e34b20",
+   "perturbation": "weights/noisy.block.e4m3 byte 448 0x38 -> 0x00 (package path packages/spacetime-nvfp4-silonv3/weights/noisy.block.e4m3; old byte verified)",
+   "range_flag": 0
+  }
+ ],
+ "note": "Transcribed from the sealed hardware parity record. Only the files listed under shipped_files are included; each is byte-identical to the sealed record (sha256 below). Every output was recomputed against an independently generated Lean-evaluated expected-outputs file by a frozen checker (39/39 mandatory checks); counts below are the recomputed values. Runner source, logs and report prose are not included. Derived archive version: package paths point to packages/spacetime-nvfp4-silonv3/ (Lake package name AdaptiveSurfaceFT, namespace SpaceTime; unrelated to packages/adaptive-surface-ft/); every digest that equals a file shipped in this archive is listed under verifiable_digests_in_archive; all others are under provenance_digests_not_shipped.",
+ "op_locations": {
+  "activation": "GPU warp-register __ballot_sync(acc > 0.0f) binary ReLU",
+  "matmul": "GPU Blackwell Tensor Core OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X",
+  "pack": "GPU warp-register compact() + spread() nibble packing (0 shared memory)",
+  "readout": "GPU lane q==0 writes uint32_t correction word directly to global output"
+ },
+ "output_lines_total": 3523,
+ "outputs_sha256": "5cf0306eaf67536c1d6b78301b455b64ca6d880eba5416068357672a09f27381",
+ "package": "packages/spacetime-nvfp4-silonv3",
+ "path": "native",
+ "provenance_digests_not_shipped": {
+  "derived_from_transcribed_summary_sha256": "6171e35406d16ae1cf00c2677dec3bfb83d6ec860d7825cef2d0add51ae0809c",
+  "executed_runner_source": "10f885d9a263773787e53162f303f415a1e10e6f69992bcbdbe37bd17290778b",
+  "kit_archive_zip": "8b912146353f61b66ff99c05528d482a62afec6110f4a7a66085b22e696898bb",
+  "note": "provenance digests; these files are not shipped",
+  "transcribed_shipped_files_list_sha256": "bb7d9ae1d766b887e1e1190be55d8fe41420f24b952f9cbd93c1eb8346a2e333"
+ },
+ "record_kind": "transcribed_public_summary",
+ "sass_audit": {
+  "kernels": 8,
+  "mma_sites_per_kernel": {
+   "_Z10lookup_lutPKjS0_Pjjj": 0,
+   "_Z11decode_rm15ILb0EEv4PackPKjPjjS3_": 3,
+   "_Z11decode_rm15ILb1EEv4PackPKjPjjS3_": 3,
+   "_Z13fill_flat_lutPjPKjjj": 0,
+   "_Z16decode_spacetimeILi6ELb0EEv4PackPKjPjjS3_": 8,
+   "_Z16decode_spacetimeILi6ELb1EEv4PackPKjPjjS3_": 8,
+   "_Z16decode_spacetimeILi7ELb0EEv4PackPKjPjjS3_": 9,
+   "_Z16decode_spacetimeILi7ELb1EEv4PackPKjPjjS3_": 9
+  },
+  "mma_sites_total": 40,
+  "spill_bytes": 0,
+  "stack_bytes": 0
+ },
+ "scale_format": "UE4M3 per-16 dynamic device-loaded block.e4m3 (scale_vec::4X, m_sf = (lane >> 2) + 8*(lane & 1))",
+ "shipped_files": {
+  "negctl1_weight_outputs.txt": {
+   "bytes": 40447,
+   "sha256": "e8a09eeaf670bb7a9fad4e43b94fac34d3530170ccc13b3eb81220b160416d75"
+  },
+  "negctl2_scale_outputs.txt": {
+   "bytes": 40447,
+   "sha256": "aa2ddb3ddac3c33a99cc6c20d57ee342f65ce0db915b48a800f185f086e34b20"
+  },
+  "outputs.txt": {
+   "bytes": 86108,
+   "sha256": "5cf0306eaf67536c1d6b78301b455b64ca6d880eba5416068357672a09f27381"
+  },
+  "ptxas_spacetime.log": {
+   "bytes": 2686,
+   "sha256": "9d00ad88951d0e5c51e1b86d8adeefeddb72473090b8f4408493ae290c316307"
+  },
+  "spacetime_sm_121a.sass": {
+   "bytes": 629264,
+   "sha256": "c7c444cf3171374996f01143182458d48f2b8551e1f57b0fcde51816d1ec7532"
+  }
+ },
+ "sm_arch": "sm_121a",
+ "timing_note": "B = 1 single-frame latency: every figure states its timer_endpoint (graph_event = device events around a graph launch; launch_sync = host clock around launch + synchronize; roundtrip = host-to-device copy + kernel + device-to-host copy), warp count, runs (2,000), warmup and p50/p95/p99. Batched throughput is reported separately (batch size stated) and is not latency. competitor_head_to_head compares the network with lookup-table kernels on the same endpoints.",
+ "toolkit": "CUDA 13.0 (nvcc V13.0.88)",
+ "utc_end": "2026-12-18T21:23:36Z",
+ "utc_start": "2026-12-18T21:23:35Z",
+ "vectors_sha256": "5cf0306eaf67536c1d6b78301b455b64ca6d880eba5416068357672a09f27381",
+ "verifiable_digests_in_archive": {
+  "14dad999e834fbdc7479337b2673d548b5775b8ac9bad2a6a5afcf83e5b9f614": [
+   "packages/spacetime-nvfp4-silonv3/weights/noisy.block.e4m3"
+  ],
+  "1b03c53895c4018cd1e24d54d57ca520a5243bf310968b711d6379770f8fbec6": [
+   "packages/spacetime-nvfp4-silonv3/weights/noisy.dense.e2m1"
+  ],
+  "5cf0306eaf67536c1d6b78301b455b64ca6d880eba5416068357672a09f27381": [
+   "receipts/spacetime-nvfp4-silonv3-gb10/outputs.txt"
+  ],
+  "9454f83b7616fe95e1c2594ccdddd732d2290320a1efa64ee85b6fee4e5c2ae8": [
+   "packages/spacetime-nvfp4-silonv3/weights/rm15.dense.e2m1"
+  ],
+  "9c020c0c836021cd1a5be1e377774bdf5bcd722d5ea4bc4f8c9bc1c5a716783b": [
+   "packages/spacetime-nvfp4-silonv3/weights/ideal.dense.e2m1"
+  ],
+  "9d00ad88951d0e5c51e1b86d8adeefeddb72473090b8f4408493ae290c316307": [
+   "receipts/spacetime-nvfp4-silonv3-gb10/ptxas_spacetime.log"
+  ],
+  "aa2ddb3ddac3c33a99cc6c20d57ee342f65ce0db915b48a800f185f086e34b20": [
+   "receipts/spacetime-nvfp4-silonv3-gb10/negctl2_scale_outputs.txt"
+  ],
+  "abe341d5ad825467dfc108a285cb8f430ece78ede1e8704834b567f0640df7bf": [
+   "packages/spacetime-nvfp4-silonv3/weights/rm15.block.e4m3"
+  ],
+  "c7c444cf3171374996f01143182458d48f2b8551e1f57b0fcde51816d1ec7532": [
+   "receipts/spacetime-nvfp4-silonv3-gb10/spacetime_sm_121a.sass"
+  ],
+  "cb73746090ab5f2531897b2c179ba0e6c89fb537981ec07a6086ccc071feecdc": [
+   "packages/spacetime-nvfp4-silonv3/weights/ideal.block.e4m3"
+  ],
+  "e8a09eeaf670bb7a9fad4e43b94fac34d3530170ccc13b3eb81220b160416d75": [
+   "receipts/spacetime-nvfp4-silonv3-gb10/negctl1_weight_outputs.txt"
+  ]
+ },
+ "warp_policy": {
+  "direct": 1
+ },
+ "weights_sha256": {
+  "weights/ideal.block.e4m3": {
+   "package_path": "packages/spacetime-nvfp4-silonv3/weights/ideal.block.e4m3",
+   "sha256": "cb73746090ab5f2531897b2c179ba0e6c89fb537981ec07a6086ccc071feecdc"
+  },
+  "weights/ideal.dense.e2m1": {
+   "package_path": "packages/spacetime-nvfp4-silonv3/weights/ideal.dense.e2m1",
+   "sha256": "9c020c0c836021cd1a5be1e377774bdf5bcd722d5ea4bc4f8c9bc1c5a716783b"
+  },
+  "weights/noisy.block.e4m3": {
+   "package_path": "packages/spacetime-nvfp4-silonv3/weights/noisy.block.e4m3",
+   "sha256": "14dad999e834fbdc7479337b2673d548b5775b8ac9bad2a6a5afcf83e5b9f614"
+  },
+  "weights/noisy.dense.e2m1": {
+   "package_path": "packages/spacetime-nvfp4-silonv3/weights/noisy.dense.e2m1",
+   "sha256": "1b03c53895c4018cd1e24d54d57ca520a5243bf310968b711d6379770f8fbec6"
+  },
+  "weights/rm15.block.e4m3": {
+   "package_path": "packages/spacetime-nvfp4-silonv3/weights/rm15.block.e4m3",
+   "sha256": "abe341d5ad825467dfc108a285cb8f430ece78ede1e8704834b567f0640df7bf"
+  },
+  "weights/rm15.dense.e2m1": {
+   "package_path": "packages/spacetime-nvfp4-silonv3/weights/rm15.dense.e2m1",
+   "sha256": "9454f83b7616fe95e1c2594ccdddd732d2290320a1efa64ee85b6fee4e5c2ae8"
+  }
+ }
+}

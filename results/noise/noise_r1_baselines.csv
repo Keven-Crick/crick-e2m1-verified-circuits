@@ -1,0 +1,22 @@
+# empirical, outside Lean; exact N1 baselines from full enumeration (J1)
+decoder,quantity,value
+SUR,pseudo_threshold_N1_exact,0.05568297179656009
+SUR,N2_c1_exact,3.9333333333333336
+SUR,N2_rate_over_p_range,[3.903761061946903; 7.523541666666667]
+SUR,N2_points_with_rate_below_p,[]
+PER,pseudo_threshold_N1_exact,0.13762756430420553
+PER,N2_c1_exact,6.933333333333334
+PER,N2_rate_over_p_range,[6.828333333333334; 7.607758333333334]
+PER,N2_points_with_rate_below_p,[]
+STJ,pseudo_threshold_N1_exact,0.07735382315407932
+STJ,N2_c1_exact,8.4
+STJ,N2_rate_over_p_range,[8.3025; 9.49655]
+STJ,N2_points_with_rate_below_p,[]
+STL,pseudo_threshold_N1_exact,0.08108189622828846
+STL,N2_c1_exact,7.733333333333333
+STL,N2_rate_over_p_range,[7.6625; 9.268358333333333]
+STL,N2_points_with_rate_below_p,[]
+HAM,crossing_vs_7_unencoded_qubits_N1_exact,0.15957314683463492
+HAM,N2_c1_exact,38.46666666666667
+HAM,N2_rate_over_p_range,[26.365908333333334; 38.66176470588235]
+HAM,N2_points_with_rate_below_p,[]

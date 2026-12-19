@@ -1,0 +1,24 @@
+{
+  "title": "SpaceTimeNVFP4-Leapfrog: Two-Stage Strict-Ternary Threshold Decoders, Six-Bit Side-Information Lower Bound, and [[15,1,3]] Reed-Muller Decoder in Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Standalone pure-core Lean 4 proofs (Lean 4.37.0, Init only, 5 files, 297 lines, 8 audited theorems in namespace SpaceTime) formalizing three noisy bare-ancilla rounds of the rotated [[9,1,3]] surface code (1,546 single-fault events, 406 histories, 30 ambiguous histories, 33 hidden Pauli classes at history 0): an unconditional 6-bit side-information lower bound (needSix), a two-stage strict-ternary {-1, 0, +1} E2M1 decoder pair (5-layer front + 4-layer closeNet, 17,280 B packed) recovering all 1,546 events modulo stabilizers plus direct 106-event atomic recovery, and a 2-layer [[15,1,3]] CSS Reed-Muller decoder (1,728 B) over all 46 inputs. Scope disclosures: SpaceTime.neuron is a strict binary threshold (> 0), NOT unbounded linear ReLU (front reaches pre-activation +2 on 2,157 evaluations across the 1,546 events and clamps to 1); the 1 KiB + 2-XOR factored LUT baseline is unformalized outside Lean; standalone layout without lakefile.toml; build in an isolated workspace separate from sibling SpaceTime packages; binary weight serialization is checked externally; CUDA/C++/ELF binaries, scripts, logs, and personal metadata are excluded; two arithmetic-perturbation mutants on Proof.lean def passes timed out at 150 s (inconclusive timeouts, not counted as killed). Dated arXiv search (December 18, 2026): this Lean 4 formalization is not stated in the audited works; priority unassessed.</p>",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "surface code",
+    "stabilizer codes",
+    "space-time decoding",
+    "Reed-Muller code",
+    "E2M1",
+    "NVFP4",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

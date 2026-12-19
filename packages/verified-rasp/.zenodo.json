@@ -1,0 +1,23 @@
+{
+  "title": "VerifiedRASP: Verified Compilation of Bit-Register Sequence Programs to E2M1-Weight Hard-Attention Layers",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Lean 4 proofs (Lean 4.37.0, core library only) for a deterministic compiler from a bit-register sequence-program language (affine set instructions with coefficients in {−1, 0, 1}, optional ReLU or clip, and newest-strictly-earlier lookups) to sparse residual layers of rightmost hard attention and ReLU feed-forward updates. Every emitted parameter is an E2M1 value (0, ±1, ±2), for every program. The compiled circuit equals the source semantics at every position for every integer input stream. A static certificate bounds every intermediate from the input magnitude; any integer rounding rule fixing that range is then exact, which covers BF16, binary16 and binary32 round-to-nearest-even for the four benchmarks (bound 80): addition, subtraction, comparison and running maximum, at every length. Here E2M1 refers to the weight storage format only: activations are exact in any integer rounding fixing [−80, 80] for the benchmarks (exact, BF16, binary16, binary32), and no theorem certifies 4-bit (E2M1) activations. In a stated position-free, strictly-past hard-attention model with a fixed terminal readout, the tuple (depth, heads per layer, residual width, FFN width) = (2, 1, 2, 0) is minimal for unsigned comparison, and width 1 fails at every fixed depth within the stated summary interface. One E2M1 ReLU unit cannot realize x + 5·ReLU(x) in a fixed scalar residual block; two can. Executed on one NVIDIA GB10 (sm_121a) with native FP4 tensor-core MMA (OMMA.SF, E2M1 weights and E2M1 activations, unit NVFP4 UE4M3 block scales, FP32 accumulation; ReLU, attention scores and argmax in FP32 on CUDA cores); 7,067/7,067 suite cases (38,430 readout values) matched the Lean-specified values, and the one-weight negative control failed as required (490 mismatches). This is empirical parity on that suite and path only; E2M1 rounding of activations is not covered by the Lean theorems, and Lean certifies the mathematical E2M1-weight semantics and does not model the GPU. The public GitHub repository PilferedParrot/certwsp gives Lean 4 specifications for weight-space-programmed rule networks; this development addresses a different object. Palomar entry PALOMAR-2026-12-10-000023 treats single-layer multihead attention head complexity in a different model. No prior Lean 4 formalization of a compiler from bit-register sequence programs to E2M1-weight hard-attention layers with a static exact-rounding certificate was found in dated searches of GitHub and Palomar (December 18, 2026); absence of a hit does not establish global priority.</p>",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "E2M1",
+    "hard attention",
+    "transformer compilation",
+    "RASP",
+    "exact rounding",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

@@ -1,0 +1,4 @@
+name = "AdaptiveSurfaceFT"
+defaultTargets = ["AdaptiveSurfaceFT"]
+[[lean_lib]]
+name = "AdaptiveSurfaceFT"

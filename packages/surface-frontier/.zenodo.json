@@ -1,0 +1,24 @@
+{
+  "title": "SurfaceFrontier: Measurement-Count Lower Bound and 3-/4-Layer Strictly Ternary E2M1 Decoders for Rotated [[9,1,3]] in Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Standalone Lean 4 proofs (Lean 4.37.0, core library only, 718 lines across Frontier.lean, Lower.lean, and Hooks.lean) establishing a 6-check F_2-linear lower bound (six_necessary) on canonical rotated [[9,1,3]] single-site error syndromes together with six concrete 3-layer (Model A: (6,34,6), (7,32,6), (8,32,4)) and 4-layer (Model H bare-ancilla hook tails: (6,36,8), (7,32,6), (8,32,4)) strictly ternary {-1, 0, +1} bit-sliced ReLU decoders with exact partial-sum bounds in [-2, 2] across all 896 readout words, accompanied by their packed E2M1/NVFP4 weight files. Scope disclosures: Lean proves m at least 6 plus the 6 concrete plans and decoders, while total-weight W and peak-weight P frontier optimality is computational and outside Lean; Model H assumes a separate ideal-gate atomic final measurement; all six plans have rank 6 or 7 and assume codespace entry. Dated arXiv search (December 18, 2026): this Lean 4 formalization is not stated in the audited works; priority unassessed.</p>",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "surface code",
+    "stabilizer codes",
+    "hook errors",
+    "E2M1",
+    "NVFP4",
+    "ternary neural decoders",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

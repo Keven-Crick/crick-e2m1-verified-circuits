@@ -1,0 +1,399 @@
+{
+  "local8": {
+    "rows": [
+      2600,
+      41600,
+      130,
+      133120,
+      325,
+      83200,
+      20,
+      20480
+    ],
+    "paulis": [
+      "+IZZIZZIII",
+      "+IIIZZIZZI",
+      "+ZIIZIIIII",
+      "+IIIIIZIIZ",
+      "+XXIXXIIII",
+      "+IIIIXXIXX",
+      "+IXXIIIIII",
+      "+IIIIIIXXI"
+    ],
+    "naive": {
+      "order": [
+        [
+          1,
+          2,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          6,
+          7
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          4,
+          5,
+          7,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "paths": 1186,
+      "ambiguous_bins_and_min_misses": {
+        "record_only": [
+          34,
+          283
+        ],
+        "record_plus_ideal_same_rows": [
+          17,
+          23
+        ],
+        "record_plus_ideal_local8": [
+          17,
+          23
+        ],
+        "ideal_local8_only": [
+          4,
+          36
+        ]
+      }
+    },
+    "selected": {
+      "order": [
+        [
+          1,
+          4,
+          2,
+          5
+        ],
+        [
+          3,
+          6,
+          4,
+          7
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          4,
+          5,
+          7,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "paths": 1186,
+      "ambiguous_bins_and_min_misses": {
+        "record_only": [
+          25,
+          263
+        ],
+        "record_plus_ideal_same_rows": [
+          0,
+          0
+        ],
+        "record_plus_ideal_local8": [
+          0,
+          0
+        ],
+        "ideal_local8_only": [
+          0,
+          0
+        ]
+      }
+    },
+    "last_check_total_and_survivors": [
+      [
+        24,
+        0
+      ],
+      [
+        24,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        24,
+        0
+      ],
+      [
+        24,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "zero_record_nontrivial_residual": [
+      0,
+      16384,
+      [
+        "gate",
+        2,
+        7,
+        7,
+        4
+      ]
+    ]
+  },
+  "compact6": {
+    "rows": [
+      2600,
+      257794,
+      83013,
+      131774,
+      20935,
+      62291
+    ],
+    "paulis": [
+      "+IZZIZZIII",
+      "+ZIIIYYZYY",
+      "+XXIXIXIXX",
+      "-ZYYZZIIIZ",
+      "-YXIYXIXXI",
+      "+YIXXYIYYI"
+    ],
+    "naive": {
+      "order": [
+        [
+          1,
+          2,
+          4,
+          5
+        ],
+        [
+          0,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          0,
+          1,
+          3,
+          5,
+          7,
+          8
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          6,
+          7
+        ]
+      ],
+      "paths": 1630,
+      "ambiguous_bins_and_min_misses": {
+        "record_only": [
+          97,
+          467
+        ],
+        "record_plus_ideal_same_rows": [
+          102,
+          160
+        ],
+        "record_plus_ideal_local8": [
+          93,
+          130
+        ],
+        "ideal_local8_only": [
+          17,
+          174
+        ]
+      }
+    },
+    "selected": {
+      "order": [
+        [
+          1,
+          4,
+          2,
+          5
+        ],
+        [
+          0,
+          6,
+          4,
+          5,
+          7,
+          8
+        ],
+        [
+          0,
+          1,
+          3,
+          5,
+          7,
+          8
+        ],
+        [
+          0,
+          3,
+          1,
+          4,
+          2,
+          8
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        [
+          0,
+          4,
+          6,
+          2,
+          3,
+          7
+        ]
+      ],
+      "paths": 1630,
+      "ambiguous_bins_and_min_misses": {
+        "record_only": [
+          61,
+          399
+        ],
+        "record_plus_ideal_same_rows": [
+          50,
+          66
+        ],
+        "record_plus_ideal_local8": [
+          0,
+          0
+        ],
+        "ideal_local8_only": [
+          0,
+          0
+        ]
+      }
+    },
+    "last_check_total_and_survivors": [
+      [
+        24,
+        0
+      ],
+      [
+        720,
+        0
+      ],
+      [
+        720,
+        0
+      ],
+      [
+        720,
+        0
+      ],
+      [
+        720,
+        0
+      ],
+      [
+        720,
+        0
+      ]
+    ],
+    "zero_record_nontrivial_residual": [
+      0,
+      16384,
+      [
+        "gate",
+        2,
+        5,
+        7,
+        4
+      ]
+    ],
+    "silent_hook_example": [
+      0,
+      61520,
+      [
+        "gate",
+        2,
+        5,
+        4,
+        1
+      ]
+    ]
+  }
+}

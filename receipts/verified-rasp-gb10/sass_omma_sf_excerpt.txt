@@ -1,0 +1,53 @@
+=== Blackwell sm_121a OMMA.SF.16864 & Hardware E2M1 F2FP SASS Excerpt ===
+5:		Function : rasp_head_o_omma_sf_kernel
+99:        /*02e0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R18, RZ, R13, R16, URZ ;  /* 0x71000d120404747f */
+135:        /*0400*/                   F2FP.F16.E2M1.UNPACK_B R9, R9 ;                                        /* 0x00000009ff09723e */
+143:        /*0440*/                   F2FP.SATFINITE.E2M1.F32.PACK_AB_MERGE_C R4, RZ, R9, RZ ;               /* 0x00000009ff04723e */
+195:        /*05e0*/                   F2FP.F16.E2M1.UNPACK_B R4, R4 ;                                        /* 0x00000004ff04723e */
+205:        /*0630*/                   F2FP.SATFINITE.E2M1.F32.PACK_AB_MERGE_C R4, RZ, R5, RZ ;               /* 0x00000005ff04723e */
+266:		Function : rasp_head_causal_hardmax_ragged_kernel
+340:        /*0240*/                   F2FP.F16.E2M1.UNPACK_B R14, R8 ;                                       /* 0x00000008ff0e723e */
+378:        /*0370*/                   F2FP.F16.E2M1.UNPACK_B R26, R26 ;                                      /* 0x0000001aff1a723e */
+388:        /*03c0*/                   F2FP.F16.E2M1.UNPACK_B R26, R26 ;                                      /* 0x0000001aff1a723e */
+402:        /*0430*/                   F2FP.F16.E2M1.UNPACK_B R26, R26 ;                                      /* 0x0000001aff1a723e */
+412:        /*0480*/                   F2FP.F16.E2M1.UNPACK_B R23, R23 ;                                      /* 0x00000017ff17723e */
+418:        /*04b0*/                   F2FP.F16.E2M1.UNPACK_B R26, R26 ;                                      /* 0x0000001aff1a723e */
+434:        /*0530*/                   F2FP.F16.E2M1.UNPACK_B R26, R26 ;                                      /* 0x0000001aff1a723e */
+442:        /*0570*/                   F2FP.F16.E2M1.UNPACK_B R20, R20 ;                                      /* 0x00000014ff14723e */
+456:        /*05e0*/                   F2FP.F16.E2M1.UNPACK_B R27, R27 ;                                      /* 0x0000001bff1b723e */
+458:        /*05f0*/                   F2FP.F16.E2M1.UNPACK_B R24, R25 ;                                      /* 0x00000019ff18723e */
+470:        /*0650*/                   F2FP.F16.E2M1.UNPACK_B R25, R25 ;                                      /* 0x00000019ff19723e */
+476:        /*0680*/                   F2FP.F16.E2M1.UNPACK_B R29, R29 ;                                      /* 0x0000001dff1d723e */
+490:        /*06f0*/                   F2FP.F16.E2M1.UNPACK_B R26, R26 ;                                      /* 0x0000001aff1a723e */
+496:        /*0720*/                   F2FP.F16.E2M1.UNPACK_B R24, R24 ;                                      /* 0x00000018ff18723e */
+524:        /*0800*/                   F2FP.F16.E2M1.UNPACK_B R21, R21 ;                                      /* 0x00000015ff15723e */
+528:        /*0820*/                   F2FP.F16.E2M1.UNPACK_B R18, R18 ;                                      /* 0x00000012ff12723e */
+532:        /*0840*/                   F2FP.F16.E2M1.UNPACK_B R19, R19 ;                                      /* 0x00000013ff13723e */
+578:        /*09b0*/                   F2FP.F16.E2M1.UNPACK_B R22, R22 ;                                      /* 0x00000016ff16723e */
+590:        /*0a10*/                   F2FP.F16.E2M1.UNPACK_B R22, R22 ;                                      /* 0x00000016ff16723e */
+592:        /*0a20*/                   F2FP.F16.E2M1.UNPACK_B R20, R20 ;                                      /* 0x00000014ff14723e */
+604:        /*0a80*/                   F2FP.F16.E2M1.UNPACK_B R22, R22 ;                                      /* 0x00000016ff16723e */
+610:        /*0ab0*/                   F2FP.F16.E2M1.UNPACK_B R19, R19 ;                                      /* 0x00000013ff13723e */
+626:        /*0b30*/                   F2FP.F16.E2M1.UNPACK_B R18, R18 ;                                      /* 0x00000012ff12723e */
+640:        /*0ba0*/                   F2FP.F16.E2M1.UNPACK_B R19, R9 ;                                       /* 0x00000009ff13723e */
+648:        /*0be0*/                   F2FP.F16.E2M1.UNPACK_B R16, R16 ;                                      /* 0x00000010ff10723e */
+686:        /*0d10*/                   F2FP.F16.E2M1.UNPACK_B R19, R19 ;                                      /* 0x00000013ff13723e */
+694:        /*0d50*/                   F2FP.F16.E2M1.UNPACK_B R21, R21 ;                                      /* 0x00000015ff15723e */
+704:        /*0da0*/                   F2FP.F16.E2M1.UNPACK_B R18, R18 ;                                      /* 0x00000012ff12723e */
+710:        /*0dd0*/                   F2FP.F16.E2M1.UNPACK_B R20, R20 ;                                      /* 0x00000014ff14723e */
+738:        /*0eb0*/                   F2FP.F16.E2M1.UNPACK_B R17, R17 ;                                      /* 0x00000011ff11723e */
+744:        /*0ee0*/                   F2FP.F16.E2M1.UNPACK_B R18, R18 ;                                      /* 0x00000012ff12723e */
+762:        /*0f70*/                   F2FP.SATFINITE.E2M1.F32.PACK_AB_MERGE_C R15, RZ, R15, RZ ;             /* 0x0000000fff0f723e */
+815:		Function : rasp_head_qkv_omma_sf_kernel
+933:        /*03a0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R8, RZ, R19, R16, URZ ;   /* 0x710013080404747f */
+941:        /*03e0*/                   F2FP.SATFINITE.E2M1.F32.PACK_AB_MERGE_C R4, R5, R4, RZ ;               /* 0x000000040504723e */
+943:        /*03f0*/                   F2FP.SATFINITE.E2M1.F32.PACK_AB_MERGE_C R6, R7, R6, RZ ;               /* 0x000000060706723e */
+996:		Function : rasp_ff_omma_sf_kernel
+1148:        /*04b0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R12, RZ, R11, R22, URZ ;  /* 0x71600b0c0404747f */
+1184:        /*05d0*/                   F2FP.SATFINITE.E2M1.F32.PACK_AB_MERGE_C R4, R5, R4, RZ ;               /* 0x000000040504723e */
+1186:        /*05e0*/                   F2FP.SATFINITE.E2M1.F32.PACK_AB_MERGE_C R6, R7, R6, RZ ;               /* 0x000000060706723e */
+1214:        /*06c0*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R2, RZ, R11, R10, URZ ;   /* 0x70a00b020404747f */
+1248:        /*07d0*/                   F2FP.F16.E2M1.UNPACK_B R9, R9 ;                                        /* 0x00000009ff09723e */
+1256:        /*0810*/                   F2FP.SATFINITE.E2M1.F32.PACK_AB_MERGE_C R4, RZ, R9, RZ ;               /* 0x00000009ff04723e */
+1308:        /*09b0*/                   F2FP.F16.E2M1.UNPACK_B R4, R4 ;                                        /* 0x00000004ff04723e */
+1318:        /*0a00*/                   F2FP.SATFINITE.E2M1.F32.PACK_AB_MERGE_C R4, RZ, R5, RZ ;               /* 0x00000005ff04723e */

@@ -1,0 +1,24 @@
+{
+  "title": "VerifiedCoprocessor: Exact E2M1 Circuits for Bounded-Depth Dyck-2 and Steane-Code Syndrome Decoding in Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Lean 4 proofs (Lean 4.37.0, core library only) for a compiler from a Boolean sequence language (CoreRASP) to fixed transformer-style networks whose coefficients are all -1, 0, 1 or 2, stored as packed 4-bit E2M1 codes. For every program and every input stream, every intermediate value lies in [-2, 2] and the network computes the source program exactly under any rounding that leaves the integers -2..2 unchanged (covering E2M1, E4M3, E5M2, BF16, FP16 and FP32 round-to-nearest-even on the reachable values); the packed nibble stream with its coefficient-free routes provably reconstructs the network. Applications: a 35-layer recognizer for Dyck-2 words of nesting depth at most 2, exact at every length (141 packed bytes); a Steane [[7,1,3]] syndrome, lookup-correction and residual decoder for arbitrary streams (466 bytes) and a measured-syndrome variant (322 bytes), with recovery of the encoded amplitudes after any single-site Pauli error under ideal stabilizer outcomes; and fixed parity clauses (210 bytes for lags 0, 2, 4, 6). Attention is strictly causal rightmost hard-max, not softmax; floating-point accumulation on a device is not modeled, and the dense interchange files are outside the proofs. A separate hardware parity record executed the unmodified dense.e2m1/block.e4m3 weights on one NVIDIA GB10 (sm_121a), with all projections on OMMA.SF block-scaled E2M1 tensor-core instructions and ReLU, residual addition and hard-max on FP32 CUDA cores; on the 39,317-case parity suite its outputs matched the Lean-evaluated expected outputs in all 581,205 bits, and the one-weight negative control failed as required. Lean certifies the exact E2M1 mathematical semantics; the receipt certifies empirical parity on that tested suite and single GB10 device only. No prior Lean 4 formalization of exact E2M1 transformer circuits for depth-&le;2 Dyck-2 recognition or Steane-code syndrome decoding was found in dated searches of arXiv (December 18, 2026); absence of a hit does not establish global priority.</p>",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "E2M1",
+    "NVFP4",
+    "compiled transformers",
+    "Dyck-2",
+    "Steane code",
+    "syndrome decoding",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

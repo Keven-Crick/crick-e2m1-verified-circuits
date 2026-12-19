@@ -1,0 +1,26 @@
+module
+import NoisySurfaceCodeNVFP4.Solution
+#print axioms NoisySurfaceCodeNVFP4.six_products
+#print axioms NoisySurfaceCodeNVFP4.six_recovers
+#print axioms NoisySurfaceCodeNVFP4.surface_minimum
+#print axioms NoisySurfaceCodeNVFP4.steane_minimum
+#print axioms NoisySurfaceCodeNVFP4.patch_six_tight
+#print axioms NoisySurfaceCodeNVFP4.steane_six_tight
+#print axioms NoisySurfaceCodeNVFP4.surface_impossible
+#print axioms NoisySurfaceCodeNVFP4.steane_impossible
+#print axioms NoisySurfaceCodeNVFP4.obstruction
+#print axioms NoisySurfaceCodeNVFP4.patch_basis
+#print axioms NoisySurfaceCodeNVFP4.seven_basis
+#print axioms NoisySurfaceCodeNVFP4.patch_recovers
+#print axioms NoisySurfaceCodeNVFP4.seven_recovers
+#print axioms NoisySurfaceCodeNVFP4.common_correction
+#print axioms NoisySurfaceCodeNVFP4.exists_input
+#print axioms NoisySurfaceCodeNVFP4.compiled_exact
+#print axioms NoisySurfaceCodeNVFP4.safe_layers
+#print axioms NoisySurfaceCodeNVFP4.ternary
+#print axioms NoisySurfaceCodeNVFP4.packed
+#print axioms NoisySurfaceCodeNVFP4.dense_wf
+#print axioms NoisySurfaceCodeNVFP4.dense_roundtrip
+#print axioms NoisySurfaceCodeNVFP4.compile_pack_roundtrip
+#print axioms NoisySurfaceCodeNVFP4.format_bounds
+#print axioms NoisySurfaceCodeNVFP4.safe_encoding

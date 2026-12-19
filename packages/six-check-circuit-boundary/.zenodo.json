@@ -1,0 +1,23 @@
+{
+  "title": "Six-Check Circuit Boundary: Fixed-Linear vs. Adaptive Closing Readout on Rotated [[9,1,3]] in Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Lean 4 proofs (Lean 4.37.0, core library only) establishing a closing-readout separation on the 61 ambiguous 18-bit noisy records of a three-round bare-ancilla six-product extraction circuit on the rotated [[9,1,3]] surface code: 7 fixed history-independent linear closing checks are necessary and sufficient (kernel {0, 200}), whereas 6 adaptive binary decision-tree checks over 10 low-weight stabilizer queries are necessary and sufficient across all 61 ambiguity groups (including 41 hidden Pauli error classes on the all-zero record). Scope disclosures: Lean starts from the hardcoded groups (the circuit-to-list translation, Stim replay, and readout-wait crossover are outside Lean); lower rules out fixed history-independent linear maps only; closing checks are idealized; check weight at most 4 and summed support at most 24 are desk-checked on the bundled JSON data, not proved in Lean. Dated arXiv search (December 18, 2026): this Lean 4 formalization is not stated in the audited works; priority unassessed.</p>",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "surface code",
+    "stabilizer codes",
+    "adaptive syndrome measurement",
+    "syndrome compression",
+    "quantum error correction",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

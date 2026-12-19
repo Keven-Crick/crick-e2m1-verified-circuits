@@ -1,0 +1,14 @@
+# empirical, outside Lean; Protocol B crossings P_L = p (single distance-3 code; log-log interpolation between adjacent sweep points; ci_separated = the 95% intervals at the two points lie on opposite sides of p); D4 = space-time single-fault table decoder: a baseline built from the exact single-fault enumeration, not maximum-likelihood
+code,rounds,decoder,memory,p_lo,p_hi,crossing_interp,ci_separated
+STJ,1,D4,Z,0.000767,0.00115,0.000953,False
+STJ,1,D4,X,0.000767,0.00115,0.001047,False
+STL,1,D4,Z,0.000767,0.00115,0.0009682,True
+STL,1,D4,X,0.000767,0.00115,0.001053,False
+SUR,1,D1,Z,0.00391,0.00588,0.005025,True
+SUR,1,D1,X,0.00391,0.00588,0.00502,True
+SUR,1,D4,Z,0.00391,0.00588,0.005025,True
+SUR,1,D4,X,0.00391,0.00588,0.00502,True
+SUR,3,D1,Z,0.000767,0.00115,0.0008609,True
+SUR,3,D1,X,0.000767,0.00115,0.0008655,True
+SUR,3,D4,Z,0.000767,0.00115,0.0008609,True
+SUR,3,D4,X,0.000767,0.00115,0.0008655,True

@@ -1,0 +1,25 @@
+{
+  "title": "Exact E2M1 Circuits in Lean 4: Compiled Transformers, Quantum Error-Correction Decoders, and NVFP4 Execution",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. Eleven sibling Lean 4 packages (Lean 4.37.0, core library only) of compiled transformer circuits and quantum error-correction decoders (covering distance-3 and distance-7 stabilizer codes alongside multi-round and adaptive syndrome-decoding bounds) with audited physical NVFP4 execution records. Each package is byte-identical to its separately checked release. VerifiedRASP proves a compiler from bit-register sequence programs to E2M1-weight hard-attention layers correct, with a static exact-rounding certificate and compiled arithmetic and comparison benchmarks. VerifiedCoprocessor proves Boolean circuits with coefficients in {-1, 0, 1, 2} and all intermediate values in [-2, 2] exact: a depth-2 Dyck-2 recognizer at every length, a Steane [[7,1,3]] syndrome and lookup-correction decoder (ideal syndromes, at most one affected site), and parity clauses, with packed E2M1 weights. SurfaceCodeNVFP4 gives exact strict-ternary E2M1 network decoders with kernel-checked equality to the decoder specification on every input for the rotated surface [[9,1,3]], [[5,1,3]], Steane [[7,1,3]] and [[15,7,3]] codes (code-capacity, single-site errors, ideal one-round syndromes; recovery up to a stabilizer). A companion package (SurfaceCodeNVFP4Bytes) checks in the kernel that the shipped dense bytes decode to the proved networks for every rounding format and input; the correspondence between the Lean literals and the shipped files is checked by an external byte comparison, and block scales (all 1.0) are not modelled. NoisySurfaceCodeNVFP4, Six-Check Circuit Boundary, SurfaceFrontier, SpaceTimeNVFP4, SpaceTimeNVFP4-Leapfrog and AdaptiveSurfaceFT give multi-round, closing-readout and adaptive syndrome-measurement bounds with strictly ternary decoders on the rotated surface code (both SpaceTimeNVFP4 packages also include a [[15,1,3]] Reed-Muller decoder). Silon Cubed Decoders gives one shared 16 x 64 strictly ternary E2M1 tile that decodes the generalized Shor [[49,1,7]] code (every Pauli of support at most 3, ideal syndromes) and a kernel-checked quantum Golay [[23,1,7]] lookup; a 64-byte lookup table is smaller and popcount + XOR needs no table, and no speed advantage is demonstrated; no hardware claim is made for it. Hardware: the included records report execution on one NVIDIA GB10 (sm_121a) with OMMA.SF E2M1 tensor-core instructions, 0 mismatches on their suites and failing negative controls, with single-frame latency by named timing endpoint and batched throughput reported separately. Where lookup-table controls were timed, the records report them; no speed advantage is claimed. Lean certifies the exact E2M1 mathematical semantics; each record certifies empirical parity on its tested suite and single GB10 device only. Noise-study tables (empirical, outside Lean) are included. repro/verify_all.py checks the release checksums, the byte identity of every package and hardware-record file, and optionally rebuilds every package with a fresh kernel replay. No priority claim is made; priority unassessed.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "orcid": "0009-0005-1705-5205",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "E2M1",
+    "NVFP4",
+    "compiled transformers",
+    "hard attention",
+    "surface code",
+    "syndrome decoding",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

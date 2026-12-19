@@ -1,0 +1,7 @@
+name = "SurfaceCodeNVFP4Bytes"
+defaultTargets = ["SurfaceCodeNVFP4Bytes"]
+[[require]]
+name = "SurfaceCodeNVFP4"
+path = "../surface-code-nvfp4"
+[[lean_lib]]
+name = "SurfaceCodeNVFP4Bytes"

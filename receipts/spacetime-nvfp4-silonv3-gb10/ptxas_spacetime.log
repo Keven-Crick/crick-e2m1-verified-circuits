@@ -1,0 +1,41 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z16decode_spacetimeILi7ELb0EEv4PackPKjPjjS3_' for 'sm_121a'
+ptxas info    : Function properties for _Z16decode_spacetimeILi7ELb0EEv4PackPKjPjjS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 0 barriers
+ptxas info    : Compile time = 12.041 ms
+ptxas info    : Compiling entry function '_Z16decode_spacetimeILi6ELb0EEv4PackPKjPjjS3_' for 'sm_121a'
+ptxas info    : Function properties for _Z16decode_spacetimeILi6ELb0EEv4PackPKjPjjS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 0 barriers
+ptxas info    : Compile time = 5.624 ms
+ptxas info    : Compiling entry function '_Z16decode_spacetimeILi6ELb1EEv4PackPKjPjjS3_' for 'sm_121a'
+ptxas info    : Function properties for _Z16decode_spacetimeILi6ELb1EEv4PackPKjPjjS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 7.963 ms
+ptxas info    : Compiling entry function '_Z16decode_spacetimeILi7ELb1EEv4PackPKjPjjS3_' for 'sm_121a'
+ptxas info    : Function properties for _Z16decode_spacetimeILi7ELb1EEv4PackPKjPjjS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 0 barriers
+ptxas info    : Compile time = 8.551 ms
+ptxas info    : Compiling entry function '_Z11decode_rm15ILb0EEv4PackPKjPjjS3_' for 'sm_121a'
+ptxas info    : Function properties for _Z11decode_rm15ILb0EEv4PackPKjPjjS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, used 0 barriers
+ptxas info    : Compile time = 2.826 ms
+ptxas info    : Compiling entry function '_Z11decode_rm15ILb1EEv4PackPKjPjjS3_' for 'sm_121a'
+ptxas info    : Function properties for _Z11decode_rm15ILb1EEv4PackPKjPjjS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers
+ptxas info    : Compile time = 3.845 ms
+ptxas info    : Compiling entry function '_Z13fill_flat_lutPjPKjjj' for 'sm_121a'
+ptxas info    : Function properties for _Z13fill_flat_lutPjPKjjj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers
+ptxas info    : Compile time = 0.544 ms
+ptxas info    : Compiling entry function '_Z10lookup_lutPKjS0_Pjjj' for 'sm_121a'
+ptxas info    : Function properties for _Z10lookup_lutPKjS0_Pjjj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, used 0 barriers
+ptxas info    : Compile time = 0.555 ms

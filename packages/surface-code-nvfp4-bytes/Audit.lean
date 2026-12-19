@@ -1,0 +1,21 @@
+import SurfaceCodeNVFP4Bytes
+#print axioms LowerL3.lowerL_sound
+#print axioms LowerL3.fromNibbles_nibbles'
+#print axioms LowerL3.bytes_full
+#print axioms LowerL3.bytes_direct
+#print axioms BYTES_hamming_direct
+#print axioms BYTES_hamming_full
+#print axioms BYTES_perfect_direct
+#print axioms BYTES_perfect_full
+#print axioms BYTES_steane_direct
+#print axioms BYTES_steane_full
+#print axioms BYTES_surface_direct
+#print axioms BYTES_surface_full
+#print axioms SPEC_hamming_direct
+#print axioms SPEC_hamming_full
+#print axioms SPEC_perfect_direct
+#print axioms SPEC_perfect_full
+#print axioms SPEC_steane_direct
+#print axioms SPEC_steane_full
+#print axioms SPEC_surface_direct
+#print axioms SPEC_surface_full

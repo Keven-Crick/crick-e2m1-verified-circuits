@@ -1,0 +1,6 @@
+name = "Shor49"
+version = "1.0.0"
+defaultTargets = ["Shor49"]
+[[lean_lib]]
+name = "Shor49"
+roots = ["Challenge", "Solution", "Audit"]

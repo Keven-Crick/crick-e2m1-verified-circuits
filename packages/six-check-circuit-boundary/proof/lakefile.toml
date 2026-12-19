@@ -1,0 +1,6 @@
+name = "Boundary"
+defaultTargets = ["Boundary"]
+[[lean_lib]]
+name = "Boundary"
+[[lean_lib]]
+name = "Statement"

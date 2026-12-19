@@ -1,0 +1,428 @@
+{
+ "accumulation_dtype": "FP32",
+ "activation_format_at_each_matmul_input": "E2M1 (W4A4) binary {0,+1} packed inline in warp registers via spread8()",
+ "b1_latency_us": {
+  "golay23.shared": [
+   {
+    "p50": 10.752,
+    "p95": 11.552,
+    "p99": 13.184,
+    "runs": 2000,
+    "timer_endpoint": "graph_event",
+    "warmup": 64,
+    "warps": 8
+   },
+   {
+    "p50": 12.176,
+    "p95": 12.448,
+    "p99": 13.216,
+    "runs": 2000,
+    "timer_endpoint": "launch_sync",
+    "warmup": 64,
+    "warps": 8
+   },
+   {
+    "p50": 20.624,
+    "p95": 21.2,
+    "p99": 21.648,
+    "runs": 2000,
+    "timer_endpoint": "roundtrip",
+    "warmup": 64,
+    "warps": 8
+   }
+  ],
+  "shor49.tile": [
+   {
+    "p50": 4.48,
+    "p95": 5.184,
+    "p99": 6.368,
+    "runs": 2000,
+    "timer_endpoint": "graph_event",
+    "warmup": 64,
+    "warps": 1
+   },
+   {
+    "p50": 5.872,
+    "p95": 6.064,
+    "p99": 6.624,
+    "runs": 2000,
+    "timer_endpoint": "launch_sync",
+    "warmup": 64,
+    "warps": 1
+   },
+   {
+    "p50": 8.08,
+    "p95": 9.104,
+    "p99": 10.544,
+    "runs": 2000,
+    "timer_endpoint": "roundtrip",
+    "warmup": 64,
+    "warps": 1
+   }
+  ]
+ },
+ "batched_throughput_frames_per_s": {
+  "golay23.shared": {
+   "batch_size": 4194304,
+   "frames_per_s": 558697026.5
+  },
+  "shor49.tile": {
+   "batch_size": 508180,
+   "frames_per_s": 1358711974.3
+  }
+ },
+ "boundary": "Lean certifies the shor49 ternary tile and its ideal recovery (Shor49.network, Shor49.solution) and, for golay23, the recovery words and the gated cofactor/readout identity (Golay.decoded, Golay.gated, Golay.both), not the golay23 address layers or the E2M1/E4M3 weight packs; those are checked outside Lean by the package C++ tests, and this record certifies their empirical parity on the tested suite on one GB10 device only.",
+ "cases_per_line_unique_inputs": {
+  "golay23.shared": 4194304,
+  "shor49.tile": 150200
+ },
+ "checker_runs": [
+  {
+   "checker": "receipt checker v2 r2",
+   "classification": "checker false positive: the stale-prose heuristic captured the digit of the instruction suffix .4X; the stated counts 31 / 5 / 26 equal the recount",
+   "failed_check": "site counts stated in op_locations / report text are consistent with the recount",
+   "run": 1,
+   "verdict": "FAIL 47/48"
+  },
+  {
+   "checker": "receipt checker v2 r3 (= r2 + only the prose-count fix)",
+   "note": "re-run of record on the same pinned input bundle; the other 47 check lines are identical to run 1",
+   "run": 2,
+   "verdict": "PASS 48/48"
+  }
+ ],
+ "competitor_head_to_head": {
+  "golay23.shared": {
+   "factored_lut_8KiB": {
+    "batch_262144_fps": 39766990874.5,
+    "batch_4194304_fps": 18437473931.3,
+    "graph_event_p50_us": 4.192,
+    "launch_sync_p50_us": 5.632,
+    "roundtrip_p50_us": 8.001
+   },
+   "flat_rank_lut_16MiB": {
+    "batch_262144_fps": 11346259977.0,
+    "batch_4194304_fps": 8138590535.4,
+    "graph_event_p50_us": 4.576,
+    "launch_sync_p50_us": 5.84,
+    "roundtrip_p50_us": 8.048
+   },
+   "omma_sf_32836B": {
+    "batch_262144_fps": 563527546.6,
+    "batch_4194304_fps": 558697026.5,
+    "graph_event_p50_us": 10.752,
+    "launch_sync_p50_us": 12.176,
+    "roundtrip_p50_us": 20.624
+   }
+  },
+  "shor49.tile": {
+   "direct_popcount_0B": {
+    "batch_262144_fps": 36408889514.3,
+    "batch_508180_fps": 53650757797.9,
+    "graph_event_p50_us": 3.456,
+    "launch_sync_p50_us": 5.6,
+    "roundtrip_p50_us": 8.096
+   },
+   "factored_lut_64B": {
+    "batch_262144_fps": 39574878348.9,
+    "batch_508180_fps": 58384649711.4,
+    "graph_event_p50_us": 4.384,
+    "launch_sync_p50_us": 5.632,
+    "roundtrip_p50_us": 8.128
+   },
+   "omma_sf_580B": {
+    "batch_262144_fps": 1344052485.1,
+    "batch_508180_fps": 1358711974.3,
+    "graph_event_p50_us": 4.48,
+    "launch_sync_p50_us": 5.872,
+    "roundtrip_p50_us": 8.08
+   }
+  }
+ },
+ "device": "one NVIDIA GB10",
+ "driver": "580.178.04",
+ "expected_outputs": {
+  "note": "Lean-evaluated expected outputs (text, 4,702,484 lines; shor49.tile in the suite DFS order, golay23.shared in the runner's permuted order); compared by input key (sha256 under provenance_digests_not_shipped.expected_outputs_sha256; the file is not shipped)"
+ },
+ "input_multiset_per_line": {
+  "golay23.shared": 4194304,
+  "shor49.tile": 508180
+ },
+ "label": "hardware evidence for the Silon-Cubed decoders package",
+ "mismatches_per_line": {
+  "golay23.shared": 0,
+  "shor49.tile": 0
+ },
+ "negative_controls": [
+  {
+   "affected_line": "shor49.tile",
+   "cases_unique_inputs": 150200,
+   "kind": "weight",
+   "mismatches_output_pairs": 224279,
+   "mismatches_unique_inputs": 73557,
+   "outputs_sha256": "c1e16719959b721164f7a6b1bb64a58d56a188d57e49f97ebf5f3dac33a3fbf1",
+   "perturbation": "weights/shor49/dense.e2m1 byte 21 0x02 -> 0x0a (old byte verified against the kit file)",
+   "range_flag": 0
+  },
+  {
+   "affected_line": "shor49.tile",
+   "cases_unique_inputs": 150200,
+   "kind": "scale",
+   "mismatches_output_pairs": 224279,
+   "mismatches_unique_inputs": 73557,
+   "outputs_sha256": "c1e16719959b721164f7a6b1bb64a58d56a188d57e49f97ebf5f3dac33a3fbf1",
+   "perturbation": "weights/shor49/block.e4m3 byte 2 0x38 -> 0x00 (old byte verified against the kit file)",
+   "range_flag": 0
+  },
+  {
+   "affected_line": "golay23.shared",
+   "cases_unique_inputs": 4194304,
+   "kind": "weight",
+   "mismatches_output_pairs": 254079,
+   "mismatches_unique_inputs": 254079,
+   "outputs_sha256": "34d2acc4de23d56ff1cfa5b3447cf07cf183e7c0a60fc76256690359cbd6ef88",
+   "perturbation": "weights/dense.e2m1 byte 28672 0x22 -> 0x20 (old byte verified against the kit file)",
+   "range_flag": 0
+  },
+  {
+   "affected_line": "golay23.shared",
+   "cases_unique_inputs": 4194304,
+   "kind": "scale",
+   "mismatches_output_pairs": 3143679,
+   "mismatches_unique_inputs": 3143679,
+   "outputs_sha256": "c1505448031586299187ebf6bd29f1b255e334177474a581acfa1829ecd37557",
+   "perturbation": "weights/block.e4m3 byte 3584 0x38 -> 0x00 (old byte verified against the kit file)",
+   "range_flag": 0
+  }
+ ],
+ "negative_controls_note": "The two shor49.tile controls (weight byte 21, scale byte 2) produce byte-identical output files (same sha256); both change 73,557 of 150,200 distinct inputs.",
+ "note": "Transcribed from the sealed hardware parity record. Only the files listed under shipped_files are included; each is byte-identical to the sealed record (sha256 below). Every output was recomputed by input key against an independently generated Lean-evaluated expected-outputs file, including the exact multiset of inputs per line; counts below are the recomputed values. Runner source, logs and report prose are not included. Derived archive version: the six .u64le files are shipped compressed (gzip -n -9) as <name>.u64le.gz; every sha256 recorded for them here is the sha256 of the DECOMPRESSED bytes (the sealed-record digest), and RAW-SHA256SUMS in this directory lists them; the compressed shas are in shipped_compression and in the release SHA256SUMS. The SASS listing and ptxas log are shipped raw. negctl1 and negctl2 are byte-identical (the two mutations give identical decode tables) and both are shipped. Package paths point to packages/silon-cubed-decoders/; internal job identifiers are removed from checker_runs and checker, triage and bundle digests are under provenance_digests_not_shipped.",
+ "op_locations": {
+  "activation": "GPU warp-register __ballot_sync(acc > 0.0f) binary threshold",
+  "matmul": "GPU Blackwell Tensor Core OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X (shor49: 5 static sites in 1 register-resident 580 B tile; golay23: 57-tile 32,836 B SMEM-staged kernel)",
+  "pack": "GPU warp-register compress8() + spread8() inline bit routing",
+  "readout": "GPU warp-shuffle 56-bit frame pack (shor49) and 46-bit joint CSS leader pack (golay23)"
+ },
+ "output_pairs_total": 4702484,
+ "outputs_concatenation_note": "outputs_concatenation_sha256 (under provenance_digests_not_shipped) is the sha256 of shor49.tile.u64le || golay23.shared.u64le",
+ "outputs_files_sha256": {
+  "golay23.shared.u64le": "f58c6bfa70090ac20ccee5ec777fb430745245f5515c2bab52a7988063bbca7d",
+  "shor49.tile.u64le": "71b68a982db2b798d1f0a72b390d89c997e949b3f4824ea1e6798d64e3a0692a"
+ },
+ "outputs_layout": "binary <uint64_t input, uint64_t result> pairs concatenated in line order: shor49.tile.u64le || golay23.shared.u64le",
+ "package": "packages/silon-cubed-decoders",
+ "path": "native",
+ "provenance_digests_not_shipped": {
+  "checker_input_bundle_sha256": "6d1cee673b83ed4dff776ca5bc4fd7632d97f02d42feabb71c6700bd50b7fa44",
+  "checker_run1_triage_sha256": "ba97a1926279ddec32475852414518d822b6934d497a4446c6833aee88f4ba10",
+  "checker_v2_r2_sha256": "518504b60a1e82792a9a7456110f266954f007f1910a2c47445b385c3b0091a3",
+  "checker_v2_r3_sha256": "19a79846ac2cf8f4ef46c4498739d9430a85450cd56b7247cf69af2bd4e7f08a",
+  "derived_from_transcribed_summary_sha256": "7d836c23398775c823ef85f953018bd209bc566e27e27afc7cc10596dcc95c47",
+  "executed_runner_source": "0a579bb4945ef16dba7408225a134dd8681c95a42f4cdee2e2e9bd9c11e1458e",
+  "expected_outputs_sha256": "3a530443f9b04817bd8b5996cf4b475fa27a584c375a49094b75bb12a5943bbd",
+  "kit_archive_zip": "5ba1eb2af44b591b288540b5d57bd3adf0bb8dee13cf59548ecaa40e1d87767a",
+  "note": "provenance digests; these files are not shipped",
+  "outputs_concatenation_sha256": "95f457ccdb1159bb7f192bdb942601c4d5c19fb2934c897fffafa738c454299b",
+  "transcribed_shipped_files_list_sha256": "c00d580371d03234538d5abf886e7c573b842fa1b305094ae26ad0e9494fc754",
+  "vectors_inputs": "7fc08bbc8eb05972bf675c27856384cb6835b45e79f40c0e783338f2888aebea"
+ },
+ "record_kind": "transcribed_public_summary",
+ "sass_audit": {
+  "kernels": 6,
+  "mma_sites_per_kernel": {
+   "_Z18golay23_lut_kernelILb0EEvPKjPmS1_S1_j": 0,
+   "_Z18golay23_lut_kernelILb1EEvPKjPmS1_S1_j": 0,
+   "_Z18shor49_ctrl_kernelILb0EEvPKmPmjPKh": 0,
+   "_Z18shor49_ctrl_kernelILb1EEvPKmPmjPKh": 0,
+   "_Z18shor49_omma_kernelPKmPmjPK8ShorFrag": 5,
+   "_Z19golay23_omma_kernelPK11GolayPackedPKjPmj": 26
+  },
+  "mma_sites_total": 31,
+  "spill_bytes": 0,
+  "stack_bytes": 0
+ },
+ "scale_format": "UE4M3 per-16 dynamic device-loaded block.e4m3 and input.e4m3 (scale_vec::4X, m_sf = (lane >> 2) + 8*(lane & 1))",
+ "shipped_compression": {
+  "golay23.shared.u64le": {
+   "compressed_bytes": 35104252,
+   "compressed_sha256": "31455d716416b325bb708e9a14781d770dc5a812c2e0704a235d646821438a5a",
+   "method": "gzip -n -9 (gzip 1.12)",
+   "raw_bytes": 67108864,
+   "raw_sha256": "f58c6bfa70090ac20ccee5ec777fb430745245f5515c2bab52a7988063bbca7d",
+   "shipped_as": "golay23.shared.u64le.gz"
+  },
+  "negctl1_shor49_weight.u64le": {
+   "compressed_bytes": 1154733,
+   "compressed_sha256": "19305517b16267c22fff9dc6a34c94a14e5cea11b074398fefadec096c445563",
+   "method": "gzip -n -9 (gzip 1.12)",
+   "raw_bytes": 8130880,
+   "raw_sha256": "c1e16719959b721164f7a6b1bb64a58d56a188d57e49f97ebf5f3dac33a3fbf1",
+   "shipped_as": "negctl1_shor49_weight.u64le.gz"
+  },
+  "negctl2_shor49_scale.u64le": {
+   "compressed_bytes": 1154733,
+   "compressed_sha256": "19305517b16267c22fff9dc6a34c94a14e5cea11b074398fefadec096c445563",
+   "method": "gzip -n -9 (gzip 1.12)",
+   "raw_bytes": 8130880,
+   "raw_sha256": "c1e16719959b721164f7a6b1bb64a58d56a188d57e49f97ebf5f3dac33a3fbf1",
+   "shipped_as": "negctl2_shor49_scale.u64le.gz"
+  },
+  "negctl3_golay23_weight.u64le": {
+   "compressed_bytes": 34872206,
+   "compressed_sha256": "f94ced3cecfde96c4310a323945cfd8f86d6861215483357923670986d19e36a",
+   "method": "gzip -n -9 (gzip 1.12)",
+   "raw_bytes": 67108864,
+   "raw_sha256": "34d2acc4de23d56ff1cfa5b3447cf07cf183e7c0a60fc76256690359cbd6ef88",
+   "shipped_as": "negctl3_golay23_weight.u64le.gz"
+  },
+  "negctl4_golay23_scale.u64le": {
+   "compressed_bytes": 27743865,
+   "compressed_sha256": "8755aaa04bd0b07da28090fb1db4b78407f1e408d5ee7052da8fa62705d7bd57",
+   "method": "gzip -n -9 (gzip 1.12)",
+   "raw_bytes": 67108864,
+   "raw_sha256": "c1505448031586299187ebf6bd29f1b255e334177474a581acfa1829ecd37557",
+   "shipped_as": "negctl4_golay23_scale.u64le.gz"
+  },
+  "shor49.tile.u64le": {
+   "compressed_bytes": 1211087,
+   "compressed_sha256": "504901e75abb09ab59c39118c7858e228dce627d724d240d4b37f8149ed133de",
+   "method": "gzip -n -9 (gzip 1.12)",
+   "raw_bytes": 8130880,
+   "raw_sha256": "71b68a982db2b798d1f0a72b390d89c997e949b3f4824ea1e6798d64e3a0692a",
+   "shipped_as": "shor49.tile.u64le.gz"
+  }
+ },
+ "shipped_files": {
+  "cubed_sm_121a.sass": {
+   "bytes": 422207,
+   "sha256": "89e8f738ec9d06af0dd9e210b24c4083d141d5d1e93b9a608faf0fb9a9e73123"
+  },
+  "golay23.shared.u64le": {
+   "bytes": 67108864,
+   "sha256": "f58c6bfa70090ac20ccee5ec777fb430745245f5515c2bab52a7988063bbca7d"
+  },
+  "negctl1_shor49_weight.u64le": {
+   "bytes": 8130880,
+   "sha256": "c1e16719959b721164f7a6b1bb64a58d56a188d57e49f97ebf5f3dac33a3fbf1"
+  },
+  "negctl2_shor49_scale.u64le": {
+   "bytes": 8130880,
+   "sha256": "c1e16719959b721164f7a6b1bb64a58d56a188d57e49f97ebf5f3dac33a3fbf1"
+  },
+  "negctl3_golay23_weight.u64le": {
+   "bytes": 67108864,
+   "sha256": "34d2acc4de23d56ff1cfa5b3447cf07cf183e7c0a60fc76256690359cbd6ef88"
+  },
+  "negctl4_golay23_scale.u64le": {
+   "bytes": 67108864,
+   "sha256": "c1505448031586299187ebf6bd29f1b255e334177474a581acfa1829ecd37557"
+  },
+  "ptxas_cubed.log": {
+   "bytes": 2072,
+   "sha256": "fff2155e86b8e05af02779f5652c8e06aa677353b3cb70786ae735b60a64e853"
+  },
+  "shor49.tile.u64le": {
+   "bytes": 8130880,
+   "sha256": "71b68a982db2b798d1f0a72b390d89c997e949b3f4824ea1e6798d64e3a0692a"
+  }
+ },
+ "sm_arch": "sm_121a",
+ "speed_disclosure": "Lookup tables and direct popcount are faster than the networks, and no speed advantage is claimed. shor49.tile: the 64 B factored LUT reaches 58.4e9 frames/s in batch (B = 508,180) and direct popcount 53.7e9, vs 1.36e9 for the 580 B OMMA.SF network; at B = 1 the graph_event p50 is 4.38 us (LUT) and 3.46 us (popcount) vs 4.48 us (network). golay23.shared: the 8 KiB factored LUT reaches 18.4e9 frames/s in batch (B = 4,194,304) and the 16 MiB flat rank LUT 8.1e9, vs 0.56e9 for the OMMA.SF network; at B = 1 the graph_event p50 is 4.19 us (LUT) vs 10.75 us (network).",
+ "timing_note": "B = 1 single-frame latency: every figure states its timer_endpoint (graph_event = device events around a graph launch; launch_sync = host clock around launch + synchronize; roundtrip = host-to-device copy + kernel + device-to-host copy), warp count, runs (2,000), warmup and p50/p95/p99. Batched throughput is reported separately (batch size stated) and is not latency.",
+ "toolkit": "CUDA 13.0 (nvcc V13.0.88)",
+ "utc_end": "2026-12-18T21:32:26Z",
+ "utc_start": "2026-12-18T21:32:23Z",
+ "verifiable_digests_in_archive": {
+  "19305517b16267c22fff9dc6a34c94a14e5cea11b074398fefadec096c445563": [
+   "receipts/silon-cubed-decoders-gb10/negctl1_shor49_weight.u64le.gz",
+   "receipts/silon-cubed-decoders-gb10/negctl2_shor49_scale.u64le.gz"
+  ],
+  "274f0980a80a3434b9b4da9825c16e15a04808fa53d63e311a7298c4dc9f27ab": [
+   "packages/silon-cubed-decoders/weights/shor49/prefixes.bin"
+  ],
+  "2926a2731f4b312c08982cacf8061eb14bf65c1a87cc5d70e864e079c6220731": [
+   "packages/silon-cubed-decoders/weights/input.e4m3",
+   "packages/silon-cubed-decoders/weights/shor49/input.e4m3"
+  ],
+  "31455d716416b325bb708e9a14781d770dc5a812c2e0704a235d646821438a5a": [
+   "receipts/silon-cubed-decoders-gb10/golay23.shared.u64le.gz"
+  ],
+  "31bd192eaf547481d6582641d50bc619195ffd6c8b222ab005096517c57bacee": [
+   "packages/silon-cubed-decoders/weights/shor49/dense.e2m1"
+  ],
+  "34d2acc4de23d56ff1cfa5b3447cf07cf183e7c0a60fc76256690359cbd6ef88": [
+   "receipts/silon-cubed-decoders-gb10/negctl3_golay23_weight.u64le.gz (sha256 of the decompressed bytes)"
+  ],
+  "504901e75abb09ab59c39118c7858e228dce627d724d240d4b37f8149ed133de": [
+   "receipts/silon-cubed-decoders-gb10/shor49.tile.u64le.gz"
+  ],
+  "54c2fd7af9380b5525209389adfc4606efd8d153a407a013c547986412751e2c": [
+   "packages/silon-cubed-decoders/weights/dense.e2m1"
+  ],
+  "71b68a982db2b798d1f0a72b390d89c997e949b3f4824ea1e6798d64e3a0692a": [
+   "receipts/silon-cubed-decoders-gb10/shor49.tile.u64le.gz (sha256 of the decompressed bytes)"
+  ],
+  "7f458f96958cf7cc6bc1e5dd2179c0050df0fd4120fff280657190aa72a352ec": [
+   "packages/silon-cubed-decoders/weights/block.e4m3"
+  ],
+  "8755aaa04bd0b07da28090fb1db4b78407f1e408d5ee7052da8fa62705d7bd57": [
+   "receipts/silon-cubed-decoders-gb10/negctl4_golay23_scale.u64le.gz"
+  ],
+  "89e8f738ec9d06af0dd9e210b24c4083d141d5d1e93b9a608faf0fb9a9e73123": [
+   "receipts/silon-cubed-decoders-gb10/cubed_sm_121a.sass"
+  ],
+  "b6014ac4130be89cbfa3f14daba903aadb0910531ecf3f783ca92e377f2b3287": [
+   "packages/silon-cubed-decoders/weights/shor49/block.e4m3"
+  ],
+  "c1505448031586299187ebf6bd29f1b255e334177474a581acfa1829ecd37557": [
+   "receipts/silon-cubed-decoders-gb10/negctl4_golay23_scale.u64le.gz (sha256 of the decompressed bytes)"
+  ],
+  "c1e16719959b721164f7a6b1bb64a58d56a188d57e49f97ebf5f3dac33a3fbf1": [
+   "receipts/silon-cubed-decoders-gb10/negctl1_shor49_weight.u64le.gz (sha256 of the decompressed bytes)",
+   "receipts/silon-cubed-decoders-gb10/negctl2_shor49_scale.u64le.gz (sha256 of the decompressed bytes)"
+  ],
+  "f58c6bfa70090ac20ccee5ec777fb430745245f5515c2bab52a7988063bbca7d": [
+   "receipts/silon-cubed-decoders-gb10/golay23.shared.u64le.gz (sha256 of the decompressed bytes)"
+  ],
+  "f94ced3cecfde96c4310a323945cfd8f86d6861215483357923670986d19e36a": [
+   "receipts/silon-cubed-decoders-gb10/negctl3_golay23_weight.u64le.gz"
+  ],
+  "fff2155e86b8e05af02779f5652c8e06aa677353b3cb70786ae735b60a64e853": [
+   "receipts/silon-cubed-decoders-gb10/ptxas_cubed.log"
+  ]
+ },
+ "warp_policy": {
+  "shared": 8,
+  "tile": 1
+ },
+ "weights_sha256": {
+  "weights/block.e4m3": {
+   "package_path": "packages/silon-cubed-decoders/weights/block.e4m3",
+   "sha256": "7f458f96958cf7cc6bc1e5dd2179c0050df0fd4120fff280657190aa72a352ec"
+  },
+  "weights/dense.e2m1": {
+   "package_path": "packages/silon-cubed-decoders/weights/dense.e2m1",
+   "sha256": "54c2fd7af9380b5525209389adfc4606efd8d153a407a013c547986412751e2c"
+  },
+  "weights/input.e4m3": {
+   "package_path": "packages/silon-cubed-decoders/weights/input.e4m3",
+   "sha256": "2926a2731f4b312c08982cacf8061eb14bf65c1a87cc5d70e864e079c6220731"
+  },
+  "weights/shor49/block.e4m3": {
+   "package_path": "packages/silon-cubed-decoders/weights/shor49/block.e4m3",
+   "sha256": "b6014ac4130be89cbfa3f14daba903aadb0910531ecf3f783ca92e377f2b3287"
+  },
+  "weights/shor49/dense.e2m1": {
+   "package_path": "packages/silon-cubed-decoders/weights/shor49/dense.e2m1",
+   "sha256": "31bd192eaf547481d6582641d50bc619195ffd6c8b222ab005096517c57bacee"
+  },
+  "weights/shor49/input.e4m3": {
+   "package_path": "packages/silon-cubed-decoders/weights/shor49/input.e4m3",
+   "sha256": "2926a2731f4b312c08982cacf8061eb14bf65c1a87cc5d70e864e079c6220731"
+  },
+  "weights/shor49/prefixes.bin": {
+   "package_path": "packages/silon-cubed-decoders/weights/shor49/prefixes.bin",
+   "sha256": "274f0980a80a3434b9b4da9825c16e15a04808fa53d63e311a7298c4dc9f27ab"
+  }
+ }
+}

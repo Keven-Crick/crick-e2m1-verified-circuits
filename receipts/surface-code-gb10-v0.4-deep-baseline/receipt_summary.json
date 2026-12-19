@@ -1,0 +1,302 @@
+{
+ "accumulation_dtype": "FP32",
+ "activation_format_at_each_matmul_input": {
+  "O": "E2M1 (W4A4)",
+  "QKV": "E2M1 (W4A4)",
+  "W1": "E2M1 (W4A4)",
+  "W2": "E2M1 (W4A4)"
+ },
+ "b1_single_frame_latency_us": {
+  "hamming": {
+   "cuda_graph": {
+    "iters": 1000,
+    "mean_us": 4234.24,
+    "median_us": 4197.44,
+    "min_us": 4196.32,
+    "p95_us": 4288.19,
+    "p99_us": 5032.39,
+    "warmup": 100
+   },
+   "direct_kernel": {
+    "iters": 1000,
+    "mean_us": 4226.43,
+    "median_us": 4197.8,
+    "min_us": 4196.44,
+    "p95_us": 4270.08,
+    "p99_us": 4512.7,
+    "warmup": 100
+   },
+   "timer_method": "host std::chrono::steady_clock bracketing single-frame GPU launch + cuStreamSynchronize"
+  },
+  "perfect": {
+   "cuda_graph": {
+    "iters": 1000,
+    "mean_us": 500.295,
+    "median_us": 497.988,
+    "min_us": 496.724,
+    "p95_us": 498.339,
+    "p99_us": 535.875,
+    "warmup": 100
+   },
+   "direct_kernel": {
+    "iters": 1000,
+    "mean_us": 502.545,
+    "median_us": 498.291,
+    "min_us": 496.979,
+    "p95_us": 528.98,
+    "p99_us": 557.86,
+    "warmup": 100
+   },
+   "timer_method": "host std::chrono::steady_clock bracketing single-frame GPU launch + cuStreamSynchronize"
+  },
+  "steane": {
+   "cuda_graph": {
+    "iters": 1000,
+    "mean_us": 936.074,
+    "median_us": 932.086,
+    "min_us": 930.902,
+    "p95_us": 932.423,
+    "p99_us": 1005.82,
+    "warmup": 100
+   },
+   "direct_kernel": {
+    "iters": 1000,
+    "mean_us": 936.172,
+    "median_us": 932.375,
+    "min_us": 931.142,
+    "p95_us": 935.942,
+    "p99_us": 999.975,
+    "warmup": 100
+   },
+   "timer_method": "host std::chrono::steady_clock bracketing single-frame GPU launch + cuStreamSynchronize"
+  },
+  "surface": {
+   "cuda_graph": {
+    "iters": 1000,
+    "mean_us": 1357.62,
+    "median_us": 1351.1,
+    "min_us": 1350.07,
+    "p95_us": 1352.04,
+    "p99_us": 1420.11,
+    "warmup": 100
+   },
+   "direct_kernel": {
+    "iters": 1000,
+    "mean_us": 1355.91,
+    "median_us": 1351.5,
+    "min_us": 1350.44,
+    "p95_us": 1351.99,
+    "p99_us": 1429.74,
+    "warmup": 100
+   },
+   "timer_method": "host std::chrono::steady_clock bracketing single-frame GPU launch + cuStreamSynchronize"
+  }
+ },
+ "batched_throughput": {
+  "hamming": {
+   "full_suite": {
+    "batch_size": 558,
+    "frames_per_sec": 129582,
+    "mean_ms": 4.31329,
+    "median_ms": 4.30614,
+    "reps": 50,
+    "warmup": 10
+   },
+   "saturated_batch": {
+    "batch_size": 16384,
+    "frames_per_sec": 1550790.0,
+    "mean_ms": 10.6212,
+    "median_ms": 10.5649,
+    "reps": 20,
+    "warmup": 5
+   }
+  },
+  "perfect": {
+   "full_suite": {
+    "batch_size": 288,
+    "frames_per_sec": 564684,
+    "mean_ms": 0.509953,
+    "median_ms": 0.51002,
+    "reps": 50,
+    "warmup": 10
+   },
+   "saturated_batch": {
+    "batch_size": 16384,
+    "frames_per_sec": 14926100.0,
+    "mean_ms": 1.09799,
+    "median_ms": 1.09767,
+    "reps": 20,
+    "warmup": 5
+   }
+  },
+  "steane": {
+   "full_suite": {
+    "batch_size": 342,
+    "frames_per_sec": 358476,
+    "mean_ms": 0.953942,
+    "median_ms": 0.954038,
+    "reps": 50,
+    "warmup": 10
+   },
+   "saturated_batch": {
+    "batch_size": 16384,
+    "frames_per_sec": 7689020.0,
+    "mean_ms": 2.14182,
+    "median_ms": 2.13083,
+    "reps": 20,
+    "warmup": 5
+   }
+  },
+  "surface": {
+   "full_suite": {
+    "batch_size": 540,
+    "frames_per_sec": 390374,
+    "mean_ms": 1.39394,
+    "median_ms": 1.38329,
+    "reps": 50,
+    "warmup": 10
+   },
+   "saturated_batch": {
+    "batch_size": 16384,
+    "frames_per_sec": 5269410.0,
+    "mean_ms": 3.13184,
+    "median_ms": 3.10927,
+    "reps": 20,
+    "warmup": 5
+   }
+  }
+ },
+ "boundary": "Lean certifies the exact E2M1 mathematical semantics; this record certifies empirical parity on the tested suite and single GB10 device only.",
+ "compared_bits_per_line": {
+  "hamming.frame": 11476,
+  "hamming.measured": 7680,
+  "perfect.frame": 3808,
+  "perfect.measured": 160,
+  "steane.frame": 5560,
+  "steane.measured": 896,
+  "surface.frame": 7384,
+  "surface.measured": 4608
+ },
+ "cubin_sha256": "c48b5fd677f17febac07af39bd3a0310467d9ca2e670b562f7405c250fc63ef6",
+ "cuda": "CUDA Driver API 13.0 (13000)",
+ "device": "one NVIDIA GB10",
+ "downcast_rounding_modes": {
+  "e2m1_to_fp16_to_fp32": "exact widening (cvt.rn.f16x2.e2m1x2 + cvt.f32.f16)",
+  "fp32_to_e2m1": "hardware cvt.rn.satfinite.e2m1x2.f32 (round-to-nearest-even, finite saturation [-6, +6])"
+ },
+ "driver": "580.178.04",
+ "label": "deep-network baseline: SurfaceCodeNVFP4 v0.4 deep exports (latency and throughput baseline; not the shipped shallow network)",
+ "mismatches_per_line": {
+  "hamming.frame": 0,
+  "hamming.measured": 0,
+  "perfect.frame": 0,
+  "perfect.measured": 0,
+  "steane.frame": 0,
+  "steane.measured": 0,
+  "surface.frame": 0,
+  "surface.measured": 0
+ },
+ "negative_control": {
+  "mismatches_per_line": {
+   "hamming.frame": 0,
+   "hamming.measured": 0,
+   "perfect.frame": 0,
+   "perfect.measured": 0,
+   "steane.frame": 0,
+   "steane.measured": 0,
+   "surface.frame": 2096,
+   "surface.measured": 1006
+  },
+  "other_codes_total": 0,
+  "perturbation": "dense.e2m1 byte 63 0x02->0x00 (surface network layer 0 bias coefficient +1 -> 0)",
+  "surface_total": 3102
+ },
+ "negctl_outputs_sha256": "de2fc9c6e93f9a32bb0e5dce6f5354adf6be4ffb3b2bea411cd65c5a31f3cdb1",
+ "nonfinite_values": 0,
+ "note": "Transcribed from the sealed hardware parity record. Only the files listed under shipped_files are included; each is byte-identical to the sealed record (sha256 below). Logs, runner and kernel sources and report prose are not included.",
+ "nvcc": "V13.0.88 (Build cuda_13.0.r13.0/compiler.36424714_0)",
+ "op_locations": {
+  "activation_quant": "native Blackwell hardware FP4 converter (cvt.rn.satfinite.e2m1x2.f32 -> F2FP.SATFINITE.E2M1.F32.PACK_AB_MERGE_C)",
+  "e2m1_unpack": "native Blackwell hardware FP4 unpack (cvt.rn.f16x2.e2m1x2 -> F2FP.F16.E2M1.UNPACK_B + cvt.f32.f16)",
+  "hardmax_attention": "scalar FP32 CUDA cores on one NVIDIA GB10 (strictly causal s < t, null score 0 value 0, replace iff score >= current best rightmost hard-max, no softmax)",
+  "host_io_and_compare": "aarch64 C++20 host CPU via dlopen(libcuda.so.1)",
+  "matmul_O": "native Blackwell FP4 tiled Tensor Core MMA (OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X)",
+  "matmul_QKV": "native Blackwell FP4 tiled Tensor Core MMA (OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X)",
+  "matmul_W1": "native Blackwell FP4 tiled Tensor Core MMA (OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X, scale-row mapping gid + 8*(tid & 1))",
+  "matmul_W2": "native Blackwell FP4 tiled Tensor Core MMA (OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X)",
+  "relu": "scalar FP32 CUDA cores on one NVIDIA GB10 (fmaxf(d, 0.0f), non-tensor-core GPU op)",
+  "residual": "scalar FP32 CUDA cores on one NVIDIA GB10 (single-wire residual add old_x + delta in shared memory) + hardware FP4 quantize back into smem_x"
+ },
+ "outputs_sha256": "31f80d1c509a966f76a572db6f0887af4f13f48921a02b2125f22e9a2a928363",
+ "package_reference": "SurfaceCodeNVFP4 v0.4 leaf (not shipped in this release; its archive digest is listed under provenance_digests_not_shipped)",
+ "path": "native",
+ "provenance_digests_not_shipped": {
+  "executed_runner_sha256": "162c577bbd9ec11a233b5ccf9727488f7e26132110600925d1f05b7632c26972",
+  "negative_control.perturbed_dense_sha256": "5d9aaffcc578a688fa473d7167ec53a2ae93e804be3f517bbf4d9907e6efc681",
+  "note": "Provenance digests of files that are not shipped in this release (for example the frozen parity specification or suite inputs, the executed runner source, a kit archive or a perturbed buffer). They identify the sealed record and cannot be re-verified from the shipped files.",
+  "parity_spec_sha256": "312c406a6bfdbf35c28210da399d57e7d6204a6353f307d0d12e7a05b09af1a9",
+  "suite_inputs_sha256": "b09200bc0c94fe277bda7633c3fa12afd616597eb49ce46df8ec202a2aee4c8a",
+  "v04_leaf_archive_sha256": "8fab9166a8442af189402658cf24f986e9257dbad17929aabd3dc34b2a92a17c",
+  "weights_sha256.block.e4m3": "a6357cb76891b2dc78bde99b4a15dda389c58bdb048703e73cbb1e322c730b53",
+  "weights_sha256.compiled.json": "bc1e827e8130da4d85d7f7c8e71dba34583cf2de3910a52accfdedf462b64bdc",
+  "weights_sha256.dense.e2m1": "556f71e90466eef604377a3000d9462895e79e138c6fda49ee4adc046357fa8b",
+  "weights_sha256.layout.json": "aa5eda4e91daed9544d04fb52a840fd4650c6900ae3dc205c3318dbdd3eeb2ee",
+  "weights_sha256.sparse.e2m1": "b6924da621ef856af730d76868db861f5a3fbc894d3bb6c0f7ec0e5f074667dc",
+  "weights_sha256.tensor.f32le": "2656137aa791c2de0c5f1db5a89c5e32008fbc1673fe6db22816c0ba70e75625"
+ },
+ "record_kind": "transcribed_public_summary",
+ "sass_audit": {
+  "f2fp_f16_e2m1_count": 47,
+  "f2fp_satfinite_e2m1_count": 43,
+  "kernels": 7,
+  "ldl_stl_count": 0,
+  "max_registers": 40,
+  "nonzero_spill_or_stack": 0,
+  "omma_sf_16864_count": 18,
+  "warnings": 0
+ },
+ "shipped_files": {
+  "gb10_negctl_outputs.txt": {
+   "sha256": "de2fc9c6e93f9a32bb0e5dce6f5354adf6be4ffb3b2bea411cd65c5a31f3cdb1"
+  },
+  "gb10_omma_sf_sm_121a.cubin": {
+   "sha256": "c48b5fd677f17febac07af39bd3a0310467d9ca2e670b562f7405c250fc63ef6"
+  },
+  "gb10_outputs.txt": {
+   "sha256": "31f80d1c509a966f76a572db6f0887af4f13f48921a02b2125f22e9a2a928363"
+  },
+  "sass_omma_sf_excerpt.txt": {
+   "sha256": "3300bfedb1b98a391e67c3c52a775149014ce3d9eb8145f7ee61d15cdddb3d54"
+  },
+  "sm_121a.sass": {
+   "sha256": "97875e04682d3275b6cd9b9ca26fd09b92d7f10fbf86ed055652889b38c43fd0"
+  }
+ },
+ "sm_arch": "sm_121a",
+ "suite": {
+  "expected_kind": "Lean-evaluated expected output bits",
+  "expected_sha256": "31f80d1c509a966f76a572db6f0887af4f13f48921a02b2125f22e9a2a928363"
+ },
+ "timing_note": "Batched throughput and B = 1 single-frame latency are separate measurements; batched frames per second are not latency.",
+ "total_bits_compared": 41572,
+ "total_cases": 1728,
+ "utc_end": "2026-12-18T19:41:14Z",
+ "utc_start": "2026-12-18T19:40:57Z",
+ "verifiable_digests_in_archive": {
+  "31f80d1c509a966f76a572db6f0887af4f13f48921a02b2125f22e9a2a928363": [
+   "receipts/surface-code-gb10-v0.4-deep-baseline/gb10_outputs.txt"
+  ],
+  "3300bfedb1b98a391e67c3c52a775149014ce3d9eb8145f7ee61d15cdddb3d54": [
+   "receipts/surface-code-gb10-v0.4-deep-baseline/sass_omma_sf_excerpt.txt"
+  ],
+  "97875e04682d3275b6cd9b9ca26fd09b92d7f10fbf86ed055652889b38c43fd0": [
+   "receipts/surface-code-gb10-v0.4-deep-baseline/sm_121a.sass"
+  ],
+  "c48b5fd677f17febac07af39bd3a0310467d9ca2e670b562f7405c250fc63ef6": [
+   "receipts/surface-code-gb10-v0.4-deep-baseline/gb10_omma_sf_sm_121a.cubin"
+  ],
+  "de2fc9c6e93f9a32bb0e5dce6f5354adf6be4ffb3b2bea411cd65c5a31f3cdb1": [
+   "receipts/surface-code-gb10-v0.4-deep-baseline/gb10_negctl_outputs.txt"
+  ]
+ }
+}

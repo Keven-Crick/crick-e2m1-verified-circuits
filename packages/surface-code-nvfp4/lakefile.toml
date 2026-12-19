@@ -1,0 +1,4 @@
+name = "SurfaceCodeNVFP4"
+defaultTargets = ["SurfaceCodeNVFP4"]
+[[lean_lib]]
+name = "SurfaceCodeNVFP4"

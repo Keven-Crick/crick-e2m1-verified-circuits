@@ -1,0 +1,24 @@
+{
+  "title": "Silon Cubed Decoders: One Shared Strictly Ternary E2M1 Tile for the Generalized Shor [[49,1,7]] Code and a Kernel-Checked Quantum Golay [[23,1,7]] Lookup in Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Lean 4 proofs (Lean 4.37.0, core library only) and packed E2M1 weight files for two quantum error-correction decoders. Shor49.solution proves that one 16 x 64 strictly ternary tile (580 parameter bytes), applied in five stages, recovers the canonical frame for every Pauli of support at most 3 on the generalized Shor [[49,1,7]] code under ideal syndromes, with every ordered partial sum in [-2, 2]. Repetition.recover proves threshold-counter recovery for every odd repetition length. Golay.decoded and Golay.both prove a kernel-checked 2,048-entry quantum Golay [[23,1,7]] recovery table and joint X/Z bit recovery. Outside Lean, tools/check.py checks that the weight bytes equal the Lean tile literal, exhaustive recovery of all 508,180 Paulis of support at most 3, two negative controls, the integer trace, and the 57-tile Golay network against the Lean table on all 2,048 syndromes. Scope disclosures: ideal syndromes only; the Lean model is a row-word and parity abstraction; the Z correction is modulo stabilizers; the bytes are checked externally, not by a Lean theorem; the 64 B LUT is smaller and popcount + XOR needs no table; no speed advantage is demonstrated; no GPU evidence. Dated arXiv search (December 18, 2026): this formalization is not stated in the audited works; priority unassessed.</p>",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "generalized Shor code",
+    "quantum Golay code",
+    "repetition code",
+    "E2M1",
+    "NVFP4",
+    "ternary neural decoders",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

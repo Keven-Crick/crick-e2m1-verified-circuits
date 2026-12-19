@@ -1,0 +1,31 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z18golay23_lut_kernelILb1EEvPKjPmS1_S1_j' for 'sm_121a'
+ptxas info    : Function properties for _Z18golay23_lut_kernelILb1EEvPKjPmS1_S1_j
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers
+ptxas info    : Compile time = 2.251 ms
+ptxas info    : Compiling entry function '_Z18golay23_lut_kernelILb0EEvPKjPmS1_S1_j' for 'sm_121a'
+ptxas info    : Function properties for _Z18golay23_lut_kernelILb0EEvPKjPmS1_S1_j
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers
+ptxas info    : Compile time = 1.580 ms
+ptxas info    : Compiling entry function '_Z18shor49_ctrl_kernelILb0EEvPKmPmjPKh' for 'sm_121a'
+ptxas info    : Function properties for _Z18shor49_ctrl_kernelILb0EEvPKmPmjPKh
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, used 0 barriers
+ptxas info    : Compile time = 2.642 ms
+ptxas info    : Compiling entry function '_Z18shor49_ctrl_kernelILb1EEvPKmPmjPKh' for 'sm_121a'
+ptxas info    : Function properties for _Z18shor49_ctrl_kernelILb1EEvPKmPmjPKh
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers
+ptxas info    : Compile time = 2.483 ms
+ptxas info    : Compiling entry function '_Z19golay23_omma_kernelPK11GolayPackedPKjPmj' for 'sm_121a'
+ptxas info    : Function properties for _Z19golay23_omma_kernelPK11GolayPackedPKjPmj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 1 barriers, 32848 bytes smem
+ptxas info    : Compile time = 26.304 ms
+ptxas info    : Compiling entry function '_Z18shor49_omma_kernelPKmPmjPK8ShorFrag' for 'sm_121a'
+ptxas info    : Function properties for _Z18shor49_omma_kernelPKmPmjPK8ShorFrag
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, used 0 barriers
+ptxas info    : Compile time = 4.367 ms

@@ -1,0 +1,254 @@
+{
+ "accumulation_dtype": "FP32",
+ "activation_format_at_each_matmul_input": "E2M1 (W4A4) binary {0,+1} packed from 128 B CTA shared-memory bitmask",
+ "b1_latency_us": {
+  "adaptive.selector": [
+   {
+    "p50": 6.592,
+    "p95": 7.68,
+    "p99": 7.872,
+    "runs": 2000,
+    "timer_endpoint": "event",
+    "warmup": 64,
+    "warps": 8
+   },
+   {
+    "p50": 4.864,
+    "p95": 6.432,
+    "p99": 7.712,
+    "runs": 2000,
+    "timer_endpoint": "graph_event",
+    "warmup": 64,
+    "warps": 8
+   },
+   {
+    "p50": 7.904,
+    "p95": 8.096,
+    "p99": 8.656,
+    "runs": 2000,
+    "timer_endpoint": "launch_sync",
+    "warmup": 64,
+    "warps": 8
+   },
+   {
+    "p50": 10.24,
+    "p95": 10.704,
+    "p99": 12.368,
+    "runs": 2000,
+    "timer_endpoint": "roundtrip",
+    "warmup": 64,
+    "warps": 8
+   }
+  ],
+  "guarded.selector": [
+   {
+    "p50": 8.896,
+    "p95": 10.88,
+    "p99": 27.616,
+    "runs": 2000,
+    "timer_endpoint": "event",
+    "warmup": 64,
+    "warps": 8
+   },
+   {
+    "p50": 6.592,
+    "p95": 9.44,
+    "p99": 25.312,
+    "runs": 2000,
+    "timer_endpoint": "graph_event",
+    "warmup": 64,
+    "warps": 8
+   },
+   {
+    "p50": 9.552,
+    "p95": 10.368,
+    "p99": 25.153,
+    "runs": 2000,
+    "timer_endpoint": "launch_sync",
+    "warmup": 64,
+    "warps": 8
+   },
+   {
+    "p50": 12.128,
+    "p95": 20.48,
+    "p99": 41.76,
+    "runs": 2000,
+    "timer_endpoint": "roundtrip",
+    "warmup": 64,
+    "warps": 8
+   }
+  ]
+ },
+ "batched_throughput_frames_per_s": {
+  "adaptive.selector": {
+   "batch_size": 65536,
+   "frames_per_s": 75792901.4
+  },
+  "guarded.selector": {
+   "batch_size": 65536,
+   "frames_per_s": 51848098.9
+  }
+ },
+ "boundary": "Lean certifies the AdaptiveSurfaceFT fault catalogue and decision trees (forest, guarded), not the E2M1 selector networks; the selector networks are compiled outside Lean, and this record certifies their empirical parity on the tested suite on one GB10 device only.",
+ "cases_per_line_unique_inputs": {
+  "adaptive.selector": 212,
+  "guarded.selector": 244
+ },
+ "competitor_comparison": "no lookup-table comparison was recorded",
+ "device": "one NVIDIA GB10",
+ "driver": "580.178.04",
+ "expected_outputs": {
+  "note": "Lean-evaluated expected outputs, 456 lines (<line> <input> <mask>, input = (h << 8) | a, mask = 8-bit next-check selector mask); compared by input key (sha256 under provenance_digests_not_shipped.expected_outputs_sha256; the file is not shipped)"
+ },
+ "label": "hardware evidence for the AdaptiveSurfaceFT package",
+ "mismatches_per_line": {
+  "adaptive.selector": 0,
+  "guarded.selector": 0
+ },
+ "negative_controls": [
+  {
+   "affected_line": "adaptive.selector",
+   "cases_unique_inputs": 212,
+   "kind": "weight",
+   "mismatches_output_lines": 1,
+   "mismatches_unique_inputs": 1,
+   "outputs_sha256": "8e443b85119063162a7b958a668007fd939116eade5ab4128d0dbfffba0ff9b9",
+   "perturbation": "weights/dense.e2m1 byte 34369 0x02 -> 0x00 (package path packages/adaptive-surface-ft/weights/dense.e2m1; old byte verified)",
+   "range_flag": 0
+  },
+  {
+   "affected_line": "guarded.selector",
+   "cases_unique_inputs": 244,
+   "kind": "scale",
+   "mismatches_output_lines": 3,
+   "mismatches_unique_inputs": 3,
+   "outputs_sha256": "6990c4c8b913299eacecc28f5459a20ee9742bb550b91d9537c7c9692c4ba38b",
+   "perturbation": "guarded_weights/block.e4m3 byte 7384 0x38 -> 0x00 (package path packages/adaptive-surface-ft/guarded_weights/block.e4m3; old byte verified)",
+   "range_flag": 0
+  }
+ ],
+ "negctl_note": "the controls show output dependence on the perturbed bytes; they are not a measure of decoder sensitivity",
+ "negctl_summary": "The weight control changes 1 of 212 outputs (adaptive.selector) and the scale control changes 3 of 244 outputs (guarded.selector).",
+ "note": "Transcribed from the sealed hardware parity record. Only the files listed under shipped_files are included; each is byte-identical to the sealed record (sha256 below). Every output was recomputed against an independently generated Lean-evaluated expected-outputs file by a frozen checker (39/39 mandatory checks); counts below are the recomputed values. Runner source, logs and report prose are not included. Derived archive version: package paths point to packages/adaptive-surface-ft/ (Lake package name AdaptiveSurfaceFT; unrelated to packages/spacetime-nvfp4-silonv3, whose Lake package has the same name); every digest that equals a file shipped in this archive is listed under verifiable_digests_in_archive; all others are under provenance_digests_not_shipped.",
+ "op_locations": {
+  "activation": "GPU warp-register __ballot_sync(acc > 0.0f) binary ReLU",
+  "matmul": "GPU Blackwell Tensor Core OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X (8 warps = 256 threads / CTA)",
+  "pack": "GPU warp-register pack_every4() + 128 B SMEM bitmask + spread()",
+  "readout": "GPU thread 0 writes 8-bit next-check selector mask directly to global output"
+ },
+ "output_lines_total": 456,
+ "outputs_sha256": "4a87073984035dd69a8e25da14e3c76083715a97bc2e37156c2a43e389e9bcbf",
+ "package": "packages/adaptive-surface-ft",
+ "path": "native",
+ "provenance_digests_not_shipped": {
+  "derived_from_transcribed_summary_sha256": "e2e2ec467ce82215448a104d66bd0f7e1a871496cfe293955797b4ae833dcedc",
+  "executed_runner_source": "e5bb446dd8800f844b85ce15ac52f26e4243cbb35abbf0fbd8f247156ef6e9aa",
+  "expected_outputs_sha256": "6629ee3a8e34e7a3a41445b23d3dd48813bf6151f347581b680dbae2d79ae2d6",
+  "kit_archive_zip": "ad4ef30f7b600af5b048a9d249a7765f30960ddb6774d38ff915aac0cc8f09c6",
+  "note": "provenance digests; these files are not shipped",
+  "supersedes_transcribed_summary_sha256": "6d0cca2d3a78888b004547da9d1dcc2474e25246b566bbefec1a3f2941abf227",
+  "transcribed_shipped_files_list_sha256": "db21d24d044553b43b45becd35f882de3f3c2a9747401ab436fbb0107a78103d"
+ },
+ "record_kind": "transcribed_public_summary",
+ "sass_audit": {
+  "kernels": 2,
+  "mma_sites_per_kernel": {
+   "_Z17run_selector_ommaILb0EEv12SelectorPlanPK5uint4PKjS5_S5_PjS6_": 21,
+   "_Z17run_selector_ommaILb1EEv12SelectorPlanPK5uint4PKjS5_S5_PjS6_": 21
+  },
+  "mma_sites_total": 42,
+  "spill_bytes": 0,
+  "stack_bytes": 0
+ },
+ "scale_format": "UE4M3 per-16 dynamic device-loaded block.e4m3 (scale_vec::4X, m_sf = (lane >> 2) + 8*(lane & 1))",
+ "shipped_files": {
+  "adaptive_sm_121a.sass": {
+   "bytes": 641170,
+   "sha256": "3c1838262601020f720b0975c24efd6dc906b61c55a4704e9d458f9a116de090"
+  },
+  "negctl1_weight_outputs.txt": {
+   "bytes": 5963,
+   "sha256": "8e443b85119063162a7b958a668007fd939116eade5ab4128d0dbfffba0ff9b9"
+  },
+  "negctl2_scale_outputs.txt": {
+   "bytes": 6494,
+   "sha256": "6990c4c8b913299eacecc28f5459a20ee9742bb550b91d9537c7c9692c4ba38b"
+  },
+  "outputs.txt": {
+   "bytes": 12457,
+   "sha256": "4a87073984035dd69a8e25da14e3c76083715a97bc2e37156c2a43e389e9bcbf"
+  },
+  "ptxas_adaptive.log": {
+   "bytes": 833,
+   "sha256": "78f1b097730e2f85904ce6a32540a70adf88f126f5e4df249e4b4ac3fa3413fe"
+  }
+ },
+ "sm_arch": "sm_121a",
+ "timing_note": "B = 1 single-frame latency: every figure states its timer_endpoint (event = device events around a direct launch; graph_event = device events around a graph launch; launch_sync = host clock around launch + synchronize; roundtrip = host-to-device copy + kernel + device-to-host copy), warp count (8), runs (2,000), warmup (64) and p50/p95/p99. Batched throughput is reported separately (batch size stated) and is not latency. No speed advantage is claimed.",
+ "toolkit": "CUDA 13.0 (nvcc V13.0.88)",
+ "utc_end": "2026-12-18T21:23:37Z",
+ "utc_start": "2026-12-18T21:23:36Z",
+ "vectors_sha256": "4a87073984035dd69a8e25da14e3c76083715a97bc2e37156c2a43e389e9bcbf",
+ "verifiable_digests_in_archive": {
+  "3c1838262601020f720b0975c24efd6dc906b61c55a4704e9d458f9a116de090": [
+   "receipts/adaptive-surface-ft-gb10/adaptive_sm_121a.sass"
+  ],
+  "4a87073984035dd69a8e25da14e3c76083715a97bc2e37156c2a43e389e9bcbf": [
+   "receipts/adaptive-surface-ft-gb10/outputs.txt"
+  ],
+  "4b43de2350d199fac107dd028456b8e48a7a9b6bf764022dab039f0b9ca4b06d": [
+   "packages/adaptive-surface-ft/weights/dense.e2m1"
+  ],
+  "6990c4c8b913299eacecc28f5459a20ee9742bb550b91d9537c7c9692c4ba38b": [
+   "receipts/adaptive-surface-ft-gb10/negctl2_scale_outputs.txt"
+  ],
+  "78f1b097730e2f85904ce6a32540a70adf88f126f5e4df249e4b4ac3fa3413fe": [
+   "receipts/adaptive-surface-ft-gb10/ptxas_adaptive.log"
+  ],
+  "85bf9064db6b69b784982e79b6d5eefdc7277e7a071212803e13b41ea5204d1c": [
+   "packages/adaptive-surface-ft/guarded_weights/dense.e2m1"
+  ],
+  "8a31a40ecac0ceb4d87b30bd156ca7a547e8e33dc071454b765fbc777d1c34a1": [
+   "packages/adaptive-surface-ft/guarded_weights/tensor.f32le",
+   "packages/adaptive-surface-ft/weights/tensor.f32le"
+  ],
+  "8e443b85119063162a7b958a668007fd939116eade5ab4128d0dbfffba0ff9b9": [
+   "receipts/adaptive-surface-ft-gb10/negctl1_weight_outputs.txt"
+  ],
+  "9783086dc664a2e7cd4f9f2776791c294dcff558d320feb556d1dcc890ff2481": [
+   "packages/adaptive-surface-ft/guarded_weights/block.e4m3"
+  ],
+  "fbcd9ee5428a6cf64e5a0d966781956c51890601dd517d91bf8dd8202a1b4846": [
+   "packages/adaptive-surface-ft/weights/block.e4m3"
+  ]
+ },
+ "warp_policy": {
+  "selector": 8
+ },
+ "weights_sha256": {
+  "guarded_weights/block.e4m3": {
+   "package_path": "packages/adaptive-surface-ft/guarded_weights/block.e4m3",
+   "sha256": "9783086dc664a2e7cd4f9f2776791c294dcff558d320feb556d1dcc890ff2481"
+  },
+  "guarded_weights/dense.e2m1": {
+   "package_path": "packages/adaptive-surface-ft/guarded_weights/dense.e2m1",
+   "sha256": "85bf9064db6b69b784982e79b6d5eefdc7277e7a071212803e13b41ea5204d1c"
+  },
+  "guarded_weights/tensor.f32le": {
+   "package_path": "packages/adaptive-surface-ft/guarded_weights/tensor.f32le",
+   "sha256": "8a31a40ecac0ceb4d87b30bd156ca7a547e8e33dc071454b765fbc777d1c34a1"
+  },
+  "weights/block.e4m3": {
+   "package_path": "packages/adaptive-surface-ft/weights/block.e4m3",
+   "sha256": "fbcd9ee5428a6cf64e5a0d966781956c51890601dd517d91bf8dd8202a1b4846"
+  },
+  "weights/dense.e2m1": {
+   "package_path": "packages/adaptive-surface-ft/weights/dense.e2m1",
+   "sha256": "4b43de2350d199fac107dd028456b8e48a7a9b6bf764022dab039f0b9ca4b06d"
+  },
+  "weights/tensor.f32le": {
+   "package_path": "packages/adaptive-surface-ft/weights/tensor.f32le",
+   "sha256": "8a31a40ecac0ceb4d87b30bd156ca7a547e8e33dc071454b765fbc777d1c34a1"
+  }
+ }
+}

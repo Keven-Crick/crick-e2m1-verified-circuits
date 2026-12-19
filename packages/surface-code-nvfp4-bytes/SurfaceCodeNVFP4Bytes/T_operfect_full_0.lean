@@ -1,0 +1,4 @@
+import SurfaceCodeNVFP4Bytes.W_perfect_full
+open SurfaceCodeNVFP4 SurfaceCodeNVFP4.Shallow LowerL3
+set_option maxRecDepth 16000
+theorem T_operfect_full_0 : LowerL3.emit dall_perfect_full 8 ((((stages perfect).2.2).drop 0).take 6) ds_perfect_full_0 = some (ox_perfect_full_0, os_perfect_full_0) := by decide +kernel

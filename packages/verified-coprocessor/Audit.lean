@@ -1,0 +1,36 @@
+module
+import VerifiedCoprocessor.Solution
+#print axioms VerifiedCoprocessor.compile_wf
+#print axioms VerifiedCoprocessor.compile_safe
+#print axioms VerifiedCoprocessor.every_layer_safe
+#print axioms VerifiedCoprocessor.compile_sound
+#print axioms VerifiedCoprocessor.stable
+#print axioms VerifiedCoprocessor.fixed_run
+#print axioms VerifiedCoprocessor.code_ok
+#print axioms VerifiedCoprocessor.pair_ok
+#print axioms VerifiedCoprocessor.compile_pack_roundtrip
+#print axioms VerifiedCoprocessor.format_bounds
+#print axioms VerifiedCoprocessor.fixes_two
+#print axioms VerifiedCoprocessor.safe_encoding
+#print axioms VerifiedCoprocessor.layer_rounding
+#print axioms VerifiedCoprocessor.compile_rounding_invariant
+#print axioms VerifiedCoprocessor.packed_boot
+#print axioms VerifiedCoprocessor.packed_sound
+#print axioms VerifiedCoprocessor.dyck_correct
+#print axioms VerifiedCoprocessor.dyck_exact
+#print axioms VerifiedCoprocessor.aperiodic
+#print axioms VerifiedCoprocessor.arith_ok
+#print axioms VerifiedCoprocessor.syndrome_verifier
+#print axioms VerifiedCoprocessor.steane_exact
+#print axioms VerifiedCoprocessor.measured_exact
+#print axioms VerifiedCoprocessor.row_syndrome
+#print axioms VerifiedCoprocessor.one_error
+#print axioms VerifiedCoprocessor.action_inverse
+#print axioms VerifiedCoprocessor.commutation
+#print axioms VerifiedCoprocessor.syndrome_sign
+#print axioms VerifiedCoprocessor.codewords
+#print axioms VerifiedCoprocessor.frame_recovery
+#print axioms VerifiedCoprocessor.transmit
+#print axioms VerifiedCoprocessor.repair_word
+#print axioms VerifiedCoprocessor.direct_recovery
+#print axioms VerifiedCoprocessor.steane_logical

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Exact E2M1 Circuits in Lean 4: Compiled Transformers, Quantum Error-Correction Decoders, and NVFP4 Execution"
+message: "If you use this software or formalization, please cite it using these metadata."
+type: software
+authors:
+  - family-names: Crick
+    given-names: Keven
+    email: kevencrick@icloud.com
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: Independent Researcher
+version: "1.0.0"
+date-released: "2026-12-19"
+license: Apache-2.0
+doi: 10.5281/zenodo.25414470
+repository-code: "https://github.com/Keven-Crick/crick-e2m1-verified-circuits"

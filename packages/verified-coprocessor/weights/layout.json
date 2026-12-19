@@ -1,0 +1,5510 @@
+{
+  "schema": 1,
+  "format": "E2M1",
+  "order": "row-major, low nibble first",
+  "scales": "unit E4M3 per 16 elements, unit little-endian FP32 per matrix",
+  "lags": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "networks": [
+    {
+      "name": "dyck2",
+      "width": 28,
+      "byte_offset": 0,
+      "byte_length": 141,
+      "nonzero": 173,
+      "layers": [
+        {
+          "op": "ff",
+          "dst": 3,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 0,
+            "block_offset": 0,
+            "tensor_offset": 0
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 32,
+            "block_offset": 4,
+            "tensor_offset": 4
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 29,
+            "stride": 32,
+            "offset": 48,
+            "block_offset": 6,
+            "tensor_offset": 8
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 64,
+            "block_offset": 8,
+            "tensor_offset": 12
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 29,
+            "stride": 32,
+            "offset": 80,
+            "block_offset": 10,
+            "tensor_offset": 16
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 128,
+            "block_offset": 16,
+            "tensor_offset": 20
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 144,
+            "block_offset": 18,
+            "tensor_offset": 24
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 176,
+            "block_offset": 22,
+            "tensor_offset": 28
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 29,
+            "stride": 32,
+            "offset": 192,
+            "block_offset": 24,
+            "tensor_offset": 32
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 208,
+            "block_offset": 26,
+            "tensor_offset": 36
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 29,
+            "stride": 32,
+            "offset": 224,
+            "block_offset": 28,
+            "tensor_offset": 40
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 272,
+            "block_offset": 34,
+            "tensor_offset": 44
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 5,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 288,
+            "block_offset": 36,
+            "tensor_offset": 48
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 320,
+            "block_offset": 40,
+            "tensor_offset": 52
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 6,
+          "W1": {
+            "rows": 3,
+            "cols": 29,
+            "stride": 32,
+            "offset": 336,
+            "block_offset": 42,
+            "tensor_offset": 56
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 384,
+            "block_offset": 48,
+            "tensor_offset": 60
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 7,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 400,
+            "block_offset": 50,
+            "tensor_offset": 64
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 432,
+            "block_offset": 54,
+            "tensor_offset": 68
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 29,
+            "stride": 32,
+            "offset": 448,
+            "block_offset": 56,
+            "tensor_offset": 72
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 464,
+            "block_offset": 58,
+            "tensor_offset": 76
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 29,
+            "stride": 32,
+            "offset": 480,
+            "block_offset": 60,
+            "tensor_offset": 80
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 528,
+            "block_offset": 66,
+            "tensor_offset": 84
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 8,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 544,
+            "block_offset": 68,
+            "tensor_offset": 88
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 576,
+            "block_offset": 72,
+            "tensor_offset": 92
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 9,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 592,
+            "block_offset": 74,
+            "tensor_offset": 96
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 624,
+            "block_offset": 78,
+            "tensor_offset": 100
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 10,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 640,
+            "block_offset": 80,
+            "tensor_offset": 104
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 672,
+            "block_offset": 84,
+            "tensor_offset": 108
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 29,
+            "stride": 32,
+            "offset": 688,
+            "block_offset": 86,
+            "tensor_offset": 112
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 704,
+            "block_offset": 88,
+            "tensor_offset": 116
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 29,
+            "stride": 32,
+            "offset": 720,
+            "block_offset": 90,
+            "tensor_offset": 120
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 768,
+            "block_offset": 96,
+            "tensor_offset": 124
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 11,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 784,
+            "block_offset": 98,
+            "tensor_offset": 128
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 816,
+            "block_offset": 102,
+            "tensor_offset": 132
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 12,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 832,
+            "block_offset": 104,
+            "tensor_offset": 136
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 864,
+            "block_offset": 108,
+            "tensor_offset": 140
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 13,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 880,
+            "block_offset": 110,
+            "tensor_offset": 144
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 912,
+            "block_offset": 114,
+            "tensor_offset": 148
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 14,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 928,
+            "block_offset": 116,
+            "tensor_offset": 152
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 960,
+            "block_offset": 120,
+            "tensor_offset": 156
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 15,
+          "W1": {
+            "rows": 3,
+            "cols": 29,
+            "stride": 32,
+            "offset": 976,
+            "block_offset": 122,
+            "tensor_offset": 160
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 1024,
+            "block_offset": 128,
+            "tensor_offset": 164
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 16,
+          "W1": {
+            "rows": 3,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1040,
+            "block_offset": 130,
+            "tensor_offset": 168
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 1088,
+            "block_offset": 136,
+            "tensor_offset": 172
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 17,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1104,
+            "block_offset": 138,
+            "tensor_offset": 176
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1136,
+            "block_offset": 142,
+            "tensor_offset": 180
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 18,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1152,
+            "block_offset": 144,
+            "tensor_offset": 184
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1184,
+            "block_offset": 148,
+            "tensor_offset": 188
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 19,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1200,
+            "block_offset": 150,
+            "tensor_offset": 192
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1232,
+            "block_offset": 154,
+            "tensor_offset": 196
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 20,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1248,
+            "block_offset": 156,
+            "tensor_offset": 200
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1280,
+            "block_offset": 160,
+            "tensor_offset": 204
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 21,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1296,
+            "block_offset": 162,
+            "tensor_offset": 208
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1328,
+            "block_offset": 166,
+            "tensor_offset": 212
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 22,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1344,
+            "block_offset": 168,
+            "tensor_offset": 216
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1376,
+            "block_offset": 172,
+            "tensor_offset": 220
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 23,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1392,
+            "block_offset": 174,
+            "tensor_offset": 224
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1424,
+            "block_offset": 178,
+            "tensor_offset": 228
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 24,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1440,
+            "block_offset": 180,
+            "tensor_offset": 232
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1472,
+            "block_offset": 184,
+            "tensor_offset": 236
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1488,
+            "block_offset": 186,
+            "tensor_offset": 240
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 1504,
+            "block_offset": 188,
+            "tensor_offset": 244
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1520,
+            "block_offset": 190,
+            "tensor_offset": 248
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 1568,
+            "block_offset": 196,
+            "tensor_offset": 252
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 25,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1584,
+            "block_offset": 198,
+            "tensor_offset": 256
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1616,
+            "block_offset": 202,
+            "tensor_offset": 260
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 26,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1632,
+            "block_offset": 204,
+            "tensor_offset": 264
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1664,
+            "block_offset": 208,
+            "tensor_offset": 268
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 27,
+          "W1": {
+            "rows": 2,
+            "cols": 29,
+            "stride": 32,
+            "offset": 1680,
+            "block_offset": 210,
+            "tensor_offset": 272
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1712,
+            "block_offset": 214,
+            "tensor_offset": 276
+          }
+        }
+      ]
+    },
+    {
+      "name": "steane",
+      "width": 71,
+      "byte_offset": 141,
+      "byte_length": 466,
+      "nonzero": 580,
+      "layers": [
+        {
+          "op": "ff",
+          "dst": 3,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 1728,
+            "block_offset": 216,
+            "tensor_offset": 280
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1824,
+            "block_offset": 228,
+            "tensor_offset": 284
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 1840,
+            "block_offset": 230,
+            "tensor_offset": 288
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 1936,
+            "block_offset": 242,
+            "tensor_offset": 292
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 1952,
+            "block_offset": 244,
+            "tensor_offset": 296
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 2000,
+            "block_offset": 250,
+            "tensor_offset": 300
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 2016,
+            "block_offset": 252,
+            "tensor_offset": 304
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 2160,
+            "block_offset": 270,
+            "tensor_offset": 308
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 5,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 2176,
+            "block_offset": 272,
+            "tensor_offset": 312
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 2272,
+            "block_offset": 284,
+            "tensor_offset": 316
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 2288,
+            "block_offset": 286,
+            "tensor_offset": 320
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 2336,
+            "block_offset": 292,
+            "tensor_offset": 324
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 2352,
+            "block_offset": 294,
+            "tensor_offset": 328
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 2496,
+            "block_offset": 312,
+            "tensor_offset": 332
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 6,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 2512,
+            "block_offset": 314,
+            "tensor_offset": 336
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 2608,
+            "block_offset": 326,
+            "tensor_offset": 340
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 2624,
+            "block_offset": 328,
+            "tensor_offset": 344
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 2672,
+            "block_offset": 334,
+            "tensor_offset": 348
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 2688,
+            "block_offset": 336,
+            "tensor_offset": 352
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 2832,
+            "block_offset": 354,
+            "tensor_offset": 356
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 7,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 2848,
+            "block_offset": 356,
+            "tensor_offset": 360
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 2944,
+            "block_offset": 368,
+            "tensor_offset": 364
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 2960,
+            "block_offset": 370,
+            "tensor_offset": 368
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 3008,
+            "block_offset": 376,
+            "tensor_offset": 372
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 3024,
+            "block_offset": 378,
+            "tensor_offset": 376
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 3168,
+            "block_offset": 396,
+            "tensor_offset": 380
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 8,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 3184,
+            "block_offset": 398,
+            "tensor_offset": 384
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 3280,
+            "block_offset": 410,
+            "tensor_offset": 388
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 3296,
+            "block_offset": 412,
+            "tensor_offset": 392
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 3344,
+            "block_offset": 418,
+            "tensor_offset": 396
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 3360,
+            "block_offset": 420,
+            "tensor_offset": 400
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 3504,
+            "block_offset": 438,
+            "tensor_offset": 404
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 9,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 3520,
+            "block_offset": 440,
+            "tensor_offset": 408
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 3616,
+            "block_offset": 452,
+            "tensor_offset": 412
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 3632,
+            "block_offset": 454,
+            "tensor_offset": 416
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 3680,
+            "block_offset": 460,
+            "tensor_offset": 420
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 3696,
+            "block_offset": 462,
+            "tensor_offset": 424
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 3840,
+            "block_offset": 480,
+            "tensor_offset": 428
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 10,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 3856,
+            "block_offset": 482,
+            "tensor_offset": 432
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 3952,
+            "block_offset": 494,
+            "tensor_offset": 436
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 3968,
+            "block_offset": 496,
+            "tensor_offset": 440
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 4016,
+            "block_offset": 502,
+            "tensor_offset": 444
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 4032,
+            "block_offset": 504,
+            "tensor_offset": 448
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 4176,
+            "block_offset": 522,
+            "tensor_offset": 452
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 11,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 4192,
+            "block_offset": 524,
+            "tensor_offset": 456
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 4288,
+            "block_offset": 536,
+            "tensor_offset": 460
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 4304,
+            "block_offset": 538,
+            "tensor_offset": 464
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 4352,
+            "block_offset": 544,
+            "tensor_offset": 468
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 4368,
+            "block_offset": 546,
+            "tensor_offset": 472
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 4512,
+            "block_offset": 564,
+            "tensor_offset": 476
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 12,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 4528,
+            "block_offset": 566,
+            "tensor_offset": 480
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 4624,
+            "block_offset": 578,
+            "tensor_offset": 484
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 4640,
+            "block_offset": 580,
+            "tensor_offset": 488
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 4688,
+            "block_offset": 586,
+            "tensor_offset": 492
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 4704,
+            "block_offset": 588,
+            "tensor_offset": 496
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 4848,
+            "block_offset": 606,
+            "tensor_offset": 500
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 13,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 4864,
+            "block_offset": 608,
+            "tensor_offset": 504
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 4960,
+            "block_offset": 620,
+            "tensor_offset": 508
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 4976,
+            "block_offset": 622,
+            "tensor_offset": 512
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 5024,
+            "block_offset": 628,
+            "tensor_offset": 516
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 5040,
+            "block_offset": 630,
+            "tensor_offset": 520
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 5184,
+            "block_offset": 648,
+            "tensor_offset": 524
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 14,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 5200,
+            "block_offset": 650,
+            "tensor_offset": 528
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 5296,
+            "block_offset": 662,
+            "tensor_offset": 532
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 5312,
+            "block_offset": 664,
+            "tensor_offset": 536
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 5360,
+            "block_offset": 670,
+            "tensor_offset": 540
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 5376,
+            "block_offset": 672,
+            "tensor_offset": 544
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 5520,
+            "block_offset": 690,
+            "tensor_offset": 548
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 15,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 5536,
+            "block_offset": 692,
+            "tensor_offset": 552
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 5632,
+            "block_offset": 704,
+            "tensor_offset": 556
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 5648,
+            "block_offset": 706,
+            "tensor_offset": 560
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 5696,
+            "block_offset": 712,
+            "tensor_offset": 564
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 5712,
+            "block_offset": 714,
+            "tensor_offset": 568
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 5856,
+            "block_offset": 732,
+            "tensor_offset": 572
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 16,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 5872,
+            "block_offset": 734,
+            "tensor_offset": 576
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 5968,
+            "block_offset": 746,
+            "tensor_offset": 580
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 5984,
+            "block_offset": 748,
+            "tensor_offset": 584
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 6032,
+            "block_offset": 754,
+            "tensor_offset": 588
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 6048,
+            "block_offset": 756,
+            "tensor_offset": 592
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 6192,
+            "block_offset": 774,
+            "tensor_offset": 596
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 17,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 6208,
+            "block_offset": 776,
+            "tensor_offset": 600
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 6304,
+            "block_offset": 788,
+            "tensor_offset": 604
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 72,
+            "stride": 96,
+            "offset": 6320,
+            "block_offset": 790,
+            "tensor_offset": 608
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 6368,
+            "block_offset": 796,
+            "tensor_offset": 612
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 6384,
+            "block_offset": 798,
+            "tensor_offset": 616
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 6528,
+            "block_offset": 816,
+            "tensor_offset": 620
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 18,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 6544,
+            "block_offset": 818,
+            "tensor_offset": 624
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 6640,
+            "block_offset": 830,
+            "tensor_offset": 628
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 19,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 6656,
+            "block_offset": 832,
+            "tensor_offset": 632
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 6800,
+            "block_offset": 850,
+            "tensor_offset": 636
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 20,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 6816,
+            "block_offset": 852,
+            "tensor_offset": 640
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 6960,
+            "block_offset": 870,
+            "tensor_offset": 644
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 21,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 6976,
+            "block_offset": 872,
+            "tensor_offset": 648
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 7120,
+            "block_offset": 890,
+            "tensor_offset": 652
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 22,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 7136,
+            "block_offset": 892,
+            "tensor_offset": 656
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 7280,
+            "block_offset": 910,
+            "tensor_offset": 660
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 23,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 7296,
+            "block_offset": 912,
+            "tensor_offset": 664
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 7440,
+            "block_offset": 930,
+            "tensor_offset": 668
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 24,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 7456,
+            "block_offset": 932,
+            "tensor_offset": 672
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 7600,
+            "block_offset": 950,
+            "tensor_offset": 676
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 19,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 7616,
+            "block_offset": 952,
+            "tensor_offset": 680
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 7760,
+            "block_offset": 970,
+            "tensor_offset": 684
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 20,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 7776,
+            "block_offset": 972,
+            "tensor_offset": 688
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 7920,
+            "block_offset": 990,
+            "tensor_offset": 692
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 21,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 7936,
+            "block_offset": 992,
+            "tensor_offset": 696
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 8080,
+            "block_offset": 1010,
+            "tensor_offset": 700
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 22,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 8096,
+            "block_offset": 1012,
+            "tensor_offset": 704
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 8240,
+            "block_offset": 1030,
+            "tensor_offset": 708
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 25,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 8256,
+            "block_offset": 1032,
+            "tensor_offset": 712
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 8400,
+            "block_offset": 1050,
+            "tensor_offset": 716
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 26,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 8416,
+            "block_offset": 1052,
+            "tensor_offset": 720
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 8560,
+            "block_offset": 1070,
+            "tensor_offset": 724
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 19,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 8576,
+            "block_offset": 1072,
+            "tensor_offset": 728
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 8720,
+            "block_offset": 1090,
+            "tensor_offset": 732
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 20,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 8736,
+            "block_offset": 1092,
+            "tensor_offset": 736
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 8880,
+            "block_offset": 1110,
+            "tensor_offset": 740
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 21,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 8896,
+            "block_offset": 1112,
+            "tensor_offset": 744
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 9040,
+            "block_offset": 1130,
+            "tensor_offset": 748
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 22,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 9056,
+            "block_offset": 1132,
+            "tensor_offset": 752
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 9200,
+            "block_offset": 1150,
+            "tensor_offset": 756
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 27,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 9216,
+            "block_offset": 1152,
+            "tensor_offset": 760
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 9360,
+            "block_offset": 1170,
+            "tensor_offset": 764
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 28,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 9376,
+            "block_offset": 1172,
+            "tensor_offset": 768
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 9520,
+            "block_offset": 1190,
+            "tensor_offset": 772
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 29,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 9536,
+            "block_offset": 1192,
+            "tensor_offset": 776
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 9632,
+            "block_offset": 1204,
+            "tensor_offset": 780
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 30,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 9648,
+            "block_offset": 1206,
+            "tensor_offset": 784
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 9744,
+            "block_offset": 1218,
+            "tensor_offset": 788
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 31,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 9760,
+            "block_offset": 1220,
+            "tensor_offset": 792
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 9856,
+            "block_offset": 1232,
+            "tensor_offset": 796
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 32,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 9872,
+            "block_offset": 1234,
+            "tensor_offset": 800
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 9968,
+            "block_offset": 1246,
+            "tensor_offset": 804
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 33,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 9984,
+            "block_offset": 1248,
+            "tensor_offset": 808
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 10080,
+            "block_offset": 1260,
+            "tensor_offset": 812
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 34,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 10096,
+            "block_offset": 1262,
+            "tensor_offset": 816
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 10192,
+            "block_offset": 1274,
+            "tensor_offset": 820
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 35,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 10208,
+            "block_offset": 1276,
+            "tensor_offset": 824
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 10304,
+            "block_offset": 1288,
+            "tensor_offset": 828
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 36,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 10320,
+            "block_offset": 1290,
+            "tensor_offset": 832
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 10416,
+            "block_offset": 1302,
+            "tensor_offset": 836
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 37,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 10432,
+            "block_offset": 1304,
+            "tensor_offset": 840
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 10528,
+            "block_offset": 1316,
+            "tensor_offset": 844
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 38,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 10544,
+            "block_offset": 1318,
+            "tensor_offset": 848
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 10640,
+            "block_offset": 1330,
+            "tensor_offset": 852
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 39,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 10656,
+            "block_offset": 1332,
+            "tensor_offset": 856
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 10752,
+            "block_offset": 1344,
+            "tensor_offset": 860
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 40,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 10768,
+            "block_offset": 1346,
+            "tensor_offset": 864
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 10864,
+            "block_offset": 1358,
+            "tensor_offset": 868
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 41,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 10880,
+            "block_offset": 1360,
+            "tensor_offset": 872
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 10976,
+            "block_offset": 1372,
+            "tensor_offset": 876
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 42,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 10992,
+            "block_offset": 1374,
+            "tensor_offset": 880
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 11088,
+            "block_offset": 1386,
+            "tensor_offset": 884
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 43,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 11104,
+            "block_offset": 1388,
+            "tensor_offset": 888
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 11200,
+            "block_offset": 1400,
+            "tensor_offset": 892
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 44,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 11216,
+            "block_offset": 1402,
+            "tensor_offset": 896
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 11312,
+            "block_offset": 1414,
+            "tensor_offset": 900
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 45,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 11328,
+            "block_offset": 1416,
+            "tensor_offset": 904
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 11424,
+            "block_offset": 1428,
+            "tensor_offset": 908
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 46,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 11440,
+            "block_offset": 1430,
+            "tensor_offset": 912
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 11536,
+            "block_offset": 1442,
+            "tensor_offset": 916
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 47,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 11552,
+            "block_offset": 1444,
+            "tensor_offset": 920
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 11648,
+            "block_offset": 1456,
+            "tensor_offset": 924
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 48,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 11664,
+            "block_offset": 1458,
+            "tensor_offset": 928
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 11760,
+            "block_offset": 1470,
+            "tensor_offset": 932
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 49,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 11776,
+            "block_offset": 1472,
+            "tensor_offset": 936
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 11872,
+            "block_offset": 1484,
+            "tensor_offset": 940
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 50,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 11888,
+            "block_offset": 1486,
+            "tensor_offset": 944
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 11984,
+            "block_offset": 1498,
+            "tensor_offset": 948
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 51,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 12000,
+            "block_offset": 1500,
+            "tensor_offset": 952
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 12096,
+            "block_offset": 1512,
+            "tensor_offset": 956
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 52,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 12112,
+            "block_offset": 1514,
+            "tensor_offset": 960
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 12208,
+            "block_offset": 1526,
+            "tensor_offset": 964
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 53,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 12224,
+            "block_offset": 1528,
+            "tensor_offset": 968
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 12320,
+            "block_offset": 1540,
+            "tensor_offset": 972
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 54,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 12336,
+            "block_offset": 1542,
+            "tensor_offset": 976
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 12432,
+            "block_offset": 1554,
+            "tensor_offset": 980
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 55,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 12448,
+            "block_offset": 1556,
+            "tensor_offset": 984
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 12544,
+            "block_offset": 1568,
+            "tensor_offset": 988
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 56,
+          "W1": {
+            "rows": 2,
+            "cols": 72,
+            "stride": 96,
+            "offset": 12560,
+            "block_offset": 1570,
+            "tensor_offset": 992
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 12656,
+            "block_offset": 1582,
+            "tensor_offset": 996
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 57,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 12672,
+            "block_offset": 1584,
+            "tensor_offset": 1000
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 12816,
+            "block_offset": 1602,
+            "tensor_offset": 1004
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 58,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 12832,
+            "block_offset": 1604,
+            "tensor_offset": 1008
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 12976,
+            "block_offset": 1622,
+            "tensor_offset": 1012
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 59,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 12992,
+            "block_offset": 1624,
+            "tensor_offset": 1016
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 13136,
+            "block_offset": 1642,
+            "tensor_offset": 1020
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 60,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 13152,
+            "block_offset": 1644,
+            "tensor_offset": 1024
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 13296,
+            "block_offset": 1662,
+            "tensor_offset": 1028
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 61,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 13312,
+            "block_offset": 1664,
+            "tensor_offset": 1032
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 13456,
+            "block_offset": 1682,
+            "tensor_offset": 1036
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 62,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 13472,
+            "block_offset": 1684,
+            "tensor_offset": 1040
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 13616,
+            "block_offset": 1702,
+            "tensor_offset": 1044
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 63,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 13632,
+            "block_offset": 1704,
+            "tensor_offset": 1048
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 13776,
+            "block_offset": 1722,
+            "tensor_offset": 1052
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 64,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 13792,
+            "block_offset": 1724,
+            "tensor_offset": 1056
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 13936,
+            "block_offset": 1742,
+            "tensor_offset": 1060
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 65,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 13952,
+            "block_offset": 1744,
+            "tensor_offset": 1064
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 14096,
+            "block_offset": 1762,
+            "tensor_offset": 1068
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 66,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 14112,
+            "block_offset": 1764,
+            "tensor_offset": 1072
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 14256,
+            "block_offset": 1782,
+            "tensor_offset": 1076
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 67,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 14272,
+            "block_offset": 1784,
+            "tensor_offset": 1080
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 14416,
+            "block_offset": 1802,
+            "tensor_offset": 1084
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 68,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 14432,
+            "block_offset": 1804,
+            "tensor_offset": 1088
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 14576,
+            "block_offset": 1822,
+            "tensor_offset": 1092
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 69,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 14592,
+            "block_offset": 1824,
+            "tensor_offset": 1096
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 14736,
+            "block_offset": 1842,
+            "tensor_offset": 1100
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 70,
+          "W1": {
+            "rows": 3,
+            "cols": 72,
+            "stride": 96,
+            "offset": 14752,
+            "block_offset": 1844,
+            "tensor_offset": 1104
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 14896,
+            "block_offset": 1862,
+            "tensor_offset": 1108
+          }
+        }
+      ]
+    },
+    {
+      "name": "measured",
+      "width": 57,
+      "byte_offset": 607,
+      "byte_length": 322,
+      "nonzero": 388,
+      "layers": [
+        {
+          "op": "ff",
+          "dst": 3,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 14912,
+            "block_offset": 1864,
+            "tensor_offset": 1112
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 14976,
+            "block_offset": 1872,
+            "tensor_offset": 1116
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 14992,
+            "block_offset": 1874,
+            "tensor_offset": 1120
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 15056,
+            "block_offset": 1882,
+            "tensor_offset": 1124
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 15072,
+            "block_offset": 1884,
+            "tensor_offset": 1128
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 15104,
+            "block_offset": 1888,
+            "tensor_offset": 1132
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 15120,
+            "block_offset": 1890,
+            "tensor_offset": 1136
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 15216,
+            "block_offset": 1902,
+            "tensor_offset": 1140
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 5,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 15232,
+            "block_offset": 1904,
+            "tensor_offset": 1144
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 15296,
+            "block_offset": 1912,
+            "tensor_offset": 1148
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 15312,
+            "block_offset": 1914,
+            "tensor_offset": 1152
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 15344,
+            "block_offset": 1918,
+            "tensor_offset": 1156
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 15360,
+            "block_offset": 1920,
+            "tensor_offset": 1160
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 15456,
+            "block_offset": 1932,
+            "tensor_offset": 1164
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 6,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 15472,
+            "block_offset": 1934,
+            "tensor_offset": 1168
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 15536,
+            "block_offset": 1942,
+            "tensor_offset": 1172
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 15552,
+            "block_offset": 1944,
+            "tensor_offset": 1176
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 15584,
+            "block_offset": 1948,
+            "tensor_offset": 1180
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 15600,
+            "block_offset": 1950,
+            "tensor_offset": 1184
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 15696,
+            "block_offset": 1962,
+            "tensor_offset": 1188
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 7,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 15712,
+            "block_offset": 1964,
+            "tensor_offset": 1192
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 15776,
+            "block_offset": 1972,
+            "tensor_offset": 1196
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 15792,
+            "block_offset": 1974,
+            "tensor_offset": 1200
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 15824,
+            "block_offset": 1978,
+            "tensor_offset": 1204
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 15840,
+            "block_offset": 1980,
+            "tensor_offset": 1208
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 15936,
+            "block_offset": 1992,
+            "tensor_offset": 1212
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 8,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 15952,
+            "block_offset": 1994,
+            "tensor_offset": 1216
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 16016,
+            "block_offset": 2002,
+            "tensor_offset": 1220
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16032,
+            "block_offset": 2004,
+            "tensor_offset": 1224
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 16064,
+            "block_offset": 2008,
+            "tensor_offset": 1228
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16080,
+            "block_offset": 2010,
+            "tensor_offset": 1232
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 16176,
+            "block_offset": 2022,
+            "tensor_offset": 1236
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 9,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16192,
+            "block_offset": 2024,
+            "tensor_offset": 1240
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 16256,
+            "block_offset": 2032,
+            "tensor_offset": 1244
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16272,
+            "block_offset": 2034,
+            "tensor_offset": 1248
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 16304,
+            "block_offset": 2038,
+            "tensor_offset": 1252
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16320,
+            "block_offset": 2040,
+            "tensor_offset": 1256
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 16416,
+            "block_offset": 2052,
+            "tensor_offset": 1260
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 10,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16432,
+            "block_offset": 2054,
+            "tensor_offset": 1264
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 16496,
+            "block_offset": 2062,
+            "tensor_offset": 1268
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16512,
+            "block_offset": 2064,
+            "tensor_offset": 1272
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 16544,
+            "block_offset": 2068,
+            "tensor_offset": 1276
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16560,
+            "block_offset": 2070,
+            "tensor_offset": 1280
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 16656,
+            "block_offset": 2082,
+            "tensor_offset": 1284
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 11,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16672,
+            "block_offset": 2084,
+            "tensor_offset": 1288
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 16736,
+            "block_offset": 2092,
+            "tensor_offset": 1292
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16752,
+            "block_offset": 2094,
+            "tensor_offset": 1296
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 16784,
+            "block_offset": 2098,
+            "tensor_offset": 1300
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16800,
+            "block_offset": 2100,
+            "tensor_offset": 1304
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 16896,
+            "block_offset": 2112,
+            "tensor_offset": 1308
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 12,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16912,
+            "block_offset": 2114,
+            "tensor_offset": 1312
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 16976,
+            "block_offset": 2122,
+            "tensor_offset": 1316
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 16992,
+            "block_offset": 2124,
+            "tensor_offset": 1320
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 17024,
+            "block_offset": 2128,
+            "tensor_offset": 1324
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 17040,
+            "block_offset": 2130,
+            "tensor_offset": 1328
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 17136,
+            "block_offset": 2142,
+            "tensor_offset": 1332
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 13,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 17152,
+            "block_offset": 2144,
+            "tensor_offset": 1336
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 17216,
+            "block_offset": 2152,
+            "tensor_offset": 1340
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 17232,
+            "block_offset": 2154,
+            "tensor_offset": 1344
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 17264,
+            "block_offset": 2158,
+            "tensor_offset": 1348
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 17280,
+            "block_offset": 2160,
+            "tensor_offset": 1352
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 17376,
+            "block_offset": 2172,
+            "tensor_offset": 1356
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 14,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 17392,
+            "block_offset": 2174,
+            "tensor_offset": 1360
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 17456,
+            "block_offset": 2182,
+            "tensor_offset": 1364
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 17472,
+            "block_offset": 2184,
+            "tensor_offset": 1368
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 17504,
+            "block_offset": 2188,
+            "tensor_offset": 1372
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 17520,
+            "block_offset": 2190,
+            "tensor_offset": 1376
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 17616,
+            "block_offset": 2202,
+            "tensor_offset": 1380
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 15,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 17632,
+            "block_offset": 2204,
+            "tensor_offset": 1384
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 17696,
+            "block_offset": 2212,
+            "tensor_offset": 1388
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 17712,
+            "block_offset": 2214,
+            "tensor_offset": 1392
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 17744,
+            "block_offset": 2218,
+            "tensor_offset": 1396
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 17760,
+            "block_offset": 2220,
+            "tensor_offset": 1400
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 17856,
+            "block_offset": 2232,
+            "tensor_offset": 1404
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 16,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 17872,
+            "block_offset": 2234,
+            "tensor_offset": 1408
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 17936,
+            "block_offset": 2242,
+            "tensor_offset": 1412
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 17952,
+            "block_offset": 2244,
+            "tensor_offset": 1416
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 17984,
+            "block_offset": 2248,
+            "tensor_offset": 1420
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 18000,
+            "block_offset": 2250,
+            "tensor_offset": 1424
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 18096,
+            "block_offset": 2262,
+            "tensor_offset": 1428
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 17,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 18112,
+            "block_offset": 2264,
+            "tensor_offset": 1432
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 18176,
+            "block_offset": 2272,
+            "tensor_offset": 1436
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 58,
+            "stride": 64,
+            "offset": 18192,
+            "block_offset": 2274,
+            "tensor_offset": 1440
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 18224,
+            "block_offset": 2278,
+            "tensor_offset": 1444
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 18240,
+            "block_offset": 2280,
+            "tensor_offset": 1448
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 18336,
+            "block_offset": 2292,
+            "tensor_offset": 1452
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 18,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 18352,
+            "block_offset": 2294,
+            "tensor_offset": 1456
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 18416,
+            "block_offset": 2302,
+            "tensor_offset": 1460
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 19,
+          "W1": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 18432,
+            "block_offset": 2304,
+            "tensor_offset": 1464
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 18528,
+            "block_offset": 2316,
+            "tensor_offset": 1468
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 20,
+          "W1": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 18544,
+            "block_offset": 2318,
+            "tensor_offset": 1472
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 18640,
+            "block_offset": 2330,
+            "tensor_offset": 1476
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 23,
+          "W1": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 18656,
+            "block_offset": 2332,
+            "tensor_offset": 1480
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 18752,
+            "block_offset": 2344,
+            "tensor_offset": 1484
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 24,
+          "W1": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 18768,
+            "block_offset": 2346,
+            "tensor_offset": 1488
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 18864,
+            "block_offset": 2358,
+            "tensor_offset": 1492
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 25,
+          "W1": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 18880,
+            "block_offset": 2360,
+            "tensor_offset": 1496
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 18976,
+            "block_offset": 2372,
+            "tensor_offset": 1500
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 26,
+          "W1": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 18992,
+            "block_offset": 2374,
+            "tensor_offset": 1504
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 19088,
+            "block_offset": 2386,
+            "tensor_offset": 1508
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 27,
+          "W1": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 19104,
+            "block_offset": 2388,
+            "tensor_offset": 1512
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 19200,
+            "block_offset": 2400,
+            "tensor_offset": 1516
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 28,
+          "W1": {
+            "rows": 3,
+            "cols": 58,
+            "stride": 64,
+            "offset": 19216,
+            "block_offset": 2402,
+            "tensor_offset": 1520
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 19312,
+            "block_offset": 2414,
+            "tensor_offset": 1524
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 29,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 19328,
+            "block_offset": 2416,
+            "tensor_offset": 1528
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 19392,
+            "block_offset": 2424,
+            "tensor_offset": 1532
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 30,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 19408,
+            "block_offset": 2426,
+            "tensor_offset": 1536
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 19472,
+            "block_offset": 2434,
+            "tensor_offset": 1540
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 31,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 19488,
+            "block_offset": 2436,
+            "tensor_offset": 1544
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 19552,
+            "block_offset": 2444,
+            "tensor_offset": 1548
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 32,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 19568,
+            "block_offset": 2446,
+            "tensor_offset": 1552
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 19632,
+            "block_offset": 2454,
+            "tensor_offset": 1556
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 33,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 19648,
+            "block_offset": 2456,
+            "tensor_offset": 1560
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 19712,
+            "block_offset": 2464,
+            "tensor_offset": 1564
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 34,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 19728,
+            "block_offset": 2466,
+            "tensor_offset": 1568
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 19792,
+            "block_offset": 2474,
+            "tensor_offset": 1572
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 35,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 19808,
+            "block_offset": 2476,
+            "tensor_offset": 1576
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 19872,
+            "block_offset": 2484,
+            "tensor_offset": 1580
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 36,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 19888,
+            "block_offset": 2486,
+            "tensor_offset": 1584
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 19952,
+            "block_offset": 2494,
+            "tensor_offset": 1588
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 37,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 19968,
+            "block_offset": 2496,
+            "tensor_offset": 1592
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20032,
+            "block_offset": 2504,
+            "tensor_offset": 1596
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 38,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 20048,
+            "block_offset": 2506,
+            "tensor_offset": 1600
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20112,
+            "block_offset": 2514,
+            "tensor_offset": 1604
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 39,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 20128,
+            "block_offset": 2516,
+            "tensor_offset": 1608
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20192,
+            "block_offset": 2524,
+            "tensor_offset": 1612
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 40,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 20208,
+            "block_offset": 2526,
+            "tensor_offset": 1616
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20272,
+            "block_offset": 2534,
+            "tensor_offset": 1620
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 41,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 20288,
+            "block_offset": 2536,
+            "tensor_offset": 1624
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20352,
+            "block_offset": 2544,
+            "tensor_offset": 1628
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 42,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 20368,
+            "block_offset": 2546,
+            "tensor_offset": 1632
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20432,
+            "block_offset": 2554,
+            "tensor_offset": 1636
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 43,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 20448,
+            "block_offset": 2556,
+            "tensor_offset": 1640
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20512,
+            "block_offset": 2564,
+            "tensor_offset": 1644
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 44,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 20528,
+            "block_offset": 2566,
+            "tensor_offset": 1648
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20592,
+            "block_offset": 2574,
+            "tensor_offset": 1652
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 45,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 20608,
+            "block_offset": 2576,
+            "tensor_offset": 1656
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20672,
+            "block_offset": 2584,
+            "tensor_offset": 1660
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 46,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 20688,
+            "block_offset": 2586,
+            "tensor_offset": 1664
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20752,
+            "block_offset": 2594,
+            "tensor_offset": 1668
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 47,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 20768,
+            "block_offset": 2596,
+            "tensor_offset": 1672
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20832,
+            "block_offset": 2604,
+            "tensor_offset": 1676
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 48,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 20848,
+            "block_offset": 2606,
+            "tensor_offset": 1680
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20912,
+            "block_offset": 2614,
+            "tensor_offset": 1684
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 49,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 20928,
+            "block_offset": 2616,
+            "tensor_offset": 1688
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 20992,
+            "block_offset": 2624,
+            "tensor_offset": 1692
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 50,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 21008,
+            "block_offset": 2626,
+            "tensor_offset": 1696
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 21072,
+            "block_offset": 2634,
+            "tensor_offset": 1700
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 51,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 21088,
+            "block_offset": 2636,
+            "tensor_offset": 1704
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 21152,
+            "block_offset": 2644,
+            "tensor_offset": 1708
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 52,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 21168,
+            "block_offset": 2646,
+            "tensor_offset": 1712
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 21232,
+            "block_offset": 2654,
+            "tensor_offset": 1716
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 53,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 21248,
+            "block_offset": 2656,
+            "tensor_offset": 1720
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 21312,
+            "block_offset": 2664,
+            "tensor_offset": 1724
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 54,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 21328,
+            "block_offset": 2666,
+            "tensor_offset": 1728
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 21392,
+            "block_offset": 2674,
+            "tensor_offset": 1732
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 55,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 21408,
+            "block_offset": 2676,
+            "tensor_offset": 1736
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 21472,
+            "block_offset": 2684,
+            "tensor_offset": 1740
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 56,
+          "W1": {
+            "rows": 2,
+            "cols": 58,
+            "stride": 64,
+            "offset": 21488,
+            "block_offset": 2686,
+            "tensor_offset": 1744
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 21552,
+            "block_offset": 2694,
+            "tensor_offset": 1748
+          }
+        }
+      ]
+    },
+    {
+      "name": "clause",
+      "width": 5,
+      "byte_offset": 929,
+      "byte_length": 210,
+      "nonzero": 220,
+      "layers": [
+        {
+          "op": "ff",
+          "dst": 2,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 21568,
+            "block_offset": 2696,
+            "tensor_offset": 1752
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 21600,
+            "block_offset": 2700,
+            "tensor_offset": 1756
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 3,
+          "W1": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 21616,
+            "block_offset": 2702,
+            "tensor_offset": 1760
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 21664,
+            "block_offset": 2708,
+            "tensor_offset": 1764
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 21680,
+            "block_offset": 2710,
+            "tensor_offset": 1768
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 21696,
+            "block_offset": 2712,
+            "tensor_offset": 1772
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 21712,
+            "block_offset": 2714,
+            "tensor_offset": 1776
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 21760,
+            "block_offset": 2720,
+            "tensor_offset": 1780
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 21776,
+            "block_offset": 2722,
+            "tensor_offset": 1784
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 21808,
+            "block_offset": 2726,
+            "tensor_offset": 1788
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 3,
+          "W1": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 21824,
+            "block_offset": 2728,
+            "tensor_offset": 1792
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 21872,
+            "block_offset": 2734,
+            "tensor_offset": 1796
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 21888,
+            "block_offset": 2736,
+            "tensor_offset": 1800
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 21904,
+            "block_offset": 2738,
+            "tensor_offset": 1804
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 21920,
+            "block_offset": 2740,
+            "tensor_offset": 1808
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 21968,
+            "block_offset": 2746,
+            "tensor_offset": 1812
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 21984,
+            "block_offset": 2748,
+            "tensor_offset": 1816
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 22016,
+            "block_offset": 2752,
+            "tensor_offset": 1820
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22032,
+            "block_offset": 2754,
+            "tensor_offset": 1824
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22048,
+            "block_offset": 2756,
+            "tensor_offset": 1828
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22064,
+            "block_offset": 2758,
+            "tensor_offset": 1832
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22112,
+            "block_offset": 2764,
+            "tensor_offset": 1836
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22128,
+            "block_offset": 2766,
+            "tensor_offset": 1840
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 22160,
+            "block_offset": 2770,
+            "tensor_offset": 1844
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22176,
+            "block_offset": 2772,
+            "tensor_offset": 1848
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22192,
+            "block_offset": 2774,
+            "tensor_offset": 1852
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22208,
+            "block_offset": 2776,
+            "tensor_offset": 1856
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22256,
+            "block_offset": 2782,
+            "tensor_offset": 1860
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22272,
+            "block_offset": 2784,
+            "tensor_offset": 1864
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 22304,
+            "block_offset": 2788,
+            "tensor_offset": 1868
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 3,
+          "W1": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22320,
+            "block_offset": 2790,
+            "tensor_offset": 1872
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 22368,
+            "block_offset": 2796,
+            "tensor_offset": 1876
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22384,
+            "block_offset": 2798,
+            "tensor_offset": 1880
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22400,
+            "block_offset": 2800,
+            "tensor_offset": 1884
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22416,
+            "block_offset": 2802,
+            "tensor_offset": 1888
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22464,
+            "block_offset": 2808,
+            "tensor_offset": 1892
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22480,
+            "block_offset": 2810,
+            "tensor_offset": 1896
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 22512,
+            "block_offset": 2814,
+            "tensor_offset": 1900
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22528,
+            "block_offset": 2816,
+            "tensor_offset": 1904
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22544,
+            "block_offset": 2818,
+            "tensor_offset": 1908
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22560,
+            "block_offset": 2820,
+            "tensor_offset": 1912
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22608,
+            "block_offset": 2826,
+            "tensor_offset": 1916
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22624,
+            "block_offset": 2828,
+            "tensor_offset": 1920
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 22656,
+            "block_offset": 2832,
+            "tensor_offset": 1924
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22672,
+            "block_offset": 2834,
+            "tensor_offset": 1928
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22688,
+            "block_offset": 2836,
+            "tensor_offset": 1932
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22704,
+            "block_offset": 2838,
+            "tensor_offset": 1936
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22752,
+            "block_offset": 2844,
+            "tensor_offset": 1940
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22768,
+            "block_offset": 2846,
+            "tensor_offset": 1944
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 22800,
+            "block_offset": 2850,
+            "tensor_offset": 1948
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22816,
+            "block_offset": 2852,
+            "tensor_offset": 1952
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22832,
+            "block_offset": 2854,
+            "tensor_offset": 1956
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22848,
+            "block_offset": 2856,
+            "tensor_offset": 1960
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22896,
+            "block_offset": 2862,
+            "tensor_offset": 1964
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22912,
+            "block_offset": 2864,
+            "tensor_offset": 1968
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 22944,
+            "block_offset": 2868,
+            "tensor_offset": 1972
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22960,
+            "block_offset": 2870,
+            "tensor_offset": 1976
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 22976,
+            "block_offset": 2872,
+            "tensor_offset": 1980
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 22992,
+            "block_offset": 2874,
+            "tensor_offset": 1984
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23040,
+            "block_offset": 2880,
+            "tensor_offset": 1988
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23056,
+            "block_offset": 2882,
+            "tensor_offset": 1992
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 23088,
+            "block_offset": 2886,
+            "tensor_offset": 1996
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 3,
+          "W1": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23104,
+            "block_offset": 2888,
+            "tensor_offset": 2000
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 23152,
+            "block_offset": 2894,
+            "tensor_offset": 2004
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23168,
+            "block_offset": 2896,
+            "tensor_offset": 2008
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23184,
+            "block_offset": 2898,
+            "tensor_offset": 2012
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23200,
+            "block_offset": 2900,
+            "tensor_offset": 2016
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23248,
+            "block_offset": 2906,
+            "tensor_offset": 2020
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23264,
+            "block_offset": 2908,
+            "tensor_offset": 2024
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 23296,
+            "block_offset": 2912,
+            "tensor_offset": 2028
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23312,
+            "block_offset": 2914,
+            "tensor_offset": 2032
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23328,
+            "block_offset": 2916,
+            "tensor_offset": 2036
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23344,
+            "block_offset": 2918,
+            "tensor_offset": 2040
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23392,
+            "block_offset": 2924,
+            "tensor_offset": 2044
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23408,
+            "block_offset": 2926,
+            "tensor_offset": 2048
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 23440,
+            "block_offset": 2930,
+            "tensor_offset": 2052
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23456,
+            "block_offset": 2932,
+            "tensor_offset": 2056
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23472,
+            "block_offset": 2934,
+            "tensor_offset": 2060
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23488,
+            "block_offset": 2936,
+            "tensor_offset": 2064
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23536,
+            "block_offset": 2942,
+            "tensor_offset": 2068
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23552,
+            "block_offset": 2944,
+            "tensor_offset": 2072
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 23584,
+            "block_offset": 2948,
+            "tensor_offset": 2076
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23600,
+            "block_offset": 2950,
+            "tensor_offset": 2080
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23616,
+            "block_offset": 2952,
+            "tensor_offset": 2084
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23632,
+            "block_offset": 2954,
+            "tensor_offset": 2088
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23680,
+            "block_offset": 2960,
+            "tensor_offset": 2092
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23696,
+            "block_offset": 2962,
+            "tensor_offset": 2096
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 23728,
+            "block_offset": 2966,
+            "tensor_offset": 2100
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23744,
+            "block_offset": 2968,
+            "tensor_offset": 2104
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23760,
+            "block_offset": 2970,
+            "tensor_offset": 2108
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23776,
+            "block_offset": 2972,
+            "tensor_offset": 2112
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23824,
+            "block_offset": 2978,
+            "tensor_offset": 2116
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23840,
+            "block_offset": 2980,
+            "tensor_offset": 2120
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 23872,
+            "block_offset": 2984,
+            "tensor_offset": 2124
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23888,
+            "block_offset": 2986,
+            "tensor_offset": 2128
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23904,
+            "block_offset": 2988,
+            "tensor_offset": 2132
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23920,
+            "block_offset": 2990,
+            "tensor_offset": 2136
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 23968,
+            "block_offset": 2996,
+            "tensor_offset": 2140
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 23984,
+            "block_offset": 2998,
+            "tensor_offset": 2144
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 24016,
+            "block_offset": 3002,
+            "tensor_offset": 2148
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 0,
+          "W1": {
+            "rows": 1,
+            "cols": 6,
+            "stride": 32,
+            "offset": 24032,
+            "block_offset": 3004,
+            "tensor_offset": 2152
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 24048,
+            "block_offset": 3006,
+            "tensor_offset": 2156
+          }
+        },
+        {
+          "op": "head",
+          "dst": 0,
+          "QKV": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 24064,
+            "block_offset": 3008,
+            "tensor_offset": 2160
+          },
+          "O": {
+            "rows": 1,
+            "cols": 1,
+            "stride": 32,
+            "offset": 24112,
+            "block_offset": 3014,
+            "tensor_offset": 2164
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 4,
+          "W1": {
+            "rows": 2,
+            "cols": 6,
+            "stride": 32,
+            "offset": 24128,
+            "block_offset": 3016,
+            "tensor_offset": 2168
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 2,
+            "stride": 32,
+            "offset": 24160,
+            "block_offset": 3020,
+            "tensor_offset": 2172
+          }
+        },
+        {
+          "op": "ff",
+          "dst": 3,
+          "W1": {
+            "rows": 3,
+            "cols": 6,
+            "stride": 32,
+            "offset": 24176,
+            "block_offset": 3022,
+            "tensor_offset": 2176
+          },
+          "W2": {
+            "rows": 1,
+            "cols": 3,
+            "stride": 32,
+            "offset": 24224,
+            "block_offset": 3028,
+            "tensor_offset": 2180
+          }
+        }
+      ]
+    }
+  ]
+}

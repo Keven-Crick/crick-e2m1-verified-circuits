@@ -1,0 +1,7 @@
+name = "VerifiedRASP"
+version = "0.1.0"
+defaultTargets = ["VerifiedRASP"]
+
+[[lean_lib]]
+name = "VerifiedRASP"
+globs = ["VerifiedRASP.+"]

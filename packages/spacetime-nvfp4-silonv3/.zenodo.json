@@ -1,0 +1,24 @@
+{
+  "title": "SpaceTimeNVFP4 (AdaptiveSurfaceFT): Noisy Closing-Readout Bounds and 4-Layer Ternary E2M1 Decoders on Rotated [[9,1,3]] and [[15,1,3]] Reed-Muller in Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Pure-core Lean 4 proofs (Lean 4.37.0, Init only, 19 audited theorems in AdaptiveSurfaceFT/Solution.lean) establishing tight closing-readout lower and upper bounds under a single closing readout flip for three noisy bare-ancilla rounds of the six-product rotated [[9,1,3]] surface-code schedule restricted to weight-at-most-4 stabilizer products (7 adaptive checks and 8 fixed checks necessary and sufficient), together with 4-layer strictly ternary {-1, 0, +1} E2M1 decoders (ideal and noisy) and a 2-layer [[15,1,3]] CSS Reed-Muller decoder with packed E2M1/UE4M3 weight buffers. Scope disclosures: upstream comparator sandboxing was disabled and untrusted, so independent dual-ISA Lean 4.37.0 verification is the record; optional next0..6 banks are outside Lean and excluded; closing gates are idealized; binary weight serialization is checked externally; CUDA/ELF binaries and personal metadata are excluded. Dated arXiv search (December 18, 2026): this Lean 4 formalization is not stated in the audited works; priority unassessed.</p>",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "surface code",
+    "stabilizer codes",
+    "adaptive syndrome measurement",
+    "Reed-Muller code",
+    "E2M1",
+    "NVFP4",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

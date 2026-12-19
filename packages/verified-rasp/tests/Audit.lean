@@ -1,0 +1,30 @@
+module
+import VerifiedRASP.Solution
+#print axioms VerifiedRASP.compile_append
+#print axioms VerifiedRASP.compile_wf
+#print axioms VerifiedRASP.compile_sound
+#print axioms VerifiedRASP.compile_dyadic
+#print axioms VerifiedRASP.compile_prefix
+#print axioms VerifiedRASP.compile_rounding_invariant
+#print axioms VerifiedRASP.compile_bitwise
+#print axioms VerifiedRASP.automatic_certificate
+#print axioms VerifiedRASP.fp_bounds
+#print axioms VerifiedRASP.bf16_limit
+#print axioms VerifiedRASP.benchmark_budgets
+#print axioms VerifiedRASP.benchmark_formats
+#print axioms VerifiedRASP.compiled_addition
+#print axioms VerifiedRASP.compiled_comparison
+#print axioms VerifiedRASP.compiled_subtraction
+#print axioms VerifiedRASP.compiled_max
+#print axioms VerifiedRASP.comparison_upper
+#print axioms VerifiedRASP.comparison_spec
+#print axioms VerifiedRASP.comparison_heads
+#print axioms VerifiedRASP.comparison_depth
+#print axioms VerifiedRASP.comparison_width
+#print axioms VerifiedRASP.width_one_obstruction
+#print axioms VerifiedRASP.width_separation
+#print axioms VerifiedRASP.pack_e2m1
+#print axioms VerifiedRASP.compile_packed
+#print axioms VerifiedRASP.compile_nearest
+#print axioms VerifiedRASP.nearest_formats
+#print axioms VerifiedRASP.comparison_width_all_depths
